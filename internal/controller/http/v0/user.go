@@ -1,0 +1,136 @@
+package v0
+
+import (
+	"blok/internal/controller/http/request"
+	"blok/internal/controller/http/response"
+	"blok/internal/domain"
+	"blok/internal/middleware"
+	service_interface "blok/internal/service/interface"
+	"blok/pkg/httphelper"
+	"os"
+
+	"github.com/gofiber/fiber/v2"
+	"github.com/google/uuid"
+)
+
+type userController struct {
+	uc service_interface.UserUseCase
+}
+
+func NewUserController(uc service_interface.UserUseCase) *userController {
+	return &userController{uc: uc}
+}
+
+// CreateUser godoc
+//
+// @Summary 	Create User
+// @Description Create User
+// @Tags 		users
+// @Param user body request.RegisterUser true "User"
+// @Success 	200 {object} response.TokenResponse "success"
+// @Router 		/api/v0/users/register [post]
+func (h *userController) Register(c *fiber.Ctx) error {
+	var req request.RegisterUser
+
+	// Multipart ýa JSON barla
+	if c.Get("Content-Type") == "application/json" {
+		if err := httphelper.ReadRequestBody(c, &req); err != nil {
+			return httphelper.WriteJSONError(c, err)
+		}
+	} else {
+		// multipart/form-data
+		req.Username = c.FormValue("username")
+		req.Email = c.FormValue("email")
+		req.Password = c.FormValue("password")
+	}
+
+	// Suraty al
+	file, err := c.FormFile("photo")
+	if err == nil {
+		os.MkdirAll("./uploads", os.ModePerm) // ✅ papka ýok bolsa dör
+		if err = c.SaveFile(file, "./uploads/"+file.Filename); err != nil {
+			return httphelper.WriteJSONError(c, err)
+		}
+		req.UserPhoto = "./uploads/" + file.Filename
+	}
+
+	token, err := h.uc.Register(c.Context(), req.ToDomain())
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	return c.Status(fiber.StatusOK).JSON(response.TokenResponse{Token: token})
+}
+
+// Login godoc
+//
+// @Summary 	Login
+// @Description Login
+// @Tags 		users
+// @Param 		user 	body 	 request.LoginUser 		true "User"
+// @Success 	200 	{object} response.TokenResponse  "success"
+// @Router 		/api/v0/users/login [post]
+func (h *userController) Login(c *fiber.Ctx) error {
+	var req request.LoginUser
+	if err := httphelper.ReadRequestBody(c, &req); err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	token, err := h.uc.Login(c.Context(), req.ToDomain())
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	return c.Status(fiber.StatusOK).JSON(response.TokenResponse{Token: token})
+}
+
+// UpdateUser godoc
+//
+// @Summary 	Update User
+// @Description Update User
+// @Tags		users
+// @Security	BearerAuth
+// @Success 	200
+// @Router 		/api/v0/users/me [put]
+func (h *userController) Update(c *fiber.Ctx) error {
+	var req request.UpdateUser
+	if err := httphelper.ReadRequestBody(c, &req); err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	claims := middleware.GetFiberJwtClaims(c)
+	userID, err := uuid.Parse(claims.UserID)
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	err = h.uc.Update(c.Context(), domain.UserID(userID), req.ToDomain())
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	return c.SendStatus(fiber.StatusOK)
+}
+
+// DeleteUser godoc
+//
+// @Summary 	Delete User
+// @Description Delete User
+// @Tags		users
+// @Security	BearerAuth
+// @Success 	204
+// @Router 		/api/v0/users/me [delete]
+func (h *userController) Delete(c *fiber.Ctx) error {
+	claims := middleware.GetFiberJwtClaims(c)
+	userID, err := uuid.Parse(claims.UserID)
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	err = h.uc.Delete(c.Context(), domain.UserID(userID))
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	return c.SendStatus(fiber.StatusNoContent)
+}
