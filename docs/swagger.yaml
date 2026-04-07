@@ -17,9 +17,71 @@ definitions:
       username:
         type: string
     type: object
+  request.UpdateUser:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+      user_photo:
+        type: string
+      username:
+        type: string
+    type: object
+  response.Photo:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      photo_id:
+        type: string
+      photo_url:
+        type: string
+      title:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
   response.TokenResponse:
     properties:
       token:
+        type: string
+    type: object
+  response.User:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+      user_photo:
+        type: string
+      username:
+        type: string
+    type: object
+  response.Video:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      thumbnail_url:
+        type: string
+      title:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+      video_id:
+        type: string
+      video_url:
         type: string
     type: object
 info:
@@ -28,6 +90,59 @@ info:
   title: My Blok Project
   version: "1.0"
 paths:
+  /api/v0/photos:
+    get:
+      description: Crealistte Photo
+      responses:
+        "200":
+          description: success
+          schema:
+            items:
+              $ref: '#/definitions/response.Photo'
+            type: array
+      summary: List Photo
+      tags:
+      - photo
+    post:
+      description: Create Photo
+      parameters:
+      - description: Title
+        in: formData
+        name: title
+        required: true
+        type: string
+      - description: Description
+        in: formData
+        name: description
+        required: true
+        type: string
+      - description: Photo file
+        in: formData
+        name: photo
+        type: file
+      responses: {}
+      security:
+      - BearerAuth: []
+      summary: Create Photo
+      tags:
+      - photo
+  /api/v0/photos/{id}:
+    get:
+      description: Get Photo
+      parameters:
+      - description: Photo ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: success
+          schema:
+            $ref: '#/definitions/response.Photo'
+      summary: Get Photo
+      tags:
+      - photo
   /api/v0/users/login:
     post:
       description: Login
@@ -57,8 +172,25 @@ paths:
       summary: Delete User
       tags:
       - users
+    get:
+      description: Get
+      responses:
+        "200":
+          description: success
+          schema:
+            $ref: '#/definitions/response.User'
+      summary: Get
+      tags:
+      - users
     put:
       description: Update User
+      parameters:
+      - description: User
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/request.UpdateUser'
       responses:
         "200":
           description: OK
@@ -85,6 +217,59 @@ paths:
       summary: Create User
       tags:
       - users
+  /api/v0/videos:
+    get:
+      description: Crealistte Video
+      responses:
+        "200":
+          description: success
+          schema:
+            items:
+              $ref: '#/definitions/response.Video'
+            type: array
+      summary: List Video
+      tags:
+      - video
+    post:
+      description: Create Video
+      parameters:
+      - description: Title
+        in: formData
+        name: title
+        required: true
+        type: string
+      - description: Description
+        in: formData
+        name: description
+        required: true
+        type: string
+      - description: Video file
+        in: formData
+        name: video
+        type: file
+      responses: {}
+      security:
+      - BearerAuth: []
+      summary: Create Video
+      tags:
+      - video
+  /api/v0/videos/{id}:
+    get:
+      description: Get Video
+      parameters:
+      - description: Video ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: success
+          schema:
+            $ref: '#/definitions/response.Video'
+      summary: Get Video
+      tags:
+      - video
 securityDefinitions:
   BearerAuth:
     in: header
