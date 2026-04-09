@@ -25,13 +25,25 @@ func (s *Server) MapHandlers() {
 
 	// init usecases.
 	userUC := service.NewUserUseCase(s.psqlStore, &s.middleware)
+	videoUC := service.NewVideoUseCase(s.psqlStore)
+	photoUC := service.NewPhotoUseCase(s.psqlStore)
+	commentUC := service.NewCommentUseCase(s.psqlStore)
+	allMediaUC := service.NewAllMediaUseCase(s.psqlStore)
 	// init handlers.
 	userController := v0.NewUserController(userUC)
+	videoController := v0.NewVideoController(videoUC)
+	photoController := v0.NewPhotoController(photoUC)
+	commentController := v0.NewCommentController(commentUC)
+	allMediaController := v0.NewAllMediaController(allMediaUC)
 	// v0 group.
 	v0 := s.server.Group("/api/v0")
 
 	// init routes.
 	s.MapRoutes(v0, Handler{
-		User: userController,
+		User:     userController,
+		Video:    videoController,
+		Photo:    photoController,
+		Comment:  commentController,
+		AllMedia: allMediaController,
 	})
 }

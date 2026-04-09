@@ -57,9 +57,20 @@ func (u *userUseCase) Login(ctx context.Context, user domain.User) (string, erro
 }
 
 func (u *userUseCase) Update(ctx context.Context, userID domain.UserID, user domain.User) error {
+	if user.Password != "" {
+		hashed, err := utilities.HashPassword(user.Password)
+		if err != nil {
+			return err
+		}
+		user.Password = hashed
+	}
 	return u.psqlStore.UserRepo().Update(ctx, userID, user)
 }
 
 func (u *userUseCase) Delete(ctx context.Context, userID domain.UserID) error {
 	return u.psqlStore.UserRepo().Delete(ctx, userID)
+}
+
+func (u *userUseCase) Get(ctx context.Context, userID domain.UserID) (domain.User, error) {
+	return u.psqlStore.UserRepo().GetByID(ctx, userID)
 }

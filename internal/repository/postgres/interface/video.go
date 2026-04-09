@@ -9,4 +9,6 @@ import (
 
 type VideoRepository interface {
 	Create(ctx context.Context, video domain.Video) (*uuid.UUID, error)
+	GetByID(ctx context.Context, videoID domain.VideoID) (domain.Video, error)
+	List(ctx context.Context) ([]domain.Video, error)
 }

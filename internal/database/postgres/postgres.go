@@ -18,11 +18,17 @@ import (
 var _ database.PSQLDBStore = (*DataStore)(nil)
 
 type DataStore struct {
-	db        connection.DB
-	user      postgres_interface.UserRepository
-	userInit  sync.Once
-	video     postgres_interface.VideoRepository
-	videoInit sync.Once
+	db          connection.DB
+	user        postgres_interface.UserRepository
+	userInit    sync.Once
+	video       postgres_interface.VideoRepository
+	videoInit   sync.Once
+	photo       postgres_interface.PhotoRepository
+	photoInit   sync.Once
+	comment     postgres_interface.CommentRepository
+	commentInit sync.Once
+	media       postgres_interface.MediaRepository
+	mediaInit   sync.Once
 }
 
 // NewPSQLDBStore creates and returns a new instance of DataStore.
@@ -87,4 +93,27 @@ func (d *DataStore) VideoRepo() postgres_interface.VideoRepository {
 	})
 
 	return d.video
+}
+
+func (d *DataStore) PhotoRepo() postgres_interface.PhotoRepository {
+	d.photoInit.Do(func() {
+		d.photo = postgres.NewPhotoRepository(d.db)
+	})
+
+	return d.photo
+}
+
+func (d *DataStore) CommentRepo() postgres_interface.CommentRepository {
+	d.commentInit.Do(func() {
+		d.comment = postgres.NewCommentRepository(d.db)
+	})
+
+	return d.comment
+}
+
+func (d *DataStore) MediaRepo() postgres_interface.MediaRepository {
+	d.mediaInit.Do(func() {
+		d.media = postgres.NewAllMediaRepository(d.db)
+	})
+	return d.media
 }

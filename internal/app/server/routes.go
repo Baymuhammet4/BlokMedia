@@ -7,7 +7,11 @@ import (
 )
 
 type Handler struct {
-	User v0_interface.UserController
+	User     v0_interface.UserController
+	Video    v0_interface.VideoController
+	Photo    v0_interface.PhotoController
+	Comment  v0_interface.CommentController
+	AllMedia v0_interface.AllMediaController
 }
 
 func (s *Server) MapRoutes(r fiber.Router, h Handler) {
@@ -16,20 +20,31 @@ func (s *Server) MapRoutes(r fiber.Router, h Handler) {
 		users := r.Group("/users")
 		users.Post("/register", h.User.Register)
 		users.Post("/login", h.User.Login)
-		users.Put("/me", h.User.Update)
+		users.Put("/me", s.middleware.AuthMiddleware(), h.User.Update)
 		users.Delete("/me", s.middleware.AuthMiddleware(), h.User.Delete)
+		users.Get("/me", s.middleware.AuthMiddleware(), h.User.Get)
 
-		// public categories.
+		// public videos.
+		videos := r.Group("/videos")
+		videos.Get("/:id", h.Video.GetVideo)
+		videos.Get("/", h.Video.ListVideo)
+		// public photos.
+		photos := r.Group("/photos")
+		photos.Get("/:id", h.Photo.GetPhoto)
+		photos.Get("/", h.Photo.ListPhoto)
 
-		// public banners.
+		// public comments.
+		comments := r.Group("/comments")
+		comments.Get("/", h.Comment.ListComments)
+		comments.Post("/", s.middleware.AuthMiddleware(), h.Comment.CreateComment)
 
-		// public products.
+		// public all media.
+		r.Get("/media", s.middleware.AuthMiddleware(), h.AllMedia.ListAllMedia)
 
-		// public collections.
-
-		// private categories.
-
-		// private banners.
+		// private videos.
+		videos.Post("/", s.middleware.AuthMiddleware(), h.Video.CreateVideo)
+		// private photos.
+		photos.Post("/", s.middleware.AuthMiddleware(), h.Photo.CreatePhoto)
 
 		// admin features.
 

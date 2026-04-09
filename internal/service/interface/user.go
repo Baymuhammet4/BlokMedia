@@ -10,4 +10,5 @@ type UserUseCase interface {
 	Login(ctx context.Context, user domain.User) (string, error)
 	Update(ctx context.Context, userID domain.UserID, user domain.User) error
 	Delete(ctx context.Context, userID domain.UserID) error
+	Get(ctx context.Context, userID domain.UserID) (domain.User, error)
 }

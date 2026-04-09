@@ -11,7 +11,7 @@ type User struct {
 	ID        uuid.UUID `db:"user_id"`
 	Username  string    `db:"username"`
 	UserPhoto string    `db:"user_photo"`
-	Passsword string    `db:"password"`
+	Password  string    `db:"password"`
 	Email     string    `db:"email"`
 	CreatedAt time.Time `db:"created_at"`
 	UpdatedAt time.Time `db:"updated_at"`
@@ -22,7 +22,7 @@ func (u User) ToDomain() domain.User {
 		UserID:    domain.UserID(u.ID),
 		UserPhoto: u.UserPhoto,
 		Username:  u.Username,
-		Password:  u.Passsword,
+		Password:  u.Password,
 		Email:     u.Email,
 		CreatedAt: u.CreatedAt,
 		UpdatedAt: u.UpdatedAt,

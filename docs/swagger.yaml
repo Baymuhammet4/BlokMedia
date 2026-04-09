@@ -1,4 +1,13 @@
 definitions:
+  request.CreateComment:
+    properties:
+      content:
+        type: string
+      photo_id:
+        type: string
+      video_id:
+        type: string
+    type: object
   request.LoginUser:
     properties:
       password:
@@ -6,26 +15,34 @@ definitions:
       username:
         type: string
     type: object
-  request.RegisterUser:
+  response.AllMedia:
     properties:
-      email:
+      created_at:
         type: string
-      password:
+      description:
         type: string
-      user_photo:
+      media_id:
         type: string
-      username:
+      media_type:
+        type: string
+      media_url:
+        type: string
+      title:
+        type: string
+      user_id:
         type: string
     type: object
-  request.UpdateUser:
+  response.Comment:
     properties:
-      email:
+      comment_id:
+        type: integer
+      content:
         type: string
-      password:
+      created_at:
         type: string
-      user_photo:
+      photo_id:
         type: string
-      username:
+      video_id:
         type: string
     type: object
   response.Photo:
@@ -90,6 +107,71 @@ info:
   title: My Blok Project
   version: "1.0"
 paths:
+  /api/v0/comments:
+    get:
+      description: List Comments
+      parameters:
+      - description: Video ID
+        in: query
+        name: video_id
+        type: string
+      - description: Photo ID
+        in: query
+        name: photo_id
+        type: string
+      responses:
+        "200":
+          description: success
+          schema:
+            items:
+              $ref: '#/definitions/response.Comment'
+            type: array
+      summary: List Comments
+      tags:
+      - comment
+    post:
+      description: Create Comment
+      parameters:
+      - description: Comment
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/request.CreateComment'
+      responses:
+        "200":
+          description: OK
+      security:
+      - BearerAuth: []
+      summary: Create Comment
+      tags:
+      - comment
+  /api/v0/media:
+    get:
+      description: List all media except current user
+      parameters:
+      - default: 10
+        description: Limit
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: Offset
+        in: query
+        name: offset
+        type: integer
+      responses:
+        "200":
+          description: success
+          schema:
+            items:
+              $ref: '#/definitions/response.AllMedia'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: List All Media
+      tags:
+      - media
   /api/v0/photos:
     get:
       description: Crealistte Photo
@@ -185,12 +267,22 @@ paths:
     put:
       description: Update User
       parameters:
-      - description: User
-        in: body
-        name: user
-        required: true
-        schema:
-          $ref: '#/definitions/request.UpdateUser'
+      - description: Username
+        in: formData
+        name: username
+        type: string
+      - description: Email
+        in: formData
+        name: email
+        type: string
+      - description: Password
+        in: formData
+        name: password
+        type: string
+      - description: Photo
+        in: formData
+        name: photo
+        type: file
       responses:
         "200":
           description: OK
@@ -203,12 +295,25 @@ paths:
     post:
       description: Create User
       parameters:
-      - description: User
-        in: body
-        name: user
+      - description: Username
+        in: formData
+        name: username
         required: true
-        schema:
-          $ref: '#/definitions/request.RegisterUser'
+        type: string
+      - description: Email
+        in: formData
+        name: email
+        required: true
+        type: string
+      - description: Password
+        in: formData
+        name: password
+        required: true
+        type: string
+      - description: Photo
+        in: formData
+        name: photo
+        type: file
       responses:
         "200":
           description: success

@@ -26,7 +26,10 @@ func NewUserController(uc service_interface.UserUseCase) *userController {
 // @Summary 	Create User
 // @Description Create User
 // @Tags 		users
-// @Param user body request.RegisterUser true "User"
+// @Param 		username formData string true "Username"
+// @Param 		email formData string true "Email"
+// @Param 		password formData string true "Password"
+// @Param 		photo formData file false "Photo"
 // @Success 	200 {object} response.TokenResponse "success"
 // @Router 		/api/v0/users/register [post]
 func (h *userController) Register(c *fiber.Ctx) error {
@@ -90,18 +93,32 @@ func (h *userController) Login(c *fiber.Ctx) error {
 // @Description Update User
 // @Tags		users
 // @Security	BearerAuth
+// @Param		username formData string false "Username"
+// @Param		email formData string false "Email"
+// @Param		password formData string false "Password"
+// @Param		photo formData file false "Photo"
 // @Success 	200
 // @Router 		/api/v0/users/me [put]
 func (h *userController) Update(c *fiber.Ctx) error {
 	var req request.UpdateUser
-	if err := httphelper.ReadRequestBody(c, &req); err != nil {
-		return httphelper.WriteJSONError(c, err)
-	}
+
+	req.Username = c.FormValue("username")
+	req.Email = c.FormValue("email")
+	req.Password = c.FormValue("password")
 
 	claims := middleware.GetFiberJwtClaims(c)
 	userID, err := uuid.Parse(claims.UserID)
 	if err != nil {
 		return httphelper.WriteJSONError(c, err)
+	}
+
+	file, err := c.FormFile("photo")
+	if err == nil {
+		os.MkdirAll("./uploads", os.ModePerm)
+		if err = c.SaveFile(file, "./uploads/"+file.Filename); err != nil {
+			return httphelper.WriteJSONError(c, err)
+		}
+		req.UserPhoto = "./uploads/" + file.Filename
 	}
 
 	err = h.uc.Update(c.Context(), domain.UserID(userID), req.ToDomain())
@@ -133,4 +150,25 @@ func (h *userController) Delete(c *fiber.Ctx) error {
 	}
 
 	return c.SendStatus(fiber.StatusNoContent)
+}
+
+// Get godoc
+//
+// @Summary 	Get
+// @Description Get
+// @Tags 		users
+// @Success 	200 	{object} response.User  "success"
+// @Router 		/api/v0/users/me [get]
+func (h *userController) Get(c *fiber.Ctx) error {
+	claims := middleware.GetFiberJwtClaims(c)
+	userID, err := uuid.Parse(claims.UserID)
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+	user, err := h.uc.Get(c.Context(), domain.UserID(userID))
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	return c.Status(fiber.StatusOK).JSON(response.UserFromDomain(user))
 }

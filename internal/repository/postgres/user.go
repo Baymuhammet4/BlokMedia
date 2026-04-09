@@ -6,6 +6,7 @@ import (
 	"blok/pkg/connection"
 	"context"
 	"errors"
+	"fmt"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
@@ -46,9 +47,14 @@ func (r *userRepository) GetByUsername(ctx context.Context, username string) (do
 
 func (r *userRepository) Update(ctx context.Context, userID domain.UserID, user domain.User) error {
 	_, err := r.psqlDB.Exec(ctx,
-		`UPDATE users SET username=$1, email=$2, updated_at=now()
-		 WHERE user_id=$3`,
-		user.Username, user.Email, uuid.UUID(userID))
+		`UPDATE users SET 
+			username = CASE WHEN $1 != '' THEN $1 ELSE username END,
+			email = CASE WHEN $2 != '' THEN $2 ELSE email END,
+			user_photo = CASE WHEN $3 != '' THEN $3 ELSE user_photo END,
+			password = CASE WHEN $4 != '' THEN $4 ELSE password END,
+			updated_at = now()
+		WHERE user_id=$5`,
+		user.Username, user.Email, user.UserPhoto, user.Password, uuid.UUID(userID))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return domain.ErrUserNotFound
@@ -71,10 +77,11 @@ func (r *userRepository) Delete(ctx context.Context, userID domain.UserID) error
 }
 
 func (r *userRepository) GetByID(ctx context.Context, ID domain.UserID) (domain.User, error) {
+	fmt.Println("get by id", ID)
 	var m models.User
 	err := r.psqlDB.Get(ctx, &m,
-		`SELECT user_photo, username, email, password, created_at, updated_at
-		 FROM users WHERE user_id = $1`, ID)
+		`SELECT user_id, user_photo, username, email, password, created_at, updated_at
+		 FROM users WHERE user_id = $1`, uuid.UUID(ID))
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return domain.User{}, domain.ErrUserNotFound

@@ -34,7 +34,7 @@ type UpdateUser struct {
 	Username  string `json:"username"`
 	UserPhoto string `json:"user_photo"`
 	Email     string `json:"email"`
-	Passsword string `json:"password"`
+	Password  string `json:"password"`
 }
 
 func (r UpdateUser) ToDomain() domain.User {
@@ -42,6 +42,6 @@ func (r UpdateUser) ToDomain() domain.User {
 		Username:  r.Username,
 		UserPhoto: r.UserPhoto,
 		Email:     r.Email,
-		Password:  r.Passsword,
+		Password:  r.Password,
 	}
 }

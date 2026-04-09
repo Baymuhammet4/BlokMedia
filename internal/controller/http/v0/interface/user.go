@@ -7,4 +7,5 @@ type UserController interface {
 	Login(c *fiber.Ctx) error
 	Update(c *fiber.Ctx) error
 	Delete(c *fiber.Ctx) error
+	Get(c *fiber.Ctx) error
 }
