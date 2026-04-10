@@ -63,3 +63,15 @@ func (p *photoRepository) List(ctx context.Context) ([]domain.Photo, error) {
 	}
 	return photos, nil
 }
+
+func (p *photoRepository) Delete(ctx context.Context, photoID domain.PhotoID) error {
+	_, err := p.psqlDB.Exec(ctx,
+		`DELETE FROM photos WHERE photo_id=$1`, uuid.UUID(photoID))
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return domain.ErrPhotoNotFound
+		}
+		return err
+	}
+	return nil
+}

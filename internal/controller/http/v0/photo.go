@@ -51,11 +51,11 @@ func (h *photoController) CreatePhoto(c *fiber.Ctx) error {
 	// Suraty al
 	file, err := c.FormFile("photo")
 	if err == nil {
-		os.MkdirAll("./uploads", os.ModePerm) // ✅ papka ýok bolsa dör
-		if err = c.SaveFile(file, "./uploads/"+file.Filename); err != nil {
+		os.MkdirAll("./uploads/photos", os.ModePerm)
+		if err = c.SaveFile(file, "./uploads/photos/"+file.Filename); err != nil {
 			return httphelper.WriteJSONError(c, err)
 		}
-		req.PhotoURL = "./uploads/" + file.Filename
+		req.PhotoURL = "./uploads/photos/" + file.Filename
 	}
 
 	photoID, err := h.photoUC.Create(c.Context(), req.ToDomain())
@@ -106,4 +106,27 @@ func (h *photoController) ListPhoto(c *fiber.Ctx) error {
 	}
 
 	return c.Status(fiber.StatusOK).JSON(result)
+}
+
+// DeletePhoto godoc
+//
+// @Summary 	Delete Photo
+// @Description Delete Photo
+// @Tags		photo
+// @Param id path string true "Photo ID"
+// @Security	BearerAuth
+// @Success 	204
+// @Router 		/api/v0/photos/{id} [delete]
+func (h *photoController) DeletePhoto(c *fiber.Ctx) error {
+	id, err := uuid.Parse(c.Params("id"))
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	err = h.photoUC.Delete(c.Context(), domain.PhotoID(id))
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	return c.SendStatus(fiber.StatusNoContent)
 }

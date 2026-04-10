@@ -63,3 +63,15 @@ func (v *videoRepository) List(ctx context.Context) ([]domain.Video, error) {
 	}
 	return videos, nil
 }
+
+func (v *videoRepository) Delete(ctx context.Context, videoID domain.VideoID) error {
+	_, err := v.psqlDB.Exec(ctx,
+		`DELETE FROM videos WHERE video_id=$1`, uuid.UUID(videoID))
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return domain.ErrVideoNotFound
+		}
+		return err
+	}
+	return nil
+}

@@ -209,6 +209,22 @@ paths:
       tags:
       - photo
   /api/v0/photos/{id}:
+    delete:
+      description: Delete Photo
+      parameters:
+      - description: Photo ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Delete Photo
+      tags:
+      - photo
     get:
       description: Get Photo
       parameters:
@@ -267,6 +283,14 @@ paths:
     put:
       description: Update User
       parameters:
+      - description: Old Password
+        in: formData
+        name: old_password
+        type: string
+      - description: New Password
+        in: formData
+        name: new_password
+        type: string
       - description: Username
         in: formData
         name: username
@@ -274,10 +298,6 @@ paths:
       - description: Email
         in: formData
         name: email
-        type: string
-      - description: Password
-        in: formData
-        name: password
         type: string
       - description: Photo
         in: formData
@@ -359,6 +379,22 @@ paths:
       tags:
       - video
   /api/v0/videos/{id}:
+    delete:
+      description: Delete Video
+      parameters:
+      - description: Video ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Delete Video
+      tags:
+      - video
     get:
       description: Get Video
       parameters:

@@ -50,11 +50,11 @@ func (h *userController) Register(c *fiber.Ctx) error {
 	// Suraty al
 	file, err := c.FormFile("photo")
 	if err == nil {
-		os.MkdirAll("./uploads", os.ModePerm) // ✅ papka ýok bolsa dör
-		if err = c.SaveFile(file, "./uploads/"+file.Filename); err != nil {
+		os.MkdirAll("./uploads/profiles", os.ModePerm)
+		if err = c.SaveFile(file, "./uploads/profiles/"+file.Filename); err != nil {
 			return httphelper.WriteJSONError(c, err)
 		}
-		req.UserPhoto = "./uploads/" + file.Filename
+		req.UserPhoto = "./uploads/profiles/" + file.Filename
 	}
 
 	token, err := h.uc.Register(c.Context(), req.ToDomain())
@@ -93,9 +93,10 @@ func (h *userController) Login(c *fiber.Ctx) error {
 // @Description Update User
 // @Tags		users
 // @Security	BearerAuth
+// @Param old_password formData string false "Old Password"
+// @Param new_password formData string false "New Password"
 // @Param		username formData string false "Username"
 // @Param		email formData string false "Email"
-// @Param		password formData string false "Password"
 // @Param		photo formData file false "Photo"
 // @Success 	200
 // @Router 		/api/v0/users/me [put]
@@ -104,7 +105,8 @@ func (h *userController) Update(c *fiber.Ctx) error {
 
 	req.Username = c.FormValue("username")
 	req.Email = c.FormValue("email")
-	req.Password = c.FormValue("password")
+	req.OldPassword = c.FormValue("old_password")
+	req.NewPassword = c.FormValue("new_password")
 
 	claims := middleware.GetFiberJwtClaims(c)
 	userID, err := uuid.Parse(claims.UserID)
@@ -114,11 +116,11 @@ func (h *userController) Update(c *fiber.Ctx) error {
 
 	file, err := c.FormFile("photo")
 	if err == nil {
-		os.MkdirAll("./uploads", os.ModePerm)
-		if err = c.SaveFile(file, "./uploads/"+file.Filename); err != nil {
+		os.MkdirAll("./uploads/profiles", os.ModePerm)
+		if err = c.SaveFile(file, "./uploads/profiles/"+file.Filename); err != nil {
 			return httphelper.WriteJSONError(c, err)
 		}
-		req.UserPhoto = "./uploads/" + file.Filename
+		req.UserPhoto = "./uploads/profiles/" + file.Filename
 	}
 
 	err = h.uc.Update(c.Context(), domain.UserID(userID), req.ToDomain())

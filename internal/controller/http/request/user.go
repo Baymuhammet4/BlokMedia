@@ -31,17 +31,19 @@ func (l LoginUser) ToDomain() domain.User {
 }
 
 type UpdateUser struct {
-	Username  string `json:"username"`
-	UserPhoto string `json:"user_photo"`
-	Email     string `json:"email"`
-	Password  string `json:"password"`
+	Username    string `json:"username"`
+	UserPhoto   string `json:"user_photo"`
+	Email       string `json:"email"`
+	OldPassword string `json:"old_password"`
+	NewPassword string `json:"new_password"`
 }
 
 func (r UpdateUser) ToDomain() domain.User {
 	return domain.User{
-		Username:  r.Username,
-		UserPhoto: r.UserPhoto,
-		Email:     r.Email,
-		Password:  r.Password,
+		Username:    r.Username,
+		UserPhoto:   r.UserPhoto,
+		Email:       r.Email,
+		NewPassword: r.NewPassword,
+		OldPassword: r.OldPassword,
 	}
 }

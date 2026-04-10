@@ -43,8 +43,10 @@ func (s *Server) MapRoutes(r fiber.Router, h Handler) {
 
 		// private videos.
 		videos.Post("/", s.middleware.AuthMiddleware(), h.Video.CreateVideo)
+		videos.Delete("/:id", s.middleware.AuthMiddleware(), h.Video.DeleteVideo)
 		// private photos.
 		photos.Post("/", s.middleware.AuthMiddleware(), h.Photo.CreatePhoto)
+		photos.Delete("/:id", s.middleware.AuthMiddleware(), h.Photo.DeletePhoto)
 
 		// admin features.
 

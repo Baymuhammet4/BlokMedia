@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/gofiber/fiber/v2"
 	"github.com/google/uuid"
 )
 
@@ -57,12 +58,21 @@ func (u *userUseCase) Login(ctx context.Context, user domain.User) (string, erro
 }
 
 func (u *userUseCase) Update(ctx context.Context, userID domain.UserID, user domain.User) error {
-	if user.Password != "" {
-		hashed, err := utilities.HashPassword(user.Password)
+	if user.OldPassword != "" {
+		existing, err := u.psqlStore.UserRepo().GetByID(ctx, userID)
 		if err != nil {
 			return err
 		}
-		user.Password = hashed
+		if !utilities.VerifyPassword(existing.Password, user.OldPassword) {
+			return fiber.NewError(fiber.StatusBadRequest, "invalid old password")
+		}
+		if user.NewPassword != "" {
+			hashed, err := utilities.HashPassword(user.NewPassword)
+			if err != nil {
+				return err
+			}
+			user.Password = hashed
+		}
 	}
 	return u.psqlStore.UserRepo().Update(ctx, userID, user)
 }

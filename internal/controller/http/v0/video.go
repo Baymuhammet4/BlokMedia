@@ -7,7 +7,6 @@ import (
 	"blok/internal/middleware"
 	service_interface "blok/internal/service/interface"
 	"blok/pkg/httphelper"
-	"fmt"
 	"os"
 
 	"github.com/gofiber/fiber/v2"
@@ -44,18 +43,14 @@ func (h *videoController) CreateVideo(c *fiber.Ctx) error {
 
 	req.Title = c.FormValue("title")
 	req.Description = c.FormValue("description")
-	fmt.Println("userID:", userID)
-	fmt.Println("req.UserID:", req.UserID)
-	fmt.Println("req.Title:", req.Title)
 
-	// Suraty al
 	file, err := c.FormFile("video")
 	if err == nil {
-		os.MkdirAll("./uploads", os.ModePerm) // ✅ papka ýok bolsa dör
-		if err = c.SaveFile(file, "./uploads/"+file.Filename); err != nil {
+		os.MkdirAll("./uploads/videos", os.ModePerm)
+		if err = c.SaveFile(file, "./uploads/videos/"+file.Filename); err != nil {
 			return httphelper.WriteJSONError(c, err)
 		}
-		req.VideoURL = "./uploads/" + file.Filename
+		req.VideoURL = "./uploads/videos/" + file.Filename
 	}
 
 	videoID, err := h.videoUC.Create(c.Context(), req.ToDomain())
@@ -106,4 +101,27 @@ func (h *videoController) ListVideo(c *fiber.Ctx) error {
 	}
 
 	return c.Status(fiber.StatusOK).JSON(result)
+}
+
+// DeleteVideo godoc
+//
+// @Summary 	Delete Video
+// @Description Delete Video
+// @Tags		video
+// @Param id path string true "Video ID"
+// @Security	BearerAuth
+// @Success 	204
+// @Router 		/api/v0/videos/{id} [delete]
+func (h *videoController) DeleteVideo(c *fiber.Ctx) error {
+	id, err := uuid.Parse(c.Params("id"))
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	err = h.videoUC.Delete(c.Context(), domain.VideoID(id))
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	return c.SendStatus(fiber.StatusNoContent)
 }

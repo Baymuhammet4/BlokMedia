@@ -5,6 +5,7 @@ import (
 	"blok/internal/domain"
 	"context"
 	"fmt"
+	"os"
 )
 
 type videoUseCase struct {
@@ -31,4 +32,16 @@ func (v *videoUseCase) Get(ctx context.Context, videoID domain.VideoID) (domain.
 
 func (v *videoUseCase) List(ctx context.Context) ([]domain.Video, error) {
 	return v.psqlStore.VideoRepo().List(ctx)
+}
+
+func (v *videoUseCase) Delete(ctx context.Context, videoID domain.VideoID) error {
+	video, err := v.psqlStore.VideoRepo().GetByID(ctx, videoID)
+	if err != nil {
+		return err
+	}
+
+	// faýly poz
+	os.Remove(video.VideoURL)
+
+	return v.psqlStore.VideoRepo().Delete(ctx, videoID)
 }
