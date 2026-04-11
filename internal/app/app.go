@@ -31,6 +31,7 @@ func Run() error {
 	psqlDB, err := connection.NewDBConnection(ctx, cfg.Postgres)
 	if err != nil {
 		logger.Error("err: app.NewDB", zap.Error(err))
+		return err
 	}
 	defer func() {
 		psqlDB.Close()

@@ -77,6 +77,96 @@ const docTemplate = `{
                 }
             }
         },
+        "/api/v0/likes": {
+            "get": {
+                "description": "List Likes",
+                "tags": [
+                    "like"
+                ],
+                "summary": "List Likes",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Video ID",
+                        "name": "video_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Photo ID",
+                        "name": "photo_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/response.Like"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Create Like",
+                "tags": [
+                    "like"
+                ],
+                "summary": "Create Like",
+                "parameters": [
+                    {
+                        "description": "Like",
+                        "name": "user",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/request.CreateLike"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    }
+                }
+            }
+        },
+        "/api/v0/likes/{id}": {
+            "delete": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Delete Like",
+                "tags": [
+                    "like"
+                ],
+                "summary": "Delete Like",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Like ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    }
+                }
+            }
+        },
         "/api/v0/media": {
             "get": {
                 "security": [
@@ -505,6 +595,17 @@ const docTemplate = `{
                 }
             }
         },
+        "request.CreateLike": {
+            "type": "object",
+            "properties": {
+                "photo_id": {
+                    "type": "string"
+                },
+                "video_id": {
+                    "type": "string"
+                }
+            }
+        },
         "request.LoginUser": {
             "type": "object",
             "properties": {
@@ -555,6 +656,26 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "photo_id": {
+                    "type": "string"
+                },
+                "video_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "response.Like": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "like_id": {
+                    "type": "integer"
+                },
+                "photo_id": {
+                    "type": "string"
+                },
+                "user_id": {
                     "type": "string"
                 },
                 "video_id": {

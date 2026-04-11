@@ -147,9 +147,17 @@ func WriteJSONError(c *fiber.Ctx, err error) error {
 		reqID = "unknown"
 	}
 
-	zapLogger, err := logger.NewZapLogger()
-	if err != nil {
-		return err
+	// Get logger from context (stored by middleware)
+	var zapLogger logger.Logger
+	if log := c.Locals("logger"); log != nil {
+		zapLogger = log.(logger.Logger)
+	} else {
+		// Fallback: create new logger if not in context (shouldn't happen in production)
+		var logErr error
+		zapLogger, logErr = logger.NewZapLogger()
+		if logErr != nil {
+			return logErr
+		}
 	}
 
 	zapLogger.Error("HTTP_ERROR_RESPONSE",

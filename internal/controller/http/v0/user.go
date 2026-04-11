@@ -51,10 +51,12 @@ func (h *userController) Register(c *fiber.Ctx) error {
 	file, err := c.FormFile("photo")
 	if err == nil {
 		os.MkdirAll("./uploads/profiles", os.ModePerm)
-		if err = c.SaveFile(file, "./uploads/profiles/"+file.Filename); err != nil {
+		// Sanitize filename with UUID to prevent injection
+		uniqueFileName := uuid.New().String() + "_" + file.Filename
+		if err = c.SaveFile(file, "./uploads/profiles/"+uniqueFileName); err != nil {
 			return httphelper.WriteJSONError(c, err)
 		}
-		req.UserPhoto = "./uploads/profiles/" + file.Filename
+		req.UserPhoto = "./uploads/profiles/" + uniqueFileName
 	}
 
 	token, err := h.uc.Register(c.Context(), req.ToDomain())

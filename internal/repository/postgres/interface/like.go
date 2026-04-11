@@ -1,0 +1,12 @@
+package postgres_interface
+
+import (
+	"blok/internal/domain"
+	"context"
+)
+
+type LikeRepository interface {
+	Create(ctx context.Context, like domain.Like) error
+	List(ctx context.Context, videoID *domain.VideoID, photoID *domain.PhotoID) ([]domain.Like, error)
+	Delete(ctx context.Context, likeID int) error
+}

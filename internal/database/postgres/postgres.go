@@ -29,6 +29,8 @@ type DataStore struct {
 	commentInit sync.Once
 	media       postgres_interface.MediaRepository
 	mediaInit   sync.Once
+	like        postgres_interface.LikeRepository
+	likeInit    sync.Once
 }
 
 // NewPSQLDBStore creates and returns a new instance of DataStore.
@@ -116,4 +118,11 @@ func (d *DataStore) MediaRepo() postgres_interface.MediaRepository {
 		d.media = postgres.NewAllMediaRepository(d.db)
 	})
 	return d.media
+}
+
+func (d *DataStore) LikeRepo() postgres_interface.LikeRepository {
+	d.likeInit.Do(func() {
+		d.like = postgres.NewLikeRepository(d.db)
+	})
+	return d.like
 }

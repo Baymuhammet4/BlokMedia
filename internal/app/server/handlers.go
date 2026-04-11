@@ -17,6 +17,12 @@ func (s *Server) MapHandlers() {
 		AllowCredentials: false,
 	}))
 
+	// Store logger in context for error handling
+	s.server.Use(func(c *fiber.Ctx) error {
+		c.Locals("logger", s.logger)
+		return c.Next()
+	})
+
 	s.server.Get("/ping", func(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusOK).JSON(fiber.Map{
 			"message": "successfully worked",
@@ -29,12 +35,14 @@ func (s *Server) MapHandlers() {
 	photoUC := service.NewPhotoUseCase(s.psqlStore)
 	commentUC := service.NewCommentUseCase(s.psqlStore)
 	allMediaUC := service.NewAllMediaUseCase(s.psqlStore)
+	likeUC := service.NewLikeUseCase(s.psqlStore)
 	// init handlers.
 	userController := v0.NewUserController(userUC)
 	videoController := v0.NewVideoController(videoUC)
 	photoController := v0.NewPhotoController(photoUC)
 	commentController := v0.NewCommentController(commentUC)
 	allMediaController := v0.NewAllMediaController(allMediaUC)
+	likeController := v0.NewLikeController(likeUC)
 	// v0 group.
 	v0 := s.server.Group("/api/v0")
 
@@ -45,5 +53,6 @@ func (s *Server) MapHandlers() {
 		Photo:    photoController,
 		Comment:  commentController,
 		AllMedia: allMediaController,
+		Like:     likeController,
 	})
 }

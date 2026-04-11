@@ -87,10 +87,15 @@ func (mw *MDWManager) ValidateJwt(tokenString string) (*SignedDetails, error) {
 		return nil, fiber.NewError(fiber.StatusUnauthorized, "token expired")
 	}
 
+	userID, ok := claims["user_id"].(string)
+	if !ok {
+		return nil, fiber.NewError(fiber.StatusUnauthorized, "invalid user_id claim")
+	}
+
 	return &SignedDetails{
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(time.Unix(expiration, 0)),
 		},
-		UserID: claims["user_id"].(string),
+		UserID: userID,
 	}, nil
 }

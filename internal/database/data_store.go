@@ -14,4 +14,5 @@ type PSQLDBStore interface {
 	PhotoRepo() postgres_interface.PhotoRepository
 	CommentRepo() postgres_interface.CommentRepository
 	MediaRepo() postgres_interface.MediaRepository
+	LikeRepo() postgres_interface.LikeRepository
 }

@@ -4,7 +4,6 @@ import (
 	"blok/internal/config"
 	"context"
 	"fmt"
-	"log"
 	"time"
 
 	"github.com/georgysavva/scany/v2/pgxscan"
@@ -60,9 +59,7 @@ func NewDBConnection(ctx context.Context, cfg config.PostgresConfig) (*Database,
 		time.Sleep(retryDelay)
 	}
 
-	// After three times, if db connection failed, then throw fatal.
-	log.Fatalf("failed to connect to db after %d attempts: %v", retryAttempts, err)
-
+	// After three times, if db connection failed, return error
 	return nil, fmt.Errorf("failed to connect to db after %d attempts: %w", retryAttempts, err)
 }
 

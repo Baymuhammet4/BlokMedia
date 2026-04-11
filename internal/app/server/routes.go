@@ -12,6 +12,7 @@ type Handler struct {
 	Photo    v0_interface.PhotoController
 	Comment  v0_interface.CommentController
 	AllMedia v0_interface.AllMediaController
+	Like     v0_interface.LikeController
 }
 
 func (s *Server) MapRoutes(r fiber.Router, h Handler) {
@@ -48,12 +49,10 @@ func (s *Server) MapRoutes(r fiber.Router, h Handler) {
 		photos.Post("/", s.middleware.AuthMiddleware(), h.Photo.CreatePhoto)
 		photos.Delete("/:id", s.middleware.AuthMiddleware(), h.Photo.DeletePhoto)
 
-		// admin features.
+		// likes.
+		likes := r.Group("/likes")
+		likes.Post("/", s.middleware.AuthMiddleware(), h.Like.CreateLike)
+		likes.Delete("/", s.middleware.AuthMiddleware(), h.Like.DeleteLike)
 
-		// products.
-
-		// collections.
-
-		// users.
 	}
 }

@@ -8,6 +8,13 @@ definitions:
       video_id:
         type: string
     type: object
+  request.CreateLike:
+    properties:
+      photo_id:
+        type: string
+      video_id:
+        type: string
+    type: object
   request.LoginUser:
     properties:
       password:
@@ -41,6 +48,19 @@ definitions:
       created_at:
         type: string
       photo_id:
+        type: string
+      video_id:
+        type: string
+    type: object
+  response.Like:
+    properties:
+      created_at:
+        type: string
+      like_id:
+        type: integer
+      photo_id:
+        type: string
+      user_id:
         type: string
       video_id:
         type: string
@@ -146,6 +166,62 @@ paths:
       summary: Create Comment
       tags:
       - comment
+  /api/v0/likes:
+    get:
+      description: List Likes
+      parameters:
+      - description: Video ID
+        in: query
+        name: video_id
+        type: string
+      - description: Photo ID
+        in: query
+        name: photo_id
+        type: string
+      responses:
+        "200":
+          description: success
+          schema:
+            items:
+              $ref: '#/definitions/response.Like'
+            type: array
+      summary: List Likes
+      tags:
+      - like
+    post:
+      description: Create Like
+      parameters:
+      - description: Like
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/request.CreateLike'
+      responses:
+        "201":
+          description: Created
+      security:
+      - BearerAuth: []
+      summary: Create Like
+      tags:
+      - like
+  /api/v0/likes/{id}:
+    delete:
+      description: Delete Like
+      parameters:
+      - description: Like ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Delete Like
+      tags:
+      - like
   /api/v0/media:
     get:
       description: List all media except current user
