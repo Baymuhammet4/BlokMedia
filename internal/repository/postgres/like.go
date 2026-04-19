@@ -64,3 +64,9 @@ func (c *likeRepository) Delete(ctx context.Context, likeID int) error {
 	}
 	return nil
 }
+
+// DeleteByUserID
+func (c *likeRepository) DeleteByUserID(ctx context.Context, userID domain.UserID) error {
+	_, err := c.psqlDB.Exec(ctx, `DELETE FROM likes WHERE user_id=$1`, uuid.UUID(userID))
+	return err
+}

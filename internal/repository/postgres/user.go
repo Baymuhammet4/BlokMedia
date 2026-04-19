@@ -46,15 +46,23 @@ func (r *userRepository) GetByUsername(ctx context.Context, username string) (do
 }
 
 func (r *userRepository) Update(ctx context.Context, userID domain.UserID, user domain.User) error {
-	_, err := r.psqlDB.Exec(ctx,
-		`UPDATE users SET 
+	query := `
+		UPDATE users SET 
 			username = CASE WHEN $1 != '' THEN $1 ELSE username END,
 			email = CASE WHEN $2 != '' THEN $2 ELSE email END,
 			user_photo = CASE WHEN $3 != '' THEN $3 ELSE user_photo END,
 			password = CASE WHEN $4 != '' THEN $4 ELSE password END,
 			updated_at = now()
-		WHERE user_id=$5`,
-		user.Username, user.Email, user.UserPhoto, user.Password, uuid.UUID(userID))
+		WHERE user_id = $5
+	`
+
+	_, err := r.psqlDB.Exec(ctx, query,
+		user.Username,
+		user.Email,
+		user.UserPhoto,
+		user.Password,
+		uuid.UUID(userID))
+
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return domain.ErrUserNotFound

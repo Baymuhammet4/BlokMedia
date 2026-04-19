@@ -51,14 +51,12 @@ func (h *userController) Register(c *fiber.Ctx) error {
 	file, err := c.FormFile("photo")
 	if err == nil {
 		os.MkdirAll("./uploads/profiles", os.ModePerm)
-		// Sanitize filename with UUID to prevent injection
-		uniqueFileName := uuid.New().String() + "_" + file.Filename
-		if err = c.SaveFile(file, "./uploads/profiles/"+uniqueFileName); err != nil {
+		uniqueName := uuid.New().String() + "_" + file.Filename // UNIKAL AT!
+		if err = c.SaveFile(file, "./uploads/profiles/"+uniqueName); err != nil {
 			return httphelper.WriteJSONError(c, err)
 		}
-		req.UserPhoto = "./uploads/profiles/" + uniqueFileName
+		req.UserPhoto = "./uploads/profiles/" + uniqueName
 	}
-
 	token, err := h.uc.Register(c.Context(), req.ToDomain())
 	if err != nil {
 		return httphelper.WriteJSONError(c, err)
@@ -91,17 +89,17 @@ func (h *userController) Login(c *fiber.Ctx) error {
 
 // UpdateUser godoc
 //
-// @Summary 	Update User
+// @Summary     Update User
 // @Description Update User
-// @Tags		users
-// @Security	BearerAuth
-// @Param old_password formData string false "Old Password"
-// @Param new_password formData string false "New Password"
-// @Param		username formData string false "Username"
-// @Param		email formData string false "Email"
-// @Param		photo formData file false "Photo"
-// @Success 	200
-// @Router 		/api/v0/users/me [put]
+// @Tags        users
+// @Security    BearerAuth
+// @Param       old_password formData string false "Old Password"
+// @Param       new_password formData string false "New Password"
+// @Param       username formData string false "Username"
+// @Param       email formData string false "Email"
+// @Param       photo formData file false "Photo"
+// @Success     200
+// @Router      /api/v0/users/me [put]
 func (h *userController) Update(c *fiber.Ctx) error {
 	var req request.UpdateUser
 
@@ -119,10 +117,11 @@ func (h *userController) Update(c *fiber.Ctx) error {
 	file, err := c.FormFile("photo")
 	if err == nil {
 		os.MkdirAll("./uploads/profiles", os.ModePerm)
-		if err = c.SaveFile(file, "./uploads/profiles/"+file.Filename); err != nil {
+		uniqueName := uuid.New().String() + "_" + file.Filename
+		if err = c.SaveFile(file, "./uploads/profiles/"+uniqueName); err != nil {
 			return httphelper.WriteJSONError(c, err)
 		}
-		req.UserPhoto = "./uploads/profiles/" + file.Filename
+		req.UserPhoto = "./uploads/profiles/" + uniqueName
 	}
 
 	err = h.uc.Update(c.Context(), domain.UserID(userID), req.ToDomain())

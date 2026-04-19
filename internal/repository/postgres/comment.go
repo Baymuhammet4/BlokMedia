@@ -56,3 +56,9 @@ func (c *commentRepository) List(ctx context.Context, videoID *domain.VideoID, p
 	}
 	return comments, nil
 }
+
+// DeleteByUserID
+func (c *commentRepository) DeleteByUserID(ctx context.Context, userID domain.UserID) error {
+	_, err := c.psqlDB.Exec(ctx, `DELETE FROM comments WHERE user_id=$1`, uuid.UUID(userID))
+	return err
+}

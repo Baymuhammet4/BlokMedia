@@ -8,6 +8,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
+	"strings"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/google/uuid"
@@ -58,27 +60,84 @@ func (u *userUseCase) Login(ctx context.Context, user domain.User) (string, erro
 }
 
 func (u *userUseCase) Update(ctx context.Context, userID domain.UserID, user domain.User) error {
-	if user.OldPassword != "" {
+	// Eger täze password berlen bolsa, köne password barla we hashle
+	if user.NewPassword != "" {
 		existing, err := u.psqlStore.UserRepo().GetByID(ctx, userID)
 		if err != nil {
 			return err
 		}
+
 		if !utilities.VerifyPassword(existing.Password, user.OldPassword) {
 			return fiber.NewError(fiber.StatusBadRequest, "invalid old password")
 		}
-		if user.NewPassword != "" {
-			hashed, err := utilities.HashPassword(user.NewPassword)
-			if err != nil {
-				return err
-			}
-			user.Password = hashed
+
+		hashed, err := utilities.HashPassword(user.NewPassword)
+		if err != nil {
+			return err
 		}
+		user.Password = hashed
 	}
+
+	// Eger NewPassword ýok bolsa, password üýtgemez
+	// User.Password boş galarsa, repository-de CASE bilen işlenmeli
+
 	return u.psqlStore.UserRepo().Update(ctx, userID, user)
 }
 
 func (u *userUseCase) Delete(ctx context.Context, userID domain.UserID) error {
-	return u.psqlStore.UserRepo().Delete(ctx, userID)
+	return u.psqlStore.WithTransaction(ctx, func(tx database.PSQLDBStore) error {
+		// 1. Ulanyjynyň videolaryny al we faýllary poz
+		videos, err := tx.VideoRepo().ListByUserID(ctx, userID)
+		if err != nil {
+			return err
+		}
+		for _, v := range videos {
+			if v.VideoURL != "" {
+				cleanPath := strings.TrimPrefix(v.VideoURL, "/")
+				os.Remove(cleanPath) // error-ny barlama, faýl ýok bolsa gowy
+			}
+			if v.ThumbnailURL != "" {
+				cleanPath := strings.TrimPrefix(v.ThumbnailURL, "/")
+				os.Remove(cleanPath)
+			}
+		}
+		if err := tx.VideoRepo().DeleteByUserID(ctx, userID); err != nil {
+			return err
+		}
+
+		// 2. Ulanyjynyň suratlaryny al we faýllary poz
+		photos, err := tx.PhotoRepo().ListByUserID(ctx, userID)
+		if err != nil {
+			return err
+		}
+		for _, p := range photos {
+			if p.PhotoURL != "" {
+				cleanPath := strings.TrimPrefix(p.PhotoURL, "/")
+				os.Remove(cleanPath)
+			}
+		}
+		if err := tx.PhotoRepo().DeleteByUserID(ctx, userID); err != nil {
+			return err
+		}
+
+		// 3. Ulanyjynyň profil suratyny poz
+		user, err := tx.UserRepo().GetByID(ctx, userID)
+		if err == nil && user.UserPhoto != "" {
+			cleanPath := strings.TrimPrefix(user.UserPhoto, "/")
+			os.Remove(cleanPath)
+		}
+
+		// 4. Comments we likes poz
+		if err := tx.CommentRepo().DeleteByUserID(ctx, userID); err != nil {
+			return err
+		}
+		if err := tx.LikeRepo().DeleteByUserID(ctx, userID); err != nil {
+			return err
+		}
+
+		// 5. User-i poz
+		return tx.UserRepo().Delete(ctx, userID)
+	})
 }
 
 func (u *userUseCase) Get(ctx context.Context, userID domain.UserID) (domain.User, error) {

@@ -209,24 +209,6 @@ const docTemplate = `{
             }
         },
         "/api/v0/photos": {
-            "get": {
-                "description": "Crealistte Photo",
-                "tags": [
-                    "photo"
-                ],
-                "summary": "List Photo",
-                "responses": {
-                    "200": {
-                        "description": "success",
-                        "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/response.Photo"
-                            }
-                        }
-                    }
-                }
-            },
             "post": {
                 "security": [
                     {
@@ -260,7 +242,62 @@ const docTemplate = `{
                         "in": "formData"
                     }
                 ],
-                "responses": {}
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v0/photos/all": {
+            "get": {
+                "description": "Get all photos from all users (public)",
+                "tags": [
+                    "photo"
+                ],
+                "summary": "List All Photos",
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/response.Photo"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v0/photos/me": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Get current user's own photos",
+                "tags": [
+                    "photo"
+                ],
+                "summary": "List My Photos",
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/response.Photo"
+                            }
+                        }
+                    }
+                }
             }
         },
         "/api/v0/photos/{id}": {
@@ -473,24 +510,6 @@ const docTemplate = `{
             }
         },
         "/api/v0/videos": {
-            "get": {
-                "description": "Crealistte Video",
-                "tags": [
-                    "video"
-                ],
-                "summary": "List Video",
-                "responses": {
-                    "200": {
-                        "description": "success",
-                        "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/response.Video"
-                            }
-                        }
-                    }
-                }
-            },
             "post": {
                 "security": [
                     {
@@ -524,12 +543,67 @@ const docTemplate = `{
                         "in": "formData"
                     }
                 ],
-                "responses": {}
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v0/videos/all": {
+            "get": {
+                "description": "Get all videos from all users (public)",
+                "tags": [
+                    "video"
+                ],
+                "summary": "List All Videos",
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/response.Video"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v0/videos/me": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Get current user's own videos",
+                "tags": [
+                    "video"
+                ],
+                "summary": "List My Videos",
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/response.Video"
+                            }
+                        }
+                    }
+                }
             }
         },
         "/api/v0/videos/{id}": {
             "get": {
-                "description": "Get Video",
+                "description": "Get Video by ID",
                 "tags": [
                     "video"
                 ],

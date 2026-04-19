@@ -49,13 +49,14 @@ func (v *videoRepository) GetByID(ctx context.Context, videoID domain.VideoID) (
 	return m.ToDomain(), nil
 }
 
-func (v *videoRepository) List(ctx context.Context) ([]domain.Video, error) {
+func (v *videoRepository) ListByUserID(ctx context.Context, userID domain.UserID) ([]domain.Video, error) {
 	var m []models.Video
-	err := v.psqlDB.Select(ctx, &m, `SELECT video_id, user_id, thumbnail_url, title, description, video_url, created_at, updated_at 
-	FROM videos`)
+	err := v.psqlDB.Select(ctx, &m,
+		`SELECT video_id, user_id, thumbnail_url, title, description, video_url, created_at, updated_at 
+		 FROM videos WHERE user_id=$1 ORDER BY created_at DESC`,
+		uuid.UUID(userID))
 	if err != nil {
 		return nil, err
-
 	}
 	videos := make([]domain.Video, len(m))
 	for i, v := range m {
@@ -74,4 +75,23 @@ func (v *videoRepository) Delete(ctx context.Context, videoID domain.VideoID) er
 		return err
 	}
 	return nil
+}
+
+func (v *videoRepository) ListAll(ctx context.Context) ([]domain.Video, error) {
+	var m []models.Video
+	err := v.psqlDB.Select(ctx, &m, `SELECT * FROM videos ORDER BY created_at DESC`)
+	if err != nil {
+		return nil, err
+	}
+	videos := make([]domain.Video, len(m))
+	for i, v := range m {
+		videos[i] = v.ToDomain()
+	}
+	return videos, nil
+}
+
+// DeleteByUserID
+func (v *videoRepository) DeleteByUserID(ctx context.Context, userID domain.UserID) error {
+	_, err := v.psqlDB.Exec(ctx, `DELETE FROM videos WHERE user_id=$1`, uuid.UUID(userID))
+	return err
 }

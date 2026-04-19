@@ -64,6 +64,22 @@ func (p *photoRepository) List(ctx context.Context) ([]domain.Photo, error) {
 	return photos, nil
 }
 
+func (p *photoRepository) ListByUserID(ctx context.Context, userID domain.UserID) ([]domain.Photo, error) {
+	var m []models.Photo
+	err := p.psqlDB.Select(ctx, &m,
+		`SELECT photo_id, user_id, title, description, photo_url, created_at, updated_at 
+		 FROM photos WHERE user_id=$1 ORDER BY created_at DESC`,
+		uuid.UUID(userID))
+	if err != nil {
+		return nil, err
+	}
+	photos := make([]domain.Photo, len(m))
+	for i, p := range m {
+		photos[i] = p.ToDomain()
+	}
+	return photos, nil
+}
+
 func (p *photoRepository) Delete(ctx context.Context, photoID domain.PhotoID) error {
 	_, err := p.psqlDB.Exec(ctx,
 		`DELETE FROM photos WHERE photo_id=$1`, uuid.UUID(photoID))
@@ -74,4 +90,10 @@ func (p *photoRepository) Delete(ctx context.Context, photoID domain.PhotoID) er
 		return err
 	}
 	return nil
+}
+
+// DeleteByUserID
+func (p *photoRepository) DeleteByUserID(ctx context.Context, userID domain.UserID) error {
+	_, err := p.psqlDB.Exec(ctx, `DELETE FROM photos WHERE user_id=$1`, uuid.UUID(userID))
+	return err
 }

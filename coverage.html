@@ -1,0 +1,4809 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>cmd: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">blok/cmd/main.go (0.0%)</option>
+				
+				<option value="file1">blok/docs/docs.go (0.0%)</option>
+				
+				<option value="file2">blok/internal/app/app.go (0.0%)</option>
+				
+				<option value="file3">blok/internal/app/server/handlers.go (0.0%)</option>
+				
+				<option value="file4">blok/internal/app/server/routes.go (0.0%)</option>
+				
+				<option value="file5">blok/internal/app/server/server.go (0.0%)</option>
+				
+				<option value="file6">blok/internal/config/config.go (0.0%)</option>
+				
+				<option value="file7">blok/internal/controller/http/request/comment.go (0.0%)</option>
+				
+				<option value="file8">blok/internal/controller/http/request/like.go (0.0%)</option>
+				
+				<option value="file9">blok/internal/controller/http/request/photo.go (0.0%)</option>
+				
+				<option value="file10">blok/internal/controller/http/request/user.go (0.0%)</option>
+				
+				<option value="file11">blok/internal/controller/http/request/video.go (0.0%)</option>
+				
+				<option value="file12">blok/internal/controller/http/response/all_media.go (0.0%)</option>
+				
+				<option value="file13">blok/internal/controller/http/response/comment.go (0.0%)</option>
+				
+				<option value="file14">blok/internal/controller/http/response/like.go (0.0%)</option>
+				
+				<option value="file15">blok/internal/controller/http/response/photo.go (0.0%)</option>
+				
+				<option value="file16">blok/internal/controller/http/response/user.go (0.0%)</option>
+				
+				<option value="file17">blok/internal/controller/http/response/video.go (0.0%)</option>
+				
+				<option value="file18">blok/internal/controller/http/v0/all_media.go (0.0%)</option>
+				
+				<option value="file19">blok/internal/controller/http/v0/comment.go (0.0%)</option>
+				
+				<option value="file20">blok/internal/controller/http/v0/like.go (0.0%)</option>
+				
+				<option value="file21">blok/internal/controller/http/v0/photo.go (0.0%)</option>
+				
+				<option value="file22">blok/internal/controller/http/v0/user.go (0.0%)</option>
+				
+				<option value="file23">blok/internal/controller/http/v0/video.go (0.0%)</option>
+				
+				<option value="file24">blok/internal/database/postgres/postgres.go (0.0%)</option>
+				
+				<option value="file25">blok/internal/middleware/auth_middleware.go (0.0%)</option>
+				
+				<option value="file26">blok/internal/middleware/jwt.go (0.0%)</option>
+				
+				<option value="file27">blok/internal/middleware/manager.go (0.0%)</option>
+				
+				<option value="file28">blok/internal/models/all_media.go (0.0%)</option>
+				
+				<option value="file29">blok/internal/models/comments.go (0.0%)</option>
+				
+				<option value="file30">blok/internal/models/like.go (0.0%)</option>
+				
+				<option value="file31">blok/internal/models/photo.go (0.0%)</option>
+				
+				<option value="file32">blok/internal/models/user.go (0.0%)</option>
+				
+				<option value="file33">blok/internal/models/video.go (0.0%)</option>
+				
+				<option value="file34">blok/internal/repository/postgres/all_media.go (0.0%)</option>
+				
+				<option value="file35">blok/internal/repository/postgres/comment.go (0.0%)</option>
+				
+				<option value="file36">blok/internal/repository/postgres/like.go (0.0%)</option>
+				
+				<option value="file37">blok/internal/repository/postgres/photo.go (0.0%)</option>
+				
+				<option value="file38">blok/internal/repository/postgres/user.go (48.6%)</option>
+				
+				<option value="file39">blok/internal/repository/postgres/video.go (0.0%)</option>
+				
+				<option value="file40">blok/internal/service/all_media.go (0.0%)</option>
+				
+				<option value="file41">blok/internal/service/comment.go (0.0%)</option>
+				
+				<option value="file42">blok/internal/service/like.go (0.0%)</option>
+				
+				<option value="file43">blok/internal/service/photo.go (0.0%)</option>
+				
+				<option value="file44">blok/internal/service/user.go (0.0%)</option>
+				
+				<option value="file45">blok/internal/service/video.go (0.0%)</option>
+				
+				<option value="file46">blok/pkg/connection/db.go (0.0%)</option>
+				
+				<option value="file47">blok/pkg/connection/transaction.go (0.0%)</option>
+				
+				<option value="file48">blok/pkg/httphelper/httphelper.go (0.0%)</option>
+				
+				<option value="file49">blok/pkg/httphelper/reqvalidator.go (0.0%)</option>
+				
+				<option value="file50">blok/pkg/logger/logger.go (0.0%)</option>
+				
+				<option value="file51">blok/pkg/utilities/image.go (0.0%)</option>
+				
+				<option value="file52">blok/pkg/utilities/multiple_image.go (0.0%)</option>
+				
+				<option value="file53">blok/pkg/utilities/password.go (87.5%)</option>
+				
+				<option value="file54">blok/pkg/utilities/remove_file.go (0.0%)</option>
+				
+				<option value="file55">blok/pkg/utilities/single_image_utils.go (0.0%)</option>
+				
+				<option value="file56">blok/pkg/utilities/video.go (0.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package main
+
+import (
+        "blok/internal/app"
+        "log"
+)
+
+// @title My Blok Project
+// @version 1.0
+// @description API for my blok project
+// @schemas http, https
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name authorization
+func main() <span class="cov0" title="0">{
+        log.Println("Starting Blok")
+        err := app.Run()
+        if err != nil </span><span class="cov0" title="0">{
+                log.Printf("failed to start application: %v", err)
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">// Package docs Code generated by swaggo/swag. DO NOT EDIT
+package docs
+
+import "github.com/swaggo/swag"
+
+const docTemplate = `{
+    "schemes": {{ marshal .Schemes }},
+    "swagger": "2.0",
+    "info": {
+        "description": "{{escape .Description}}",
+        "title": "{{.Title}}",
+        "contact": {},
+        "version": "{{.Version}}"
+    },
+    "host": "{{.Host}}",
+    "basePath": "{{.BasePath}}",
+    "paths": {
+        "/api/v0/comments": {
+            "get": {
+                "description": "List Comments",
+                "tags": [
+                    "comment"
+                ],
+                "summary": "List Comments",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Video ID",
+                        "name": "video_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Photo ID",
+                        "name": "photo_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/response.Comment"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Create Comment",
+                "tags": [
+                    "comment"
+                ],
+                "summary": "Create Comment",
+                "parameters": [
+                    {
+                        "description": "Comment",
+                        "name": "user",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/request.CreateComment"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/v0/likes": {
+            "get": {
+                "description": "List Likes",
+                "tags": [
+                    "like"
+                ],
+                "summary": "List Likes",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Video ID",
+                        "name": "video_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Photo ID",
+                        "name": "photo_id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/response.Like"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Create Like",
+                "tags": [
+                    "like"
+                ],
+                "summary": "Create Like",
+                "parameters": [
+                    {
+                        "description": "Like",
+                        "name": "user",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/request.CreateLike"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    }
+                }
+            }
+        },
+        "/api/v0/likes/{id}": {
+            "delete": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Delete Like",
+                "tags": [
+                    "like"
+                ],
+                "summary": "Delete Like",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Like ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    }
+                }
+            }
+        },
+        "/api/v0/media": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "List all media except current user",
+                "tags": [
+                    "media"
+                ],
+                "summary": "List All Media",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "default": 10,
+                        "description": "Limit",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "default": 0,
+                        "description": "Offset",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/response.AllMedia"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v0/photos": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Create Photo",
+                "tags": [
+                    "photo"
+                ],
+                "summary": "Create Photo",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Title",
+                        "name": "title",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Description",
+                        "name": "description",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "file",
+                        "description": "Photo file",
+                        "name": "photo",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v0/photos/all": {
+            "get": {
+                "description": "Get all photos from all users (public)",
+                "tags": [
+                    "photo"
+                ],
+                "summary": "List All Photos",
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/response.Photo"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v0/photos/me": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Get current user's own photos",
+                "tags": [
+                    "photo"
+                ],
+                "summary": "List My Photos",
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/response.Photo"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v0/photos/{id}": {
+            "get": {
+                "description": "Get Photo",
+                "tags": [
+                    "photo"
+                ],
+                "summary": "Get Photo",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Photo ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "$ref": "#/definitions/response.Photo"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Delete Photo",
+                "tags": [
+                    "photo"
+                ],
+                "summary": "Delete Photo",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Photo ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    }
+                }
+            }
+        },
+        "/api/v0/users/login": {
+            "post": {
+                "description": "Login",
+                "tags": [
+                    "users"
+                ],
+                "summary": "Login",
+                "parameters": [
+                    {
+                        "description": "User",
+                        "name": "user",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/request.LoginUser"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "$ref": "#/definitions/response.TokenResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v0/users/me": {
+            "get": {
+                "description": "Get",
+                "tags": [
+                    "users"
+                ],
+                "summary": "Get",
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "$ref": "#/definitions/response.User"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Update User",
+                "tags": [
+                    "users"
+                ],
+                "summary": "Update User",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Old Password",
+                        "name": "old_password",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "description": "New Password",
+                        "name": "new_password",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Username",
+                        "name": "username",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Email",
+                        "name": "email",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "file",
+                        "description": "Photo",
+                        "name": "photo",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Delete User",
+                "tags": [
+                    "users"
+                ],
+                "summary": "Delete User",
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    }
+                }
+            }
+        },
+        "/api/v0/users/register": {
+            "post": {
+                "description": "Create User",
+                "tags": [
+                    "users"
+                ],
+                "summary": "Create User",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Username",
+                        "name": "username",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Email",
+                        "name": "email",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Password",
+                        "name": "password",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "file",
+                        "description": "Photo",
+                        "name": "photo",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "$ref": "#/definitions/response.TokenResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v0/videos": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Create Video",
+                "tags": [
+                    "video"
+                ],
+                "summary": "Create Video",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Title",
+                        "name": "title",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Description",
+                        "name": "description",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "file",
+                        "description": "Video file",
+                        "name": "video",
+                        "in": "formData"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v0/videos/all": {
+            "get": {
+                "description": "Get all videos from all users (public)",
+                "tags": [
+                    "video"
+                ],
+                "summary": "List All Videos",
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/response.Video"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v0/videos/me": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Get current user's own videos",
+                "tags": [
+                    "video"
+                ],
+                "summary": "List My Videos",
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/response.Video"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v0/videos/{id}": {
+            "get": {
+                "description": "Get Video by ID",
+                "tags": [
+                    "video"
+                ],
+                "summary": "Get Video",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Video ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "$ref": "#/definitions/response.Video"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Delete Video",
+                "tags": [
+                    "video"
+                ],
+                "summary": "Delete Video",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Video ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "request.CreateComment": {
+            "type": "object",
+            "properties": {
+                "content": {
+                    "type": "string"
+                },
+                "photo_id": {
+                    "type": "string"
+                },
+                "video_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "request.CreateLike": {
+            "type": "object",
+            "properties": {
+                "photo_id": {
+                    "type": "string"
+                },
+                "video_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "request.LoginUser": {
+            "type": "object",
+            "properties": {
+                "password": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "response.AllMedia": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "media_id": {
+                    "type": "string"
+                },
+                "media_type": {
+                    "type": "string"
+                },
+                "media_url": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "response.Comment": {
+            "type": "object",
+            "properties": {
+                "comment_id": {
+                    "type": "integer"
+                },
+                "content": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "photo_id": {
+                    "type": "string"
+                },
+                "video_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "response.Like": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "like_id": {
+                    "type": "integer"
+                },
+                "photo_id": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                },
+                "video_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "response.Photo": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "photo_id": {
+                    "type": "string"
+                },
+                "photo_url": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "response.TokenResponse": {
+            "type": "object",
+            "properties": {
+                "token": {
+                    "type": "string"
+                }
+            }
+        },
+        "response.User": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                },
+                "user_photo": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "response.Video": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "thumbnail_url": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                },
+                "video_id": {
+                    "type": "string"
+                },
+                "video_url": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "BearerAuth": {
+            "type": "apiKey",
+            "name": "authorization",
+            "in": "header"
+        }
+    }
+}`
+
+// SwaggerInfo holds exported Swagger Info so clients can modify it
+var SwaggerInfo = &amp;swag.Spec{
+        Version:          "1.0",
+        Host:             "",
+        BasePath:         "",
+        Schemes:          []string{},
+        Title:            "My Blok Project",
+        Description:      "API for my blok project",
+        InfoInstanceName: "swagger",
+        SwaggerTemplate:  docTemplate,
+        LeftDelim:        "{{",
+        RightDelim:       "}}",
+}
+
+func init() <span class="cov0" title="0">{
+        swag.Register(SwaggerInfo.InstanceName(), SwaggerInfo)
+}</span>
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package app
+
+import (
+        "blok/internal/app/server"
+        "blok/internal/config"
+        "blok/internal/database/postgres"
+        "blok/internal/middleware"
+        "blok/pkg/connection"
+        "blok/pkg/logger"
+        "context"
+
+        "github.com/joho/godotenv"
+        "go.uber.org/zap"
+)
+
+func Run() error <span class="cov0" title="0">{
+        //env yukle
+        godotenv.Load()
+        ctx := context.Background()
+
+        //intialize zap logger.
+        logger, err := logger.NewZapLogger()
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        // intialize config.
+        <span class="cov0" title="0">cfg := config.LoadConfig()
+
+        // intialize databases.
+        psqlDB, err := connection.NewDBConnection(ctx, cfg.Postgres)
+        if err != nil </span><span class="cov0" title="0">{
+                logger.Error("err: app.NewDB", zap.Error(err))
+                return err
+        }</span>
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                psqlDB.Close()
+                logger.Info("database connection successfully complated")
+        }</span>()
+
+        // intialize psqlDataStore
+        <span class="cov0" title="0">psqlDataStore := postgres.NewPSQLDBStore(psqlDB)
+
+        mdwManager := middleware.NewMDWManager(*cfg)
+
+        // intialize new server.
+        srv := server.NewServer(logger, *cfg, psqlDataStore, *mdwManager)
+        if err := srv.RunServer(); err != nil </span><span class="cov0" title="0">{
+                logger.Error("app.srv.RunHttpServer", zap.Error(err))
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package server
+
+import (
+        v0 "blok/internal/controller/http/v0"
+        "blok/internal/service"
+
+        "github.com/gofiber/fiber/v2"
+        "github.com/gofiber/fiber/v2/middleware/cors"
+)
+
+func (s *Server) MapHandlers() <span class="cov0" title="0">{
+        // ✅ CORS iň BAŞDA bolmaly - hemme zatdan öň!
+        s.server.Use(cors.New(cors.Config{
+                AllowOrigins:     "*",
+                AllowHeaders:     "Origin, Content-Type, Accept, Authorization, X-Request-ID, Content-Length",
+                AllowMethods:     "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS",
+                AllowCredentials: false,
+        }))
+
+        // Store logger in context for error handling
+        s.server.Use(func(c *fiber.Ctx) error </span><span class="cov0" title="0">{
+                c.Locals("logger", s.logger)
+                return c.Next()
+        }</span>)
+
+        <span class="cov0" title="0">s.server.Get("/ping", func(c *fiber.Ctx) error </span><span class="cov0" title="0">{
+                return c.Status(fiber.StatusOK).JSON(fiber.Map{
+                        "message": "successfully worked",
+                })
+        }</span>)
+
+        // init usecases.
+        <span class="cov0" title="0">userUC := service.NewUserUseCase(s.psqlStore, &amp;s.middleware)
+        videoUC := service.NewVideoUseCase(s.psqlStore)
+        photoUC := service.NewPhotoUseCase(s.psqlStore)
+        commentUC := service.NewCommentUseCase(s.psqlStore)
+        allMediaUC := service.NewAllMediaUseCase(s.psqlStore)
+        likeUC := service.NewLikeUseCase(s.psqlStore)
+        // init handlers.
+        userController := v0.NewUserController(userUC)
+        videoController := v0.NewVideoController(videoUC)
+        photoController := v0.NewPhotoController(photoUC)
+        commentController := v0.NewCommentController(commentUC)
+        allMediaController := v0.NewAllMediaController(allMediaUC)
+        likeController := v0.NewLikeController(likeUC)
+        // v0 group.
+        v0 := s.server.Group("/api/v0")
+
+        // init routes.
+        s.MapRoutes(v0, Handler{
+                User:     userController,
+                Video:    videoController,
+                Photo:    photoController,
+                Comment:  commentController,
+                AllMedia: allMediaController,
+                Like:     likeController,
+        })</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package server
+
+import (
+        v0_interface "blok/internal/controller/http/v0/interface"
+
+        "github.com/gofiber/fiber/v2"
+)
+
+type Handler struct {
+        User     v0_interface.UserController
+        Video    v0_interface.VideoController
+        Photo    v0_interface.PhotoController
+        Comment  v0_interface.CommentController
+        AllMedia v0_interface.AllMediaController
+        Like     v0_interface.LikeController
+}
+
+func (s *Server) MapRoutes(r fiber.Router, h Handler) <span class="cov0" title="0">{
+        // users
+        users := r.Group("/users")
+        users.Post("/register", h.User.Register)
+        users.Post("/login", h.User.Login)
+        users.Put("/me", s.middleware.AuthMiddleware(), h.User.Update)
+        users.Delete("/me", s.middleware.AuthMiddleware(), h.User.Delete)
+        users.Get("/me", s.middleware.AuthMiddleware(), h.User.Get)
+
+        // videos
+        videos := r.Group("/videos")
+        videos.Get("/all", h.Video.ListAllVideos)
+        videos.Get("/me", s.middleware.AuthMiddleware(), h.Video.ListMyVideos)
+        videos.Get("/:id", h.Video.GetVideo)
+        videos.Post("/", s.middleware.AuthMiddleware(), h.Video.CreateVideo)
+        videos.Delete("/:id", s.middleware.AuthMiddleware(), h.Video.DeleteVideo)
+
+        // photos
+        photos := r.Group("/photos")
+        photos.Get("/all", h.Photo.ListAllPhotos)
+        photos.Get("/me", s.middleware.AuthMiddleware(), h.Photo.ListMyPhotos)
+        photos.Get("/:id", h.Photo.GetPhoto)
+        photos.Post("/", s.middleware.AuthMiddleware(), h.Photo.CreatePhoto)
+        photos.Delete("/:id", s.middleware.AuthMiddleware(), h.Photo.DeletePhoto)
+
+        // comments
+        comments := r.Group("/comments")
+        comments.Get("/", h.Comment.ListComments)
+        comments.Post("/", s.middleware.AuthMiddleware(), h.Comment.CreateComment)
+
+        // all media
+        r.Get("/media", s.middleware.AuthMiddleware(), h.AllMedia.ListAllMedia)
+
+        // likes
+        likes := r.Group("/likes")
+        likes.Get("/", h.Like.ListLikes)
+        likes.Post("/", s.middleware.AuthMiddleware(), h.Like.CreateLike)
+        likes.Delete("/:id", s.middleware.AuthMiddleware(), h.Like.DeleteLike)
+}</span>
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package server
+
+import (
+        "blok/docs"
+        "blok/internal/config"
+        "blok/internal/database"
+        "blok/internal/middleware"
+        "blok/pkg/logger"
+        "context"
+        "errors"
+        "net/http"
+        "os"
+        "os/signal"
+        "syscall"
+        "time"
+
+        "github.com/gofiber/fiber/v2"
+        fiberSwagger "github.com/swaggo/fiber-swagger"
+        "go.uber.org/zap"
+)
+
+type Server struct {
+        server     *fiber.App
+        cfg        config.BlokConfig
+        logger     logger.Logger
+        psqlStore  database.PSQLDBStore
+        middleware middleware.MDWManager
+}
+
+func NewServer(logger logger.Logger, cfg config.BlokConfig, psqlStore database.PSQLDBStore, middleware middleware.MDWManager) *Server <span class="cov0" title="0">{
+        return &amp;Server{cfg: cfg, logger: logger, psqlStore: psqlStore, server: fiber.New(), middleware: middleware}
+}</span>
+
+func (s *Server) RunServer() error <span class="cov0" title="0">{
+        quit := make(chan os.Signal, 1)
+        signal.Notify(quit, os.Interrupt, syscall.SIGTERM)
+
+        if s.cfg.Server.Env != "prod" </span><span class="cov0" title="0">{
+                s.server.Get("/swagger/*", fiberSwagger.WrapHandler)
+                docs.SwaggerInfo.Host = s.cfg.Server.EndPoint
+        }</span>
+
+        <span class="cov0" title="0">s.server.Static("/uploads", "./uploads")
+
+        s.MapHandlers()
+
+        go func() </span><span class="cov0" title="0">{
+                if err := s.server.Listen("0.0.0.0:" + s.cfg.Server.Port); err != nil &amp;&amp; !errors.Is(err, http.ErrServerClosed) </span><span class="cov0" title="0">{
+                        s.logger.Error("error running http port", zap.Error(err))
+                }</span>
+        }()
+
+        <span class="cov0" title="0">&lt;-quit
+        s.logger.Info("got interruption signal")
+
+        ctx, cancel := context.WithTimeout(context.Background(), time.Second*10)
+        defer cancel()
+
+        shutdownCh := make(chan struct{})
+        go func() </span><span class="cov0" title="0">{
+                if err := s.server.Shutdown(); err != nil </span><span class="cov0" title="0">{
+                        s.logger.Error("error shutting down fiber app", zap.Error(err))
+                }</span>
+                <span class="cov0" title="0">close(shutdownCh)</span>
+        }()
+
+        <span class="cov0" title="0">select </span>{
+        case &lt;-shutdownCh:<span class="cov0" title="0">
+                return nil</span>
+        case &lt;-ctx.Done():<span class="cov0" title="0">
+                return ctx.Err()</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package config
+
+import (
+        "fmt"
+        "log"
+        "net"
+        "os"
+        "sync"
+)
+
+var (
+        cfg  BlokConfig
+        once sync.Once
+)
+
+// Ensure StockServiceConfig implements Config interface.
+var _ Config = (*BlokConfig)(nil)
+
+// Config interface provides methods to a retrieve a configuration values for stocks service.
+type Config interface {
+        Address() string
+        SrvConfig() ServerConfig
+        DBConfig() PostgresConfig
+}
+
+type BlokConfig struct {
+        Server   ServerConfig
+        Postgres PostgresConfig
+        Jwt      Jwt
+        ApiKey   ApiKey
+}
+
+type ServerConfig struct {
+        ServiceName string
+        Host        string
+        Port        string
+        EndPoint    string
+        Env         string
+}
+
+type PostgresConfig struct {
+        Host     string
+        Port     string
+        DBName   string
+        User     string
+        Password string
+        SslMode  string
+}
+
+type Jwt struct {
+        SecretKey string
+}
+
+type ApiKey struct {
+        Key string
+}
+
+func LoadConfig() *BlokConfig <span class="cov0" title="0">{
+        once.Do(func() </span><span class="cov0" title="0">{
+                cfg = BlokConfig{
+                        Server: ServerConfig{
+                                Host:     getEnv("APP_HOST", ""),
+                                Port:     getEnv("APP_PORT", ""),
+                                EndPoint: getEnv("APP_ENDPOINT", ""),
+                                Env:      getEnv("ENV", ""),
+                        },
+                        Postgres: PostgresConfig{
+                                Host:     getEnv("POSTGRES_HOST", ""),
+                                Port:     getEnv("POSTGRES_PORT", ""),
+                                DBName:   getEnv("POSTGRES_DB", ""),
+                                User:     getEnv("POSTGRES_USER", ""),
+                                Password: getEnv("POSTGRES_PASSWORD", ""),
+                                SslMode:  getEnv("POSTGRES_SSLMODE", ""),
+                        },
+                        Jwt: Jwt{
+                                SecretKey: getEnv("JWT_SECRET_KEY", ""),
+                        },
+                        ApiKey: ApiKey{
+                                Key: getEnv("API_KEY", ""),
+                        },
+                }
+
+                log.Println("Configuration loaded successfully")
+        }</span>)
+
+        <span class="cov0" title="0">return &amp;cfg</span>
+}
+
+func getEnv(key, defaultValue string) string <span class="cov0" title="0">{
+        if value, exists := os.LookupEnv(key); exists </span><span class="cov0" title="0">{
+                return value
+        }</span>
+        <span class="cov0" title="0">return defaultValue</span>
+}
+
+// Address returns the server address in format host:port.
+func (c *BlokConfig) Address() string <span class="cov0" title="0">{
+        return net.JoinHostPort("", c.Server.Port)
+}</span>
+
+func (c *BlokConfig) SrvConfig() ServerConfig <span class="cov0" title="0">{
+        return c.Server
+}</span>
+
+// DbConfig returns the postgresql configuration.
+func (c *BlokConfig) DBConfig() PostgresConfig <span class="cov0" title="0">{
+        return c.Postgres
+}</span>
+
+// GenerateDSN returns a psql url.
+func (p *PostgresConfig) GenerateDSN() string <span class="cov0" title="0">{
+        return fmt.Sprintf("postgres://%s:%s@%s:%s/%s?sslmode=disable",
+                p.User, p.Password, p.Host, p.Port, p.DBName,
+        )
+}</span>
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package request
+
+import (
+        "blok/internal/domain"
+
+        "github.com/google/uuid"
+)
+
+type CreateComment struct {
+        VideoID *uuid.UUID `json:"video_id"`
+        PhotoID *uuid.UUID `json:"photo_id"`
+        Content string     `json:"content"`
+}
+
+func (c CreateComment) ToDomain() domain.Comment <span class="cov0" title="0">{
+        var videoID domain.VideoID
+        var photoID domain.PhotoID
+
+        if c.VideoID != nil </span><span class="cov0" title="0">{
+                videoID = domain.VideoID(*c.VideoID)
+        }</span>
+        <span class="cov0" title="0">if c.PhotoID != nil </span><span class="cov0" title="0">{
+                photoID = domain.PhotoID(*c.PhotoID)
+        }</span>
+
+        <span class="cov0" title="0">return domain.Comment{
+                VideoID: videoID,
+                PhotoID: photoID,
+                Content: c.Content,
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package request
+
+import (
+        "blok/internal/domain"
+
+        "github.com/google/uuid"
+)
+
+type CreateLike struct {
+        VideoID *uuid.UUID `json:"video_id"`
+        PhotoID *uuid.UUID `json:"photo_id"`
+}
+
+func (c CreateLike) ToDomain() domain.Like <span class="cov0" title="0">{
+        var videoID domain.VideoID
+        var photoID domain.PhotoID
+
+        if c.VideoID != nil </span><span class="cov0" title="0">{
+                videoID = domain.VideoID(*c.VideoID)
+        }</span>
+        <span class="cov0" title="0">if c.PhotoID != nil </span><span class="cov0" title="0">{
+                photoID = domain.PhotoID(*c.PhotoID)
+        }</span>
+
+        <span class="cov0" title="0">return domain.Like{
+                VideoID: videoID,
+                PhotoID: photoID,
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package request
+
+import (
+        "blok/internal/domain"
+)
+
+type CreatePhoto struct {
+        UserID      domain.UserID `json:"user_id"`
+        Title       string        `json:"title"`
+        Description string        `json:"description"`
+        PhotoURL    string        `json:"photo_url"`
+}
+
+func (c CreatePhoto) ToDomain() domain.Photo <span class="cov0" title="0">{
+        return domain.Photo{
+                UserID:      domain.UserID(c.UserID),
+                Title:       c.Title,
+                Description: c.Description,
+                PhotoURL:    c.PhotoURL,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package request
+
+import "blok/internal/domain"
+
+type RegisterUser struct {
+        Username  string `json:"username"`
+        UserPhoto string `json:"user_photo"`
+        Email     string `json:"email"`
+        Password  string `json:"password"`
+}
+
+func (r RegisterUser) ToDomain() domain.User <span class="cov0" title="0">{
+        return domain.User{
+                Username:  r.Username,
+                UserPhoto: r.UserPhoto,
+                Email:     r.Email,
+                Password:  r.Password,
+        }
+}</span>
+
+type LoginUser struct {
+        Username string `json:"username"`
+        Password string `json:"password"`
+}
+
+func (l LoginUser) ToDomain() domain.User <span class="cov0" title="0">{
+        return domain.User{
+                Username: l.Username,
+                Password: l.Password,
+        }
+}</span>
+
+type UpdateUser struct {
+        Username    string `json:"username"`
+        UserPhoto   string `json:"user_photo"`
+        Email       string `json:"email"`
+        OldPassword string `json:"old_password"`
+        NewPassword string `json:"new_password"`
+}
+
+func (r UpdateUser) ToDomain() domain.User <span class="cov0" title="0">{
+        return domain.User{
+                Username:    r.Username,
+                UserPhoto:   r.UserPhoto,
+                Email:       r.Email,
+                NewPassword: r.NewPassword,
+                OldPassword: r.OldPassword,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package request
+
+import (
+        "blok/internal/domain"
+)
+
+type CreateVideo struct {
+        UserID       domain.UserID `json:"user_id"`
+        Title        string        `json:"title"`
+        Description  string        `json:"description"`
+        VideoURL     string        `json:"video_url"`
+        ThumbnailURL string        `json:"thumbnail_url"`
+}
+
+func (c CreateVideo) ToDomain() domain.Video <span class="cov0" title="0">{
+        return domain.Video{
+                UserID:       domain.UserID(c.UserID),
+                Title:        c.Title,
+                Description:  c.Description,
+                VideoURL:     c.VideoURL,
+                ThumbnailURL: c.ThumbnailURL,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package response
+
+import (
+        "blok/internal/domain"
+        "time"
+
+        "github.com/google/uuid"
+)
+
+type AllMedia struct {
+        MediaID     uuid.UUID `json:"media_id"`
+        UserID      uuid.UUID `json:"user_id"`
+        Title       string    `json:"title"`
+        Description string    `json:"description"`
+        MediaURL    string    `json:"media_url"`
+        MediaType   string    `json:"media_type"`
+        CreatedAt   time.Time `json:"created_at"`
+}
+
+func AllMediaFromDomain(a domain.Media) AllMedia <span class="cov0" title="0">{
+        return AllMedia{
+                MediaID:     a.MediaID,
+                UserID:      uuid.UUID(a.UserID),
+                Title:       a.Title,
+                Description: a.Description,
+                MediaURL:    a.MediaURL,
+                MediaType:   a.MediaType,
+                CreatedAt:   a.CreatedAt,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package response
+
+import (
+        "blok/internal/domain"
+        "time"
+
+        "github.com/google/uuid"
+)
+
+type Comment struct {
+        CommentID int       `json:"comment_id"`
+        VideoID   uuid.UUID `json:"video_id,omitempty"`
+        PhotoID   uuid.UUID `json:"photo_id,omitempty"`
+        CreatedAt time.Time `json:"created_at"`
+        Content   string    `json:"content"`
+}
+
+func CommentFromDomain(c domain.Comment) Comment <span class="cov0" title="0">{
+        return Comment{
+                CommentID: c.CommentID,
+                VideoID:   uuid.UUID(c.VideoID),
+                PhotoID:   uuid.UUID(c.PhotoID),
+                CreatedAt: c.CreatedAt,
+                Content:   c.Content,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package response
+
+import (
+        "blok/internal/domain"
+        "time"
+
+        "github.com/google/uuid"
+)
+
+type Like struct {
+        LikeID    int       `json:"like_id"`
+        UserID    uuid.UUID `json:"user_id"`
+        VideoID   uuid.UUID `json:"video_id,omitempty"`
+        PhotoID   uuid.UUID `json:"photo_id,omitempty"`
+        CreatedAt time.Time `json:"created_at"`
+}
+
+func LikeFromDomain(l domain.Like) Like <span class="cov0" title="0">{
+        return Like{
+                LikeID:    l.LikeID,
+                UserID:    uuid.UUID(l.UserID),
+                VideoID:   uuid.UUID(l.VideoID),
+                PhotoID:   uuid.UUID(l.PhotoID),
+                CreatedAt: l.CreatedAt,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package response
+
+import (
+        "blok/internal/domain"
+        "time"
+
+        "github.com/google/uuid"
+)
+
+type Photo struct {
+        PhotoID     uuid.UUID `json:"photo_id"`
+        UserID      uuid.UUID `json:"user_id"`
+        Title       string    `json:"title"`
+        Description string    `json:"description"`
+        PhotoURL    string    `json:"photo_url"`
+        CreatedAt   time.Time `json:"created_at"`
+        UpdatedAt   time.Time `json:"updated_at"`
+}
+
+func PhotoFromDomain(p domain.Photo) Photo <span class="cov0" title="0">{
+        return Photo{
+                PhotoID:     uuid.UUID(p.PhotoID),
+                UserID:      uuid.UUID(p.UserID),
+                Title:       p.Title,
+                Description: p.Description,
+                PhotoURL:    p.PhotoURL,
+                CreatedAt:   p.CreatedAt,
+                UpdatedAt:   p.UpdatedAt,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package response
+
+import (
+        "blok/internal/domain"
+        "time"
+
+        "github.com/google/uuid"
+)
+
+type User struct {
+        ID        uuid.UUID `json:"user_id"`
+        Username  string    `json:"username"`
+        UserPhoto string    `json:"user_photo"`
+        Email     string    `json:"email"`
+        CreatedAt time.Time `json:"created_at"`
+        UpdatedAt time.Time `json:"updated_at"`
+}
+
+type TokenResponse struct {
+        Token string `json:"token"`
+}
+
+func UserFromDomain(u domain.User) User <span class="cov0" title="0">{
+        return User{
+                ID:        uuid.UUID(u.UserID),
+                Username:  u.Username,
+                UserPhoto: u.UserPhoto,
+                Email:     u.Email,
+                CreatedAt: u.CreatedAt,
+                UpdatedAt: u.UpdatedAt,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package response
+
+import (
+        "blok/internal/domain"
+        "time"
+
+        "github.com/google/uuid"
+)
+
+type Video struct {
+        VideoID      uuid.UUID `json:"video_id"`
+        UserID       uuid.UUID `json:"user_id"`
+        Title        string    `json:"title"`
+        Description  string    `json:"description"`
+        VideoURL     string    `json:"video_url"`
+        ThumbnailURL string    `json:"thumbnail_url"`
+        CreatedAt    time.Time `json:"created_at"`
+        UpdatedAt    time.Time `json:"updated_at"`
+}
+
+func VideoFromDomain(v domain.Video) Video <span class="cov0" title="0">{
+        return Video{
+                VideoID:      uuid.UUID(v.VideoID),
+                UserID:       uuid.UUID(v.UserID),
+                Title:        v.Title,
+                Description:  v.Description,
+                VideoURL:     v.VideoURL,
+                ThumbnailURL: v.ThumbnailURL,
+                CreatedAt:    v.CreatedAt,
+                UpdatedAt:    v.UpdatedAt,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package v0
+
+import (
+        "blok/internal/controller/http/response"
+        "blok/internal/domain"
+        "blok/internal/middleware"
+        service_interface "blok/internal/service/interface"
+        "blok/pkg/httphelper"
+        "strconv"
+
+        "github.com/gofiber/fiber/v2"
+        "github.com/google/uuid"
+)
+
+type allMediaController struct {
+        allMediaUC service_interface.AllMediaService
+}
+
+func NewAllMediaController(allMediaUC service_interface.AllMediaService) *allMediaController <span class="cov0" title="0">{
+        return &amp;allMediaController{allMediaUC: allMediaUC}
+}</span>
+
+// ListAllMedia godoc
+//
+// @Summary         List All Media
+// @Description List all media except current user
+// @Tags                 media
+// @Security        BearerAuth
+// @Param                 limit query int false "Limit" default(10)
+// @Param                 offset query int false "Offset" default(0)
+// @Success         200 {array} response.AllMedia "success"
+// @Router                 /api/v0/media [get]
+func (h *allMediaController) ListAllMedia(c *fiber.Ctx) error <span class="cov0" title="0">{
+        claims := middleware.GetFiberJwtClaims(c)
+        userID, err := uuid.Parse(claims.UserID)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">limit, _ := strconv.Atoi(c.Query("limit", "10"))
+        offset, _ := strconv.Atoi(c.Query("offset", "0"))
+
+        media, err := h.allMediaUC.List(c.Context(), domain.UserID(userID), limit, offset)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">result := make([]response.AllMedia, len(media))
+        for i, v := range media </span><span class="cov0" title="0">{
+                result[i] = response.AllMediaFromDomain(v)
+        }</span>
+
+        <span class="cov0" title="0">return c.Status(fiber.StatusOK).JSON(result)</span>
+}
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">package v0
+
+import (
+        "blok/internal/controller/http/request"
+        "blok/internal/controller/http/response"
+        "blok/internal/domain"
+        "blok/internal/middleware"
+        service_interface "blok/internal/service/interface"
+        "blok/pkg/httphelper"
+        "fmt"
+
+        "github.com/gofiber/fiber/v2"
+        "github.com/google/uuid"
+)
+
+type commentController struct {
+        commentUC service_interface.CommentService
+}
+
+func NewCommentController(commentUC service_interface.CommentService) *commentController <span class="cov0" title="0">{
+        return &amp;commentController{commentUC: commentUC}
+}</span>
+
+// CreateComment godoc
+//
+// @Summary     Create Comment
+// @Description Create Comment
+// @Tags        comment
+// @Security    BearerAuth
+// @Param       user body request.CreateComment true "Comment"
+// @Success     200
+// @Router      /api/v0/comments [post]
+func (h *commentController) CreateComment(c *fiber.Ctx) error <span class="cov0" title="0">{
+        fmt.Println("CREATE COMMENT HANDLER CALLED")
+        var req request.CreateComment
+        if err := httphelper.ReadRequestBody(c, &amp;req); err != nil </span><span class="cov0" title="0">{
+                fmt.Println("READ BODY ERROR:", err)
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+        <span class="cov0" title="0">fmt.Println("REQ:", req)
+
+        claims := middleware.GetFiberJwtClaims(c)
+        userID, err := uuid.Parse(claims.UserID)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">comment := req.ToDomain()
+        comment.UserID = domain.UserID(userID)
+
+        err = h.commentUC.Create(c.Context(), comment)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">return c.SendStatus(fiber.StatusCreated)</span>
+}
+
+// ListComments godoc
+//
+// @Summary     List Comments
+// @Description List Comments
+// @Tags        comment
+// @Param       video_id query string false "Video ID"
+// @Param       photo_id query string false "Photo ID"
+// @Success     200 {array} response.Comment "success"
+// @Router      /api/v0/comments [get]
+func (h *commentController) ListComments(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var videoID *domain.VideoID
+        var photoID *domain.PhotoID
+
+        if v := c.Query("video_id"); v != "" </span><span class="cov0" title="0">{
+                id, err := uuid.Parse(v)
+                if err != nil </span><span class="cov0" title="0">{
+                        return httphelper.WriteJSONError(c, err)
+                }</span>
+                <span class="cov0" title="0">vid := domain.VideoID(id)
+                videoID = &amp;vid</span>
+        }
+
+        <span class="cov0" title="0">if p := c.Query("photo_id"); p != "" </span><span class="cov0" title="0">{
+                id, err := uuid.Parse(p)
+                if err != nil </span><span class="cov0" title="0">{
+                        return httphelper.WriteJSONError(c, err)
+                }</span>
+                <span class="cov0" title="0">pid := domain.PhotoID(id)
+                photoID = &amp;pid</span>
+        }
+
+        <span class="cov0" title="0">comments, err := h.commentUC.List(c.Context(), videoID, photoID)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">result := make([]response.Comment, len(comments))
+        for i, cm := range comments </span><span class="cov0" title="0">{
+                result[i] = response.CommentFromDomain(cm)
+        }</span>
+
+        <span class="cov0" title="0">return c.Status(fiber.StatusOK).JSON(result)</span>
+}
+</pre>
+		
+		<pre class="file" id="file20" style="display: none">package v0
+
+import (
+        "blok/internal/controller/http/request"
+        "blok/internal/controller/http/response"
+        "blok/internal/domain"
+        "blok/internal/middleware"
+        service_interface "blok/internal/service/interface"
+        "blok/pkg/httphelper"
+        "strconv"
+
+        "github.com/gofiber/fiber/v2"
+        "github.com/google/uuid"
+)
+
+type likeController struct {
+        likeUC service_interface.LikeService
+}
+
+func NewLikeController(likeUC service_interface.LikeService) *likeController <span class="cov0" title="0">{
+        return &amp;likeController{likeUC: likeUC}
+}</span>
+
+// CreateLike godoc
+//
+// @Summary     Create Like
+// @Description Create Like
+// @Tags        like
+// @Security    BearerAuth
+// @Param       user body request.CreateLike true "Like"
+// @Success     201
+// @Router      /api/v0/likes [post]
+func (h *likeController) CreateLike(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var req request.CreateLike
+        if err := httphelper.ReadRequestBody(c, &amp;req); err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">claims := middleware.GetFiberJwtClaims(c)
+        userID, err := uuid.Parse(claims.UserID)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">like := req.ToDomain()
+        like.UserID = domain.UserID(userID)
+
+        err = h.likeUC.Create(c.Context(), like)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">return c.SendStatus(fiber.StatusCreated)</span>
+}
+
+// DeleteLike godoc
+//
+// @Summary     Delete Like
+// @Description Delete Like
+// @Tags        like
+// @Security    BearerAuth
+// @Param       id path int true "Like ID"
+// @Success     204
+// @Router      /api/v0/likes/{id} [delete]
+func (h *likeController) DeleteLike(c *fiber.Ctx) error <span class="cov0" title="0">{
+        id, err := strconv.Atoi(c.Params("id"))
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">err = h.likeUC.Delete(c.Context(), id)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">return c.SendStatus(fiber.StatusNoContent)</span>
+}
+
+// ListLikes godoc
+//
+// @Summary     List Likes
+// @Description List Likes
+// @Tags        like
+// @Param       video_id query string false "Video ID"
+// @Param       photo_id query string false "Photo ID"
+// @Success     200 {array} response.Like "success"
+// @Router      /api/v0/likes [get]
+func (h *likeController) ListLikes(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var videoID *domain.VideoID
+        var photoID *domain.PhotoID
+
+        if v := c.Query("video_id"); v != "" </span><span class="cov0" title="0">{
+                id, err := uuid.Parse(v)
+                if err != nil </span><span class="cov0" title="0">{
+                        return httphelper.WriteJSONError(c, err)
+                }</span>
+                <span class="cov0" title="0">vid := domain.VideoID(id)
+                videoID = &amp;vid</span>
+        }
+
+        <span class="cov0" title="0">if p := c.Query("photo_id"); p != "" </span><span class="cov0" title="0">{
+                id, err := uuid.Parse(p)
+                if err != nil </span><span class="cov0" title="0">{
+                        return httphelper.WriteJSONError(c, err)
+                }</span>
+                <span class="cov0" title="0">pid := domain.PhotoID(id)
+                photoID = &amp;pid</span>
+        }
+
+        <span class="cov0" title="0">likes, err := h.likeUC.List(c.Context(), videoID, photoID)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">result := make([]response.Like, len(likes))
+        for i, l := range likes </span><span class="cov0" title="0">{
+                result[i] = response.LikeFromDomain(l)
+        }</span>
+
+        <span class="cov0" title="0">return c.Status(fiber.StatusOK).JSON(result)</span>
+}
+</pre>
+		
+		<pre class="file" id="file21" style="display: none">package v0
+
+import (
+        "blok/internal/controller/http/request"
+        "blok/internal/controller/http/response"
+        "blok/internal/domain"
+        "blok/internal/middleware"
+        service_interface "blok/internal/service/interface"
+        "blok/pkg/httphelper"
+        "os"
+
+        "github.com/chai2010/webp"
+        "github.com/disintegration/imaging"
+        "github.com/gofiber/fiber/v2"
+        "github.com/google/uuid"
+)
+
+type photoController struct {
+        photoUC service_interface.PhotoUseCase
+}
+
+func NewPhotoController(photoUC service_interface.PhotoUseCase) *photoController <span class="cov0" title="0">{
+        return &amp;photoController{photoUC: photoUC}
+}</span>
+
+// CreatePhoto godoc
+//
+// @Summary     Create Photo
+// @Description Create Photo
+// @Tags        photo
+// @Security    BearerAuth
+// @Param       title formData string true "Title"
+// @Param       description formData string true "Description"
+// @Param       photo formData file false "Photo file"
+// @Success     200 {object} map[string]string "success"
+// @Router      /api/v0/photos [post]
+// CreatePhoto
+func (h *photoController) CreatePhoto(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var req request.CreatePhoto
+
+        userID, err := middleware.GetUserIDFromFiber(c)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+        <span class="cov0" title="0">req.UserID = domain.UserID(userID)
+
+        req.Title = c.FormValue("title")
+        req.Description = c.FormValue("description")
+
+        file, err := c.FormFile("photo")
+        if err == nil </span><span class="cov0" title="0">{
+                os.MkdirAll("./uploads/originals", os.ModePerm)
+                os.MkdirAll("./uploads/photos", os.ModePerm)
+
+                // Original surat
+                originalUnique := uuid.New().String() + "_" + file.Filename
+                originalPath := "./uploads/originals/" + originalUnique
+                c.SaveFile(file, originalPath)
+
+                // Webp öwrüp, ölçegle (max width: 1200px)
+                webpUnique := uuid.New().String() + ".webp"
+                webpPath := "./uploads/photos/" + webpUnique
+
+                // Image aç we resize
+                img, err := imaging.Open(originalPath)
+                if err == nil </span><span class="cov0" title="0">{
+                        resized := imaging.Resize(img, 1200, 0, imaging.Lanczos)
+                        out, _ := os.Create(webpPath)
+                        webp.Encode(out, resized, &amp;webp.Options{Quality: 80})
+                        out.Close()
+                }</span>
+
+                <span class="cov0" title="0">req.PhotoURL = "/uploads/photos/" + webpUnique
+
+                // Original faýly poz (indi gerek däl)
+                os.Remove(originalPath)</span>
+        }
+
+        <span class="cov0" title="0">photoID, err := h.photoUC.Create(c.Context(), req.ToDomain())
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">return c.Status(fiber.StatusOK).JSON(fiber.Map{"photo_id": photoID})</span>
+}
+
+// GetPhoto godoc
+//
+// @Summary     Get Photo
+// @Description Get Photo
+// @Tags        photo
+// @Param       id path string true "Photo ID"
+// @Success     200 {object} response.Photo "success"
+// @Router      /api/v0/photos/{id} [get]
+func (h *photoController) GetPhoto(c *fiber.Ctx) error <span class="cov0" title="0">{
+        id, err := uuid.Parse(c.Params("id"))
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+        <span class="cov0" title="0">photo, err := h.photoUC.Get(c.Context(), domain.PhotoID(id))
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">return c.Status(fiber.StatusOK).JSON(response.PhotoFromDomain(photo))</span>
+}
+
+// ListMyPhotos godoc
+//
+// @Summary     List My Photos
+// @Description Get current user's own photos
+// @Tags        photo
+// @Security    BearerAuth
+// @Success     200 {array} response.Photo "success"
+// @Router      /api/v0/photos/me [get]
+func (h *photoController) ListMyPhotos(c *fiber.Ctx) error <span class="cov0" title="0">{
+        userID, err := middleware.GetUserIDFromFiber(c)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">photos, err := h.photoUC.ListByUserID(c.Context(), domain.UserID(userID))
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">result := make([]response.Photo, len(photos))
+        for i, p := range photos </span><span class="cov0" title="0">{
+                result[i] = response.PhotoFromDomain(p)
+        }</span>
+
+        <span class="cov0" title="0">return c.Status(fiber.StatusOK).JSON(result)</span>
+}
+
+// ListAllPhotos godoc
+//
+// @Summary     List All Photos
+// @Description Get all photos from all users (public)
+// @Tags        photo
+// @Success     200 {array} response.Photo "success"
+// @Router      /api/v0/photos/all [get]
+func (h *photoController) ListAllPhotos(c *fiber.Ctx) error <span class="cov0" title="0">{
+        photos, err := h.photoUC.List(c.Context())
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">result := make([]response.Photo, len(photos))
+        for i, p := range photos </span><span class="cov0" title="0">{
+                result[i] = response.PhotoFromDomain(p)
+        }</span>
+
+        <span class="cov0" title="0">return c.Status(fiber.StatusOK).JSON(result)</span>
+}
+
+// DeletePhoto godoc
+//
+// @Summary     Delete Photo
+// @Description Delete Photo
+// @Tags        photo
+// @Security    BearerAuth
+// @Param       id path string true "Photo ID"
+// @Success     204
+// @Router      /api/v0/photos/{id} [delete]
+func (h *photoController) DeletePhoto(c *fiber.Ctx) error <span class="cov0" title="0">{
+        id, err := uuid.Parse(c.Params("id"))
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">err = h.photoUC.Delete(c.Context(), domain.PhotoID(id))
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">return c.SendStatus(fiber.StatusNoContent)</span>
+}
+</pre>
+		
+		<pre class="file" id="file22" style="display: none">package v0
+
+import (
+        "blok/internal/controller/http/request"
+        "blok/internal/controller/http/response"
+        "blok/internal/domain"
+        "blok/internal/middleware"
+        service_interface "blok/internal/service/interface"
+        "blok/pkg/httphelper"
+        "os"
+
+        "github.com/gofiber/fiber/v2"
+        "github.com/google/uuid"
+)
+
+type userController struct {
+        uc service_interface.UserUseCase
+}
+
+func NewUserController(uc service_interface.UserUseCase) *userController <span class="cov0" title="0">{
+        return &amp;userController{uc: uc}
+}</span>
+
+// CreateUser godoc
+//
+// @Summary         Create User
+// @Description Create User
+// @Tags                 users
+// @Param                 username formData string true "Username"
+// @Param                 email formData string true "Email"
+// @Param                 password formData string true "Password"
+// @Param                 photo formData file false "Photo"
+// @Success         200 {object} response.TokenResponse "success"
+// @Router                 /api/v0/users/register [post]
+func (h *userController) Register(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var req request.RegisterUser
+
+        // Multipart ýa JSON barla
+        if c.Get("Content-Type") == "application/json" </span><span class="cov0" title="0">{
+                if err := httphelper.ReadRequestBody(c, &amp;req); err != nil </span><span class="cov0" title="0">{
+                        return httphelper.WriteJSONError(c, err)
+                }</span>
+        } else<span class="cov0" title="0"> {
+                // multipart/form-data
+                req.Username = c.FormValue("username")
+                req.Email = c.FormValue("email")
+                req.Password = c.FormValue("password")
+        }</span>
+
+        // Suraty al
+        <span class="cov0" title="0">file, err := c.FormFile("photo")
+        if err == nil </span><span class="cov0" title="0">{
+                os.MkdirAll("./uploads/profiles", os.ModePerm)
+                uniqueName := uuid.New().String() + "_" + file.Filename // UNIKAL AT!
+                if err = c.SaveFile(file, "./uploads/profiles/"+uniqueName); err != nil </span><span class="cov0" title="0">{
+                        return httphelper.WriteJSONError(c, err)
+                }</span>
+                <span class="cov0" title="0">req.UserPhoto = "./uploads/profiles/" + uniqueName</span>
+        }
+        <span class="cov0" title="0">token, err := h.uc.Register(c.Context(), req.ToDomain())
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">return c.Status(fiber.StatusOK).JSON(response.TokenResponse{Token: token})</span>
+}
+
+// Login godoc
+//
+// @Summary         Login
+// @Description Login
+// @Tags                 users
+// @Param                 user         body          request.LoginUser                 true "User"
+// @Success         200         {object} response.TokenResponse  "success"
+// @Router                 /api/v0/users/login [post]
+func (h *userController) Login(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var req request.LoginUser
+        if err := httphelper.ReadRequestBody(c, &amp;req); err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">token, err := h.uc.Login(c.Context(), req.ToDomain())
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">return c.Status(fiber.StatusOK).JSON(response.TokenResponse{Token: token})</span>
+}
+
+// UpdateUser godoc
+//
+// @Summary     Update User
+// @Description Update User
+// @Tags        users
+// @Security    BearerAuth
+// @Param       old_password formData string false "Old Password"
+// @Param       new_password formData string false "New Password"
+// @Param       username formData string false "Username"
+// @Param       email formData string false "Email"
+// @Param       photo formData file false "Photo"
+// @Success     200
+// @Router      /api/v0/users/me [put]
+func (h *userController) Update(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var req request.UpdateUser
+
+        req.Username = c.FormValue("username")
+        req.Email = c.FormValue("email")
+        req.OldPassword = c.FormValue("old_password")
+        req.NewPassword = c.FormValue("new_password")
+
+        claims := middleware.GetFiberJwtClaims(c)
+        userID, err := uuid.Parse(claims.UserID)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">file, err := c.FormFile("photo")
+        if err == nil </span><span class="cov0" title="0">{
+                os.MkdirAll("./uploads/profiles", os.ModePerm)
+                uniqueName := uuid.New().String() + "_" + file.Filename
+                if err = c.SaveFile(file, "./uploads/profiles/"+uniqueName); err != nil </span><span class="cov0" title="0">{
+                        return httphelper.WriteJSONError(c, err)
+                }</span>
+                <span class="cov0" title="0">req.UserPhoto = "./uploads/profiles/" + uniqueName</span>
+        }
+
+        <span class="cov0" title="0">err = h.uc.Update(c.Context(), domain.UserID(userID), req.ToDomain())
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">return c.SendStatus(fiber.StatusOK)</span>
+}
+
+// DeleteUser godoc
+//
+// @Summary         Delete User
+// @Description Delete User
+// @Tags                users
+// @Security        BearerAuth
+// @Success         204
+// @Router                 /api/v0/users/me [delete]
+func (h *userController) Delete(c *fiber.Ctx) error <span class="cov0" title="0">{
+        claims := middleware.GetFiberJwtClaims(c)
+        userID, err := uuid.Parse(claims.UserID)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">err = h.uc.Delete(c.Context(), domain.UserID(userID))
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">return c.SendStatus(fiber.StatusNoContent)</span>
+}
+
+// Get godoc
+//
+// @Summary         Get
+// @Description Get
+// @Tags                 users
+// @Success         200         {object} response.User  "success"
+// @Router                 /api/v0/users/me [get]
+func (h *userController) Get(c *fiber.Ctx) error <span class="cov0" title="0">{
+        claims := middleware.GetFiberJwtClaims(c)
+        userID, err := uuid.Parse(claims.UserID)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+        <span class="cov0" title="0">user, err := h.uc.Get(c.Context(), domain.UserID(userID))
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">return c.Status(fiber.StatusOK).JSON(response.UserFromDomain(user))</span>
+}
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">package v0
+
+import (
+        "blok/internal/controller/http/request"
+        "blok/internal/controller/http/response"
+        "blok/internal/domain"
+        "blok/internal/middleware"
+        service_interface "blok/internal/service/interface"
+        "blok/pkg/httphelper"
+        "os"
+        "os/exec"
+        "path/filepath"
+
+        "github.com/gofiber/fiber/v2"
+        "github.com/google/uuid"
+)
+
+type videoController struct {
+        videoUC service_interface.VideoUseCase
+}
+
+func NewVideoController(videoUC service_interface.VideoUseCase) *videoController <span class="cov0" title="0">{
+        return &amp;videoController{videoUC: videoUC}
+}</span>
+
+// CreateVideo godoc
+//
+// @Summary     Create Video
+// @Description Create Video
+// @Tags        video
+// @Security    BearerAuth
+// @Param       title formData string true "Title"
+// @Param       description formData string true "Description"
+// @Param       video formData file false "Video file"
+// @Success     200 {object} map[string]string "success"
+// @Router      /api/v0/videos [post]
+// CreateVideo - täze video goşmak
+func (h *videoController) CreateVideo(c *fiber.Ctx) error <span class="cov0" title="0">{
+        var req request.CreateVideo
+
+        userID, err := middleware.GetUserIDFromFiber(c)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+        <span class="cov0" title="0">req.UserID = domain.UserID(userID)
+
+        req.Title = c.FormValue("title")
+        req.Description = c.FormValue("description")
+
+        file, err := c.FormFile("video")
+        if err == nil </span><span class="cov0" title="0">{
+                os.MkdirAll("./uploads/videos", os.ModePerm)
+
+                // Original video
+                videoExt := filepath.Ext(file.Filename)
+                videoUnique := uuid.New().String() + videoExt
+                videoPath := "./uploads/videos/" + videoUnique
+
+                if err = c.SaveFile(file, videoPath); err != nil </span><span class="cov0" title="0">{
+                        return httphelper.WriteJSONError(c, err)
+                }</span>
+                <span class="cov0" title="0">req.VideoURL = "/uploads/videos/" + videoUnique
+
+                // Thumbnail döret
+                thumbUnique := uuid.New().String() + ".jpg"
+                thumbPath := "./uploads/thumbnails/" + thumbUnique
+                os.MkdirAll("./uploads/thumbnails", os.ModePerm)
+
+                // FFmpeg bilen thumbnail döret
+                cmd := exec.Command("ffmpeg",
+                        "-i", videoPath,
+                        "-ss", "00:00:01.000",
+                        "-vframes", "1",
+                        "-vf", "scale=320:-1",
+                        thumbPath,
+                )
+                cmd.Run() // error barlamaly
+
+                req.ThumbnailURL = "/uploads/thumbnails/" + thumbUnique</span>
+        }
+
+        <span class="cov0" title="0">videoID, err := h.videoUC.Create(c.Context(), req.ToDomain())
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">return c.Status(fiber.StatusOK).JSON(fiber.Map{"video_id": videoID})</span>
+}
+
+// GetVideo godoc
+//
+// @Summary     Get Video
+// @Description Get Video by ID
+// @Tags        video
+// @Param       id path string true "Video ID"
+// @Success     200 {object} response.Video "success"
+// @Router      /api/v0/videos/{id} [get]
+func (h *videoController) GetVideo(c *fiber.Ctx) error <span class="cov0" title="0">{
+        id, err := uuid.Parse(c.Params("id"))
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+        <span class="cov0" title="0">video, err := h.videoUC.Get(c.Context(), domain.VideoID(id))
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">return c.Status(fiber.StatusOK).JSON(response.VideoFromDomain(video))</span>
+}
+
+// ListMyVideos godoc
+//
+// @Summary     List My Videos
+// @Description Get current user's own videos
+// @Tags        video
+// @Security    BearerAuth
+// @Success     200 {array} response.Video "success"
+// @Router      /api/v0/videos/me [get]
+func (h *videoController) ListMyVideos(c *fiber.Ctx) error <span class="cov0" title="0">{
+        userID, err := middleware.GetUserIDFromFiber(c)
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">videos, err := h.videoUC.ListByUserID(c.Context(), domain.UserID(userID))
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">result := make([]response.Video, len(videos))
+        for i, v := range videos </span><span class="cov0" title="0">{
+                result[i] = response.VideoFromDomain(v)
+        }</span>
+
+        <span class="cov0" title="0">return c.Status(fiber.StatusOK).JSON(result)</span>
+}
+
+// ListAllVideos godoc
+//
+// @Summary     List All Videos
+// @Description Get all videos from all users (public)
+// @Tags        video
+// @Success     200 {array} response.Video "success"
+// @Router      /api/v0/videos/all [get]
+func (h *videoController) ListAllVideos(c *fiber.Ctx) error <span class="cov0" title="0">{
+        videos, err := h.videoUC.ListAll(c.Context())
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">result := make([]response.Video, len(videos))
+        for i, v := range videos </span><span class="cov0" title="0">{
+                result[i] = response.VideoFromDomain(v)
+        }</span>
+
+        <span class="cov0" title="0">return c.Status(fiber.StatusOK).JSON(result)</span>
+}
+
+// DeleteVideo godoc
+//
+// @Summary     Delete Video
+// @Description Delete Video
+// @Tags        video
+// @Security    BearerAuth
+// @Param       id path string true "Video ID"
+// @Success     204
+// @Router      /api/v0/videos/{id} [delete]
+func (h *videoController) DeleteVideo(c *fiber.Ctx) error <span class="cov0" title="0">{
+        id, err := uuid.Parse(c.Params("id"))
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">err = h.videoUC.Delete(c.Context(), domain.VideoID(id))
+        if err != nil </span><span class="cov0" title="0">{
+                return httphelper.WriteJSONError(c, err)
+        }</span>
+
+        <span class="cov0" title="0">return c.SendStatus(fiber.StatusNoContent)</span>
+}
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package postgres
+
+import (
+        "blok/internal/database"
+        "blok/internal/repository/postgres"
+        postgres_interface "blok/internal/repository/postgres/interface"
+        "blok/pkg/connection"
+        "context"
+        "errors"
+        "fmt"
+        "sync"
+
+        "github.com/jackc/pgx/v5"
+        "go.uber.org/zap"
+)
+
+// Ensuring DataStore implements database.PSQLDBStore.
+var _ database.PSQLDBStore = (*DataStore)(nil)
+
+type DataStore struct {
+        db          connection.DB
+        user        postgres_interface.UserRepository
+        userInit    sync.Once
+        video       postgres_interface.VideoRepository
+        videoInit   sync.Once
+        photo       postgres_interface.PhotoRepository
+        photoInit   sync.Once
+        comment     postgres_interface.CommentRepository
+        commentInit sync.Once
+        media       postgres_interface.MediaRepository
+        mediaInit   sync.Once
+        like        postgres_interface.LikeRepository
+        likeInit    sync.Once
+}
+
+// NewPSQLDBStore creates and returns a new instance of DataStore.
+func NewPSQLDBStore(db connection.DBOps) database.PSQLDBStore <span class="cov0" title="0">{
+        return &amp;DataStore{
+                db: db,
+        }
+}</span>
+
+// WithTransaction method is a transaction method for performing multitasks.
+func (d *DataStore) WithTransaction(ctx context.Context, transactionFn database.Transaction) error <span class="cov0" title="0">{
+        // Assert that the db implements DBOps for transaction capabilities.
+        db, ok := d.db.(connection.DBOps)
+        if !ok </span><span class="cov0" title="0">{
+                return errors.New("[postgres.WithTransaction]: err in type assertion")
+        }</span>
+
+        // begin transaction.
+        <span class="cov0" title="0">tx, err := db.Begin(ctx, pgx.TxOptions{})
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("[postgres.WithTransaction]: err in db.Begin: %w", err)
+        }</span>
+
+        // Ensure the transaction is rolled back if an error occurs.
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err != nil </span><span class="cov0" title="0">{
+                        if rbErr := tx.Rollback(ctx); rbErr != nil </span><span class="cov0" title="0">{
+                                zap.Any("rbErr in tx.Rollback", rbErr)
+                        }</span>
+                        <span class="cov0" title="0">zap.Any("transaction rolled back due to error", err)</span>
+                }
+        }()
+
+        // Wrap the database in the transactional context.
+        <span class="cov0" title="0">transactionalDB := &amp;DataStore{db: tx}
+
+        // Run the transaction function.
+        err = transactionFn(transactionalDB)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("error during transaction function execution: %w", err)
+        }</span>
+
+        // Commit the transaction if no error occurred during execution.
+        <span class="cov0" title="0">if cErr := tx.Commit(ctx); cErr != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("error in committing transaction: %w", cErr)
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (d *DataStore) UserRepo() postgres_interface.UserRepository <span class="cov0" title="0">{
+        d.userInit.Do(func() </span><span class="cov0" title="0">{
+                d.user = postgres.NewUserRepository(d.db)
+        }</span>)
+
+        <span class="cov0" title="0">return d.user</span>
+}
+
+func (d *DataStore) VideoRepo() postgres_interface.VideoRepository <span class="cov0" title="0">{
+        d.videoInit.Do(func() </span><span class="cov0" title="0">{
+                d.video = postgres.NewVideoRepository(d.db)
+        }</span>)
+
+        <span class="cov0" title="0">return d.video</span>
+}
+
+func (d *DataStore) PhotoRepo() postgres_interface.PhotoRepository <span class="cov0" title="0">{
+        d.photoInit.Do(func() </span><span class="cov0" title="0">{
+                d.photo = postgres.NewPhotoRepository(d.db)
+        }</span>)
+
+        <span class="cov0" title="0">return d.photo</span>
+}
+
+func (d *DataStore) CommentRepo() postgres_interface.CommentRepository <span class="cov0" title="0">{
+        d.commentInit.Do(func() </span><span class="cov0" title="0">{
+                d.comment = postgres.NewCommentRepository(d.db)
+        }</span>)
+
+        <span class="cov0" title="0">return d.comment</span>
+}
+
+func (d *DataStore) MediaRepo() postgres_interface.MediaRepository <span class="cov0" title="0">{
+        d.mediaInit.Do(func() </span><span class="cov0" title="0">{
+                d.media = postgres.NewAllMediaRepository(d.db)
+        }</span>)
+        <span class="cov0" title="0">return d.media</span>
+}
+
+func (d *DataStore) LikeRepo() postgres_interface.LikeRepository <span class="cov0" title="0">{
+        d.likeInit.Do(func() </span><span class="cov0" title="0">{
+                d.like = postgres.NewLikeRepository(d.db)
+        }</span>)
+        <span class="cov0" title="0">return d.like</span>
+}
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">package middleware
+
+import (
+        "fmt"
+        "strings"
+        "time"
+
+        "github.com/gofiber/fiber/v2"
+        "github.com/golang-jwt/jwt/v5"
+)
+
+const (
+        claimsTimeLimit = 24 * 7 * time.Hour
+)
+
+type JwtGen interface {
+        GenerateJWT(userID string) (string, error)
+        ValidateJwt(tokenString string) (*SignedDetails, error)
+}
+
+func (mw *MDWManager) AuthMiddleware() fiber.Handler <span class="cov0" title="0">{
+        return func(c *fiber.Ctx) error </span><span class="cov0" title="0">{
+                authHeader := c.Get("Authorization")
+                if authHeader != "" </span><span class="cov0" title="0">{
+                        encodedJwt := strings.TrimPrefix(authHeader, "Bearer ")
+                        if encodedJwt == authHeader </span><span class="cov0" title="0">{
+                                return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{"error": "Invalid authentication scheme"})
+                        }</span>
+
+                        <span class="cov0" title="0">claims, err := mw.ValidateJwt(encodedJwt)
+                        if err != nil </span><span class="cov0" title="0">{
+                                return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{"error": err.Error()})
+                        }</span>
+
+                        <span class="cov0" title="0">c.Locals("claims", claims)
+
+                        return c.Next()</span>
+                } else<span class="cov0" title="0"> {
+                        apiKeyHeader := c.Get("X-API-KEY")
+                        if apiKeyHeader == "" </span><span class="cov0" title="0">{
+                                return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
+                                        "error": "Authorization failed: No valid token or API Key provided",
+                                })
+                        }</span>
+
+                        <span class="cov0" title="0">if apiKeyHeader != mw.cfg.ApiKey.Key </span><span class="cov0" title="0">{
+                                return c.Status(fiber.StatusForbidden).JSON(fiber.Map{"error": "Invalid API Key"})
+                        }</span>
+                }
+
+                <span class="cov0" title="0">return c.Next()</span>
+        }
+}
+
+func (mw *MDWManager) GenerateJWT(userID string) (string, error) <span class="cov0" title="0">{
+        claims := SignedDetails{
+                UserID: userID,
+                RegisteredClaims: jwt.RegisteredClaims{
+                        ExpiresAt: jwt.NewNumericDate(time.Now().Add(claimsTimeLimit)),
+                },
+        }
+
+        token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString([]byte(mw.cfg.Jwt.SecretKey))
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("failed to generate token: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return token, nil</span>
+}
+
+func (mw *MDWManager) ValidateJwt(tokenString string) (*SignedDetails, error) <span class="cov0" title="0">{
+        token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) </span><span class="cov0" title="0">{
+                return []byte(mw.cfg.Jwt.SecretKey), nil
+        }</span>)
+
+        <span class="cov0" title="0">if err != nil || !token.Valid </span><span class="cov0" title="0">{
+                return nil, fiber.NewError(fiber.StatusUnauthorized, "invalid token")
+        }</span>
+
+        <span class="cov0" title="0">claims, ok := token.Claims.(jwt.MapClaims)
+        if !ok || claims["exp"] == nil </span><span class="cov0" title="0">{
+                return nil, fiber.NewError(fiber.StatusUnauthorized, "invalid token claims")
+        }</span>
+
+        <span class="cov0" title="0">expiration := int64(claims["exp"].(float64))
+        if time.Now().Unix() &gt; expiration </span><span class="cov0" title="0">{
+                return nil, fiber.NewError(fiber.StatusUnauthorized, "token expired")
+        }</span>
+
+        <span class="cov0" title="0">userID, ok := claims["user_id"].(string)
+        if !ok </span><span class="cov0" title="0">{
+                return nil, fiber.NewError(fiber.StatusUnauthorized, "invalid user_id claim")
+        }</span>
+
+        <span class="cov0" title="0">return &amp;SignedDetails{
+                RegisteredClaims: jwt.RegisteredClaims{
+                        ExpiresAt: jwt.NewNumericDate(time.Unix(expiration, 0)),
+                },
+                UserID: userID,
+        }, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file26" style="display: none">package middleware
+
+import (
+        "github.com/gofiber/fiber/v2"
+        "github.com/golang-jwt/jwt/v5"
+        "github.com/google/uuid"
+)
+
+type SignedDetails struct {
+        UserID string `json:"user_id"`
+        jwt.RegisteredClaims
+}
+
+// GetFiberJwtClaims - token-dan claim-lary al
+func GetFiberJwtClaims(c *fiber.Ctx) *SignedDetails <span class="cov0" title="0">{
+        claims, ok := c.Locals("claims").(*SignedDetails)
+        if !ok </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        <span class="cov0" title="0">return claims</span>
+}
+
+// GetUserIDFromFiber - JWT-den userID (UUID) al
+func GetUserIDFromFiber(c *fiber.Ctx) (uuid.UUID, error) <span class="cov0" title="0">{
+        claims := GetFiberJwtClaims(c)
+        if claims == nil </span><span class="cov0" title="0">{
+                return uuid.Nil, fiber.NewError(fiber.StatusUnauthorized, "token tapylmady")
+        }</span>
+
+        <span class="cov0" title="0">userID, err := uuid.Parse(claims.UserID)
+        if err != nil </span><span class="cov0" title="0">{
+                return uuid.Nil, fiber.NewError(fiber.StatusUnauthorized, "nädogry user_id")
+        }</span>
+        <span class="cov0" title="0">return userID, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file27" style="display: none">package middleware
+
+import "blok/internal/config"
+
+type MDWManager struct {
+        cfg config.BlokConfig
+}
+
+func NewMDWManager(cfg config.BlokConfig) *MDWManager <span class="cov0" title="0">{
+        return &amp;MDWManager{cfg: cfg}
+}</span>
+</pre>
+		
+		<pre class="file" id="file28" style="display: none">package models
+
+import (
+        "blok/internal/domain"
+        "time"
+
+        "github.com/google/uuid"
+)
+
+type Media struct {
+        MediaID     uuid.UUID `db:"media_id"`
+        UserID      uuid.UUID `db:"user_id"`
+        Title       string    `db:"title"`
+        Description string    `db:"description"`
+        MediaURL    string    `db:"media_url"`
+        MediaType   string    `db:"media_type"`
+        CreatedAt   time.Time `db:"created_at"`
+}
+
+func (m Media) ToDomain() domain.Media <span class="cov0" title="0">{
+        return domain.Media{
+                MediaID:     m.MediaID,
+                UserID:      domain.UserID(m.UserID),
+                Title:       m.Title,
+                Description: m.Description,
+                MediaURL:    m.MediaURL,
+                MediaType:   m.MediaType,
+                CreatedAt:   m.CreatedAt,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file29" style="display: none">package models
+
+import (
+        "blok/internal/domain"
+        "time"
+
+        "github.com/google/uuid"
+)
+
+type Comment struct {
+        CommentID int       `db:"comment_id"`
+        VideoID   uuid.UUID `db:"video_id"`
+        PhotoID   uuid.UUID `db:"photo_id"`
+        UserID    uuid.UUID `db:"user_id"`
+        Content   string    `db:"content"`
+        CreatedAt time.Time `db:"created_at"`
+}
+
+func (c *Comment) ToDomain() domain.Comment <span class="cov0" title="0">{
+        return domain.Comment{
+                CommentID: c.CommentID,
+                VideoID:   domain.VideoID(c.VideoID),
+                PhotoID:   domain.PhotoID(c.PhotoID),
+                UserID:    domain.UserID(c.UserID),
+                Content:   c.Content,
+                CreatedAt: c.CreatedAt,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file30" style="display: none">package models
+
+import (
+        "blok/internal/domain"
+        "time"
+
+        "github.com/google/uuid"
+)
+
+type Like struct {
+        LikeID    int       `db:"like_id"`
+        UserID    uuid.UUID `db:"user_id"`
+        VideoID   uuid.UUID `db:"video_id"`
+        PhotoID   uuid.UUID `db:"photo_id"`
+        CreatedAt time.Time `db:"created_at"`
+}
+
+func (l Like) ToDomain() domain.Like <span class="cov0" title="0">{
+        return domain.Like{
+                LikeID:    l.LikeID,
+                UserID:    domain.UserID(l.UserID),
+                VideoID:   domain.VideoID(l.VideoID),
+                PhotoID:   domain.PhotoID(l.PhotoID),
+                CreatedAt: l.CreatedAt,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file31" style="display: none">package models
+
+import (
+        "blok/internal/domain"
+        "time"
+
+        "github.com/google/uuid"
+)
+
+type Photo struct {
+        ID          uuid.UUID `db:"photo_id"`
+        UserID      uuid.UUID `db:"user_id"`
+        Title       string    `db:"title"`
+        Description string    `db:"description"`
+        PhotoURL    string    `db:"photo_url"`
+        CreatedAt   time.Time `db:"created_at"`
+        UpdatedAt   time.Time `db:"updated_at"`
+}
+
+func (p Photo) ToDomain() domain.Photo <span class="cov0" title="0">{
+        return domain.Photo{
+                PhotoID:     domain.PhotoID(p.ID),
+                UserID:      domain.UserID(p.UserID),
+                Title:       p.Title,
+                Description: p.Description,
+                PhotoURL:    p.PhotoURL,
+                CreatedAt:   p.CreatedAt,
+                UpdatedAt:   p.UpdatedAt,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file32" style="display: none">package models
+
+import (
+        "blok/internal/domain"
+        "time"
+
+        "github.com/google/uuid"
+)
+
+type User struct {
+        ID        uuid.UUID `db:"user_id"`
+        Username  string    `db:"username"`
+        UserPhoto string    `db:"user_photo"`
+        Password  string    `db:"password"`
+        Email     string    `db:"email"`
+        CreatedAt time.Time `db:"created_at"`
+        UpdatedAt time.Time `db:"updated_at"`
+}
+
+func (u User) ToDomain() domain.User <span class="cov0" title="0">{
+        return domain.User{
+                UserID:    domain.UserID(u.ID),
+                UserPhoto: u.UserPhoto,
+                Username:  u.Username,
+                Password:  u.Password,
+                Email:     u.Email,
+                CreatedAt: u.CreatedAt,
+                UpdatedAt: u.UpdatedAt,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file33" style="display: none">package models
+
+import (
+        "blok/internal/domain"
+        "time"
+
+        "github.com/google/uuid"
+)
+
+type Video struct {
+        ID           uuid.UUID `db:"video_id"`
+        UserID       uuid.UUID `db:"user_id"`
+        Title        string    `db:"title"`
+        Description  string    `db:"description"`
+        VideoURL     string    `db:"video_url"`
+        ThumbnailURL string    `db:"thumbnail_url"`
+        CreatedAt    time.Time `db:"created_at"`
+        UpdatedAt    time.Time `db:"updated_at"`
+}
+
+func (v Video) ToDomain() domain.Video <span class="cov0" title="0">{
+        return domain.Video{
+                VideoID:      domain.VideoID(v.ID),
+                UserID:       domain.UserID(v.UserID),
+                Title:        v.Title,
+                Description:  v.Description,
+                VideoURL:     v.VideoURL,
+                ThumbnailURL: v.ThumbnailURL,
+                CreatedAt:    v.CreatedAt,
+                UpdatedAt:    v.UpdatedAt,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file34" style="display: none">package postgres
+
+import (
+        "blok/internal/domain"
+        "blok/internal/models"
+        "blok/pkg/connection"
+        "context"
+
+        "github.com/google/uuid"
+)
+
+type allMediaRepository struct {
+        psqlDB connection.DB
+}
+
+func NewAllMediaRepository(psqlDB connection.DB) *allMediaRepository <span class="cov0" title="0">{
+        return &amp;allMediaRepository{psqlDB: psqlDB}
+}</span>
+
+func (a *allMediaRepository) List(ctx context.Context, userID domain.UserID, limit, offset int) ([]domain.Media, error) <span class="cov0" title="0">{
+        var m []models.Media
+        err := a.psqlDB.Select(ctx, &amp;m,
+                `SELECT * FROM all_media WHERE user_id != $1 ORDER BY created_at DESC LIMIT $2 OFFSET $3`,
+                uuid.UUID(userID), limit, offset)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+        <span class="cov0" title="0">media := make([]domain.Media, len(m))
+        for i, v := range m </span><span class="cov0" title="0">{
+                media[i] = v.ToDomain()
+        }</span>
+        <span class="cov0" title="0">return media, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file35" style="display: none">package postgres
+
+import (
+        "blok/internal/domain"
+        "blok/internal/models"
+        "blok/pkg/connection"
+        "context"
+
+        "github.com/google/uuid"
+)
+
+type commentRepository struct {
+        psqlDB connection.DB
+}
+
+func NewCommentRepository(psqlDB connection.DB) *commentRepository <span class="cov0" title="0">{
+        return &amp;commentRepository{psqlDB: psqlDB}
+}</span>
+
+func (c commentRepository) Create(ctx context.Context, comment domain.Comment) error <span class="cov0" title="0">{
+        var videoID, photoID interface{}
+
+        if uuid.UUID(comment.VideoID) != (uuid.UUID{}) </span><span class="cov0" title="0">{
+                videoID = uuid.UUID(comment.VideoID)
+        }</span>
+        <span class="cov0" title="0">if uuid.UUID(comment.PhotoID) != (uuid.UUID{}) </span><span class="cov0" title="0">{
+                photoID = uuid.UUID(comment.PhotoID)
+        }</span>
+
+        <span class="cov0" title="0">query := `INSERT INTO comments (video_id, photo_id, user_id, content) VALUES($1, $2, $3, $4)`
+        _, err := c.psqlDB.Exec(ctx, query, videoID, photoID, uuid.UUID(comment.UserID), comment.Content)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov0" title="0">return nil</span>
+}
+func (c *commentRepository) List(ctx context.Context, videoID *domain.VideoID, photoID *domain.PhotoID) ([]domain.Comment, error) <span class="cov0" title="0">{
+        var m []models.Comment
+        var err error
+
+        if videoID != nil </span><span class="cov0" title="0">{
+                err = c.psqlDB.Select(ctx, &amp;m, `SELECT comment_id, photo_id, user_id, video_id, content, created_at FROM comments WHERE video_id=$1`, uuid.UUID(*videoID))
+        }</span> else<span class="cov0" title="0"> if photoID != nil </span><span class="cov0" title="0">{
+                err = c.psqlDB.Select(ctx, &amp;m, `SELECT comment_id, photo_id, user_id, video_id, content, created_at FROM comments WHERE photo_id=$1`, uuid.UUID(*photoID))
+        }</span> else<span class="cov0" title="0"> {
+                err = c.psqlDB.Select(ctx, &amp;m, `SELECT comment_id, photo_id, user_id, video_id, content, created_at FROM comments`)
+        }</span>
+
+        <span class="cov0" title="0">if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">comments := make([]domain.Comment, len(m))
+        for i, c := range m </span><span class="cov0" title="0">{
+                comments[i] = c.ToDomain()
+        }</span>
+        <span class="cov0" title="0">return comments, nil</span>
+}
+
+// DeleteByUserID
+func (c *commentRepository) DeleteByUserID(ctx context.Context, userID domain.UserID) error <span class="cov0" title="0">{
+        _, err := c.psqlDB.Exec(ctx, `DELETE FROM comments WHERE user_id=$1`, uuid.UUID(userID))
+        return err
+}</span>
+</pre>
+		
+		<pre class="file" id="file36" style="display: none">package postgres
+
+import (
+        "blok/internal/domain"
+        "blok/internal/models"
+        "blok/pkg/connection"
+        "context"
+
+        "github.com/google/uuid"
+)
+
+type likeRepository struct {
+        psqlDB connection.DB
+}
+
+func NewLikeRepository(psqlDB connection.DB) *likeRepository <span class="cov0" title="0">{
+        return &amp;likeRepository{psqlDB: psqlDB}
+}</span>
+
+func (c likeRepository) Create(ctx context.Context, like domain.Like) error <span class="cov0" title="0">{
+        var videoID, photoID interface{}
+
+        if uuid.UUID(like.VideoID) != (uuid.UUID{}) </span><span class="cov0" title="0">{
+                videoID = uuid.UUID(like.VideoID)
+        }</span>
+        <span class="cov0" title="0">if uuid.UUID(like.PhotoID) != (uuid.UUID{}) </span><span class="cov0" title="0">{
+                photoID = uuid.UUID(like.PhotoID)
+        }</span>
+
+        <span class="cov0" title="0">query := `INSERT INTO likes (video_id, photo_id, user_id) VALUES($1, $2, $3)`
+        _, err := c.psqlDB.Exec(ctx, query, videoID, photoID, uuid.UUID(like.UserID))
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov0" title="0">return nil</span>
+}
+func (c *likeRepository) List(ctx context.Context, videoID *domain.VideoID, photoID *domain.PhotoID) ([]domain.Like, error) <span class="cov0" title="0">{
+        var m []models.Like
+        var err error
+
+        if videoID != nil </span><span class="cov0" title="0">{
+                err = c.psqlDB.Select(ctx, &amp;m, `SELECT like_id, photo_id, user_id, video_id, created_at FROM likes WHERE video_id=$1`, uuid.UUID(*videoID))
+        }</span> else<span class="cov0" title="0"> if photoID != nil </span><span class="cov0" title="0">{
+                err = c.psqlDB.Select(ctx, &amp;m, `SELECT like_id, photo_id, user_id, video_id, created_at FROM likes WHERE photo_id=$1`, uuid.UUID(*photoID))
+        }</span> else<span class="cov0" title="0"> {
+                err = c.psqlDB.Select(ctx, &amp;m, `SELECT like_id, photo_id, user_id, video_id, created_at FROM likes`)
+        }</span>
+
+        <span class="cov0" title="0">if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">likes := make([]domain.Like, len(m))
+        for i, l := range m </span><span class="cov0" title="0">{
+                likes[i] = l.ToDomain()
+        }</span>
+        <span class="cov0" title="0">return likes, nil</span>
+}
+
+func (c *likeRepository) Delete(ctx context.Context, likeID int) error <span class="cov0" title="0">{
+        _, err := c.psqlDB.Exec(ctx, `DELETE FROM likes WHERE like_id=$1`, likeID)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov0" title="0">return nil</span>
+}
+
+// DeleteByUserID
+func (c *likeRepository) DeleteByUserID(ctx context.Context, userID domain.UserID) error <span class="cov0" title="0">{
+        _, err := c.psqlDB.Exec(ctx, `DELETE FROM likes WHERE user_id=$1`, uuid.UUID(userID))
+        return err
+}</span>
+</pre>
+		
+		<pre class="file" id="file37" style="display: none">package postgres
+
+import (
+        "blok/internal/domain"
+        "blok/internal/models"
+        "blok/pkg/connection"
+        "context"
+        "errors"
+        "fmt"
+
+        "github.com/google/uuid"
+        "github.com/jackc/pgx/v5"
+)
+
+type photoRepository struct {
+        psqlDB connection.DB
+}
+
+func NewPhotoRepository(psqlDB connection.DB) *photoRepository <span class="cov0" title="0">{
+        return &amp;photoRepository{psqlDB: psqlDB}
+}</span>
+
+func (p *photoRepository) Create(ctx context.Context, photo domain.Photo) (*uuid.UUID, error) <span class="cov0" title="0">{
+        var id uuid.UUID
+        query := `INSERT INTO photos (user_id, title, description, photo_url) VALUES($1, $2, $3, $4) RETURNING photo_id`
+        err := p.psqlDB.QueryRow(ctx, query, uuid.UUID(photo.UserID), photo.Title, photo.Description, photo.PhotoURL).Scan(&amp;id)
+        fmt.Println("CREATE ERR:", err)
+        fmt.Println("ID:", id)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return &amp;id, nil</span>
+}
+
+func (p *photoRepository) GetByID(ctx context.Context, photoID domain.PhotoID) (domain.Photo, error) <span class="cov0" title="0">{
+        var m models.Photo
+        err := p.psqlDB.Get(ctx, &amp;m, `SELECT photo_id, user_id, title, description, photo_url, created_at, updated_at 
+        FROM photos WHERE photo_id=$1`, uuid.UUID(photoID))
+        fmt.Println("GET photo ERR:", err)
+        if err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, pgx.ErrNoRows) </span><span class="cov0" title="0">{
+                        return domain.Photo{}, domain.ErrPhotoNotFound
+                }</span>
+
+                <span class="cov0" title="0">return domain.Photo{}, err</span>
+        }
+
+        <span class="cov0" title="0">return m.ToDomain(), nil</span>
+}
+
+func (p *photoRepository) List(ctx context.Context) ([]domain.Photo, error) <span class="cov0" title="0">{
+        var m []models.Photo
+        err := p.psqlDB.Select(ctx, &amp;m, `SELECT photo_id, user_id, title, description, photo_url, created_at, updated_at 
+        FROM photos`)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+
+        }</span>
+        <span class="cov0" title="0">photos := make([]domain.Photo, len(m))
+        for i, p := range m </span><span class="cov0" title="0">{
+                photos[i] = p.ToDomain()
+        }</span>
+        <span class="cov0" title="0">return photos, nil</span>
+}
+
+func (p *photoRepository) ListByUserID(ctx context.Context, userID domain.UserID) ([]domain.Photo, error) <span class="cov0" title="0">{
+        var m []models.Photo
+        err := p.psqlDB.Select(ctx, &amp;m,
+                `SELECT photo_id, user_id, title, description, photo_url, created_at, updated_at 
+                 FROM photos WHERE user_id=$1 ORDER BY created_at DESC`,
+                uuid.UUID(userID))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+        <span class="cov0" title="0">photos := make([]domain.Photo, len(m))
+        for i, p := range m </span><span class="cov0" title="0">{
+                photos[i] = p.ToDomain()
+        }</span>
+        <span class="cov0" title="0">return photos, nil</span>
+}
+
+func (p *photoRepository) Delete(ctx context.Context, photoID domain.PhotoID) error <span class="cov0" title="0">{
+        _, err := p.psqlDB.Exec(ctx,
+                `DELETE FROM photos WHERE photo_id=$1`, uuid.UUID(photoID))
+        if err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, pgx.ErrNoRows) </span><span class="cov0" title="0">{
+                        return domain.ErrPhotoNotFound
+                }</span>
+                <span class="cov0" title="0">return err</span>
+        }
+        <span class="cov0" title="0">return nil</span>
+}
+
+// DeleteByUserID
+func (p *photoRepository) DeleteByUserID(ctx context.Context, userID domain.UserID) error <span class="cov0" title="0">{
+        _, err := p.psqlDB.Exec(ctx, `DELETE FROM photos WHERE user_id=$1`, uuid.UUID(userID))
+        return err
+}</span>
+</pre>
+		
+		<pre class="file" id="file38" style="display: none">package postgres
+
+import (
+        "blok/internal/domain"
+        "blok/internal/models"
+        "blok/pkg/connection"
+        "context"
+        "errors"
+        "fmt"
+
+        "github.com/google/uuid"
+        "github.com/jackc/pgx/v5"
+)
+
+type userRepository struct {
+        psqlDB connection.DB
+}
+
+func NewUserRepository(psqlDB connection.DB) *userRepository <span class="cov8" title="1">{
+        return &amp;userRepository{psqlDB: psqlDB}
+}</span>
+
+func (r *userRepository) Create(ctx context.Context, user domain.User) (*uuid.UUID, error) <span class="cov8" title="1">{
+        var id uuid.UUID
+        query := `INSERT INTO users (username, user_photo, password, email) VALUES ($1, $2, $3, $4) RETURNING user_id`
+        err := r.psqlDB.QueryRow(ctx, query, user.Username, user.UserPhoto, user.Password, user.Email).Scan(&amp;id)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return &amp;id, nil</span>
+}
+
+func (r *userRepository) GetByUsername(ctx context.Context, username string) (domain.User, error) <span class="cov8" title="1">{
+        var m models.User
+        err := r.psqlDB.Get(ctx, &amp;m,
+                `SELECT user_id, username, email, password, created_at, updated_at
+                 FROM users WHERE username = $1`, username)
+        if err != nil </span><span class="cov8" title="1">{
+                if errors.Is(err, pgx.ErrNoRows) </span><span class="cov8" title="1">{
+                        return domain.User{}, domain.ErrUserNotFound
+                }</span>
+                <span class="cov0" title="0">return domain.User{}, err</span>
+        }
+        <span class="cov8" title="1">return m.ToDomain(), nil</span>
+}
+
+func (r *userRepository) Update(ctx context.Context, userID domain.UserID, user domain.User) error <span class="cov0" title="0">{
+        query := `
+                UPDATE users SET 
+                        username = CASE WHEN $1 != '' THEN $1 ELSE username END,
+                        email = CASE WHEN $2 != '' THEN $2 ELSE email END,
+                        user_photo = CASE WHEN $3 != '' THEN $3 ELSE user_photo END,
+                        password = CASE WHEN $4 != '' THEN $4 ELSE password END,
+                        updated_at = now()
+                WHERE user_id = $5
+        `
+
+        _, err := r.psqlDB.Exec(ctx, query,
+                user.Username,
+                user.Email,
+                user.UserPhoto,
+                user.Password,
+                uuid.UUID(userID))
+
+        if err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, pgx.ErrNoRows) </span><span class="cov0" title="0">{
+                        return domain.ErrUserNotFound
+                }</span>
+                <span class="cov0" title="0">return err</span>
+        }
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (r *userRepository) Delete(ctx context.Context, userID domain.UserID) error <span class="cov0" title="0">{
+        _, err := r.psqlDB.Exec(ctx,
+                `DELETE FROM users WHERE user_id=$1`, uuid.UUID(userID))
+        if err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, pgx.ErrNoRows) </span><span class="cov0" title="0">{
+                        return domain.ErrUserNotFound
+                }</span>
+                <span class="cov0" title="0">return err</span>
+        }
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (r *userRepository) GetByID(ctx context.Context, ID domain.UserID) (domain.User, error) <span class="cov8" title="1">{
+        fmt.Println("get by id", ID)
+        var m models.User
+        err := r.psqlDB.Get(ctx, &amp;m,
+                `SELECT user_id, user_photo, username, email, password, created_at, updated_at
+                 FROM users WHERE user_id = $1`, uuid.UUID(ID))
+        if err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, pgx.ErrNoRows) </span><span class="cov0" title="0">{
+                        return domain.User{}, domain.ErrUserNotFound
+                }</span>
+                <span class="cov0" title="0">return domain.User{}, err</span>
+        }
+        <span class="cov8" title="1">return m.ToDomain(), nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file39" style="display: none">package postgres
+
+import (
+        "blok/internal/domain"
+        "blok/internal/models"
+        "blok/pkg/connection"
+        "context"
+        "errors"
+        "fmt"
+
+        "github.com/google/uuid"
+        "github.com/jackc/pgx/v5"
+)
+
+type videoRepository struct {
+        psqlDB connection.DB
+}
+
+func NewVideoRepository(psqlDB connection.DB) *videoRepository <span class="cov0" title="0">{
+        return &amp;videoRepository{psqlDB: psqlDB}
+}</span>
+
+func (v *videoRepository) Create(ctx context.Context, video domain.Video) (*uuid.UUID, error) <span class="cov0" title="0">{
+        var id uuid.UUID
+        query := `INSERT INTO videos (user_id, title, description, video_url, thumbnail_url) VALUES($1, $2, $3, $4, $5) RETURNING video_id`
+        err := v.psqlDB.QueryRow(ctx, query, uuid.UUID(video.UserID), video.Title, video.Description, video.VideoURL, video.ThumbnailURL).Scan(&amp;id)
+        fmt.Println("CREATE ERR:", err)
+        fmt.Println("ID:", id)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return &amp;id, nil</span>
+}
+
+func (v *videoRepository) GetByID(ctx context.Context, videoID domain.VideoID) (domain.Video, error) <span class="cov0" title="0">{
+        var m models.Video
+        err := v.psqlDB.Get(ctx, &amp;m, `SELECT video_id, user_id, thumbnail_url, title, description, video_url, created_at, updated_at 
+        FROM videos WHERE video_id=$1`, uuid.UUID(videoID))
+        fmt.Println("GET VIDEO ERR:", err)
+        if err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, pgx.ErrNoRows) </span><span class="cov0" title="0">{
+                        return domain.Video{}, domain.ErrVideoNotFound
+                }</span>
+
+                <span class="cov0" title="0">return domain.Video{}, err</span>
+        }
+
+        <span class="cov0" title="0">return m.ToDomain(), nil</span>
+}
+
+func (v *videoRepository) ListByUserID(ctx context.Context, userID domain.UserID) ([]domain.Video, error) <span class="cov0" title="0">{
+        var m []models.Video
+        err := v.psqlDB.Select(ctx, &amp;m,
+                `SELECT video_id, user_id, thumbnail_url, title, description, video_url, created_at, updated_at 
+                 FROM videos WHERE user_id=$1 ORDER BY created_at DESC`,
+                uuid.UUID(userID))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+        <span class="cov0" title="0">videos := make([]domain.Video, len(m))
+        for i, v := range m </span><span class="cov0" title="0">{
+                videos[i] = v.ToDomain()
+        }</span>
+        <span class="cov0" title="0">return videos, nil</span>
+}
+
+func (v *videoRepository) Delete(ctx context.Context, videoID domain.VideoID) error <span class="cov0" title="0">{
+        _, err := v.psqlDB.Exec(ctx,
+                `DELETE FROM videos WHERE video_id=$1`, uuid.UUID(videoID))
+        if err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, pgx.ErrNoRows) </span><span class="cov0" title="0">{
+                        return domain.ErrVideoNotFound
+                }</span>
+                <span class="cov0" title="0">return err</span>
+        }
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (v *videoRepository) ListAll(ctx context.Context) ([]domain.Video, error) <span class="cov0" title="0">{
+        var m []models.Video
+        err := v.psqlDB.Select(ctx, &amp;m, `SELECT * FROM videos ORDER BY created_at DESC`)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+        <span class="cov0" title="0">videos := make([]domain.Video, len(m))
+        for i, v := range m </span><span class="cov0" title="0">{
+                videos[i] = v.ToDomain()
+        }</span>
+        <span class="cov0" title="0">return videos, nil</span>
+}
+
+// DeleteByUserID
+func (v *videoRepository) DeleteByUserID(ctx context.Context, userID domain.UserID) error <span class="cov0" title="0">{
+        _, err := v.psqlDB.Exec(ctx, `DELETE FROM videos WHERE user_id=$1`, uuid.UUID(userID))
+        return err
+}</span>
+</pre>
+		
+		<pre class="file" id="file40" style="display: none">package service
+
+import (
+        "blok/internal/database"
+        "blok/internal/domain"
+        "context"
+)
+
+type allMediaUseCase struct {
+        psqlStore database.PSQLDBStore
+}
+
+func NewAllMediaUseCase(psqlStore database.PSQLDBStore) *allMediaUseCase <span class="cov0" title="0">{
+        return &amp;allMediaUseCase{psqlStore: psqlStore}
+}</span>
+
+func (a *allMediaUseCase) List(ctx context.Context, userID domain.UserID, limit, offset int) ([]domain.Media, error) <span class="cov0" title="0">{
+        return a.psqlStore.MediaRepo().List(ctx, userID, limit, offset)
+}</span>
+</pre>
+		
+		<pre class="file" id="file41" style="display: none">package service
+
+import (
+        "blok/internal/database"
+        "blok/internal/domain"
+        "context"
+        "fmt"
+)
+
+type commentService struct {
+        psqlStore database.PSQLDBStore
+}
+
+func NewCommentUseCase(psqlStore database.PSQLDBStore) *commentService <span class="cov0" title="0">{
+        return &amp;commentService{psqlStore: psqlStore}
+}</span>
+
+func (c *commentService) Create(ctx context.Context, comment domain.Comment) error <span class="cov0" title="0">{
+        fmt.Println("CREATE COMMENT:", comment)
+        return c.psqlStore.CommentRepo().Create(ctx, comment)
+}</span>
+
+func (c *commentService) List(ctx context.Context, videoID *domain.VideoID, photoID *domain.PhotoID) ([]domain.Comment, error) <span class="cov0" title="0">{
+        return c.psqlStore.CommentRepo().List(ctx, videoID, photoID)
+}</span>
+</pre>
+		
+		<pre class="file" id="file42" style="display: none">package service
+
+import (
+        "blok/internal/database"
+        "blok/internal/domain"
+        "context"
+)
+
+type likeUseCase struct {
+        psqlStore database.PSQLDBStore
+}
+
+func NewLikeUseCase(psqlStore database.PSQLDBStore) *likeUseCase <span class="cov0" title="0">{
+        return &amp;likeUseCase{psqlStore: psqlStore}
+}</span>
+
+func (l *likeUseCase) Create(ctx context.Context, like domain.Like) error <span class="cov0" title="0">{
+        return l.psqlStore.LikeRepo().Create(ctx, like)
+}</span>
+
+func (l *likeUseCase) Delete(ctx context.Context, likeID int) error <span class="cov0" title="0">{
+        return l.psqlStore.LikeRepo().Delete(ctx, likeID)
+}</span>
+
+func (l *likeUseCase) List(ctx context.Context, videoID *domain.VideoID, photoID *domain.PhotoID) ([]domain.Like, error) <span class="cov0" title="0">{
+        return l.psqlStore.LikeRepo().List(ctx, videoID, photoID)
+}</span>
+</pre>
+		
+		<pre class="file" id="file43" style="display: none">package service
+
+import (
+        "blok/internal/database"
+        "blok/internal/domain"
+        "context"
+        "fmt"
+        "os"
+        "strings"
+)
+
+type photoUseCase struct {
+        psqlStore database.PSQLDBStore
+}
+
+func NewPhotoUseCase(psqlStore database.PSQLDBStore) *photoUseCase <span class="cov0" title="0">{
+        return &amp;photoUseCase{psqlStore: psqlStore}
+}</span>
+
+func (p *photoUseCase) Create(ctx context.Context, photo domain.Photo) (string, error) <span class="cov0" title="0">{
+        fmt.Println("create photo err", photo)
+        id, err := p.psqlStore.PhotoRepo().Create(ctx, photo)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", err
+        }</span>
+
+        <span class="cov0" title="0">return id.String(), nil</span>
+}
+
+func (p *photoUseCase) Get(ctx context.Context, photoID domain.PhotoID) (domain.Photo, error) <span class="cov0" title="0">{
+        return p.psqlStore.PhotoRepo().GetByID(ctx, photoID)
+}</span>
+
+func (p *photoUseCase) List(ctx context.Context) ([]domain.Photo, error) <span class="cov0" title="0">{
+        return p.psqlStore.PhotoRepo().List(ctx)
+}</span>
+
+func (p *photoUseCase) ListByUserID(ctx context.Context, userID domain.UserID) ([]domain.Photo, error) <span class="cov0" title="0">{
+        return p.psqlStore.PhotoRepo().ListByUserID(ctx, userID)
+}</span>
+
+func (p *photoUseCase) Delete(ctx context.Context, photoID domain.PhotoID) error <span class="cov0" title="0">{
+        photo, err := p.psqlStore.PhotoRepo().GetByID(ctx, photoID)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        // Faýly pozmaga synanyş, ýöne error bolsa diňe log et
+        <span class="cov0" title="0">if photo.PhotoURL != "" </span><span class="cov0" title="0">{
+                // "uploads/photos/abc.jpg" ýa-da "/uploads/photos/abc.jpg"
+                cleanPath := strings.TrimPrefix(photo.PhotoURL, "/")
+                err := os.Remove(cleanPath)
+                if err != nil &amp;&amp; !os.IsNotExist(err) </span><span class="cov0" title="0">{
+                        // Faýl ýok bolsa goýber, ýöne başga error bolsa log et
+                        fmt.Printf("warning: could not delete photo file %s: %v\n", photo.PhotoURL, err)
+                }</span>
+        }
+
+        <span class="cov0" title="0">return p.psqlStore.PhotoRepo().Delete(ctx, photoID)</span>
+}
+</pre>
+		
+		<pre class="file" id="file44" style="display: none">package service
+
+import (
+        "blok/internal/database"
+        "blok/internal/domain"
+        "blok/internal/middleware"
+        "blok/pkg/utilities"
+        "context"
+        "errors"
+        "fmt"
+        "os"
+        "strings"
+
+        "github.com/gofiber/fiber/v2"
+        "github.com/google/uuid"
+)
+
+type userUseCase struct {
+        psqlStore database.PSQLDBStore
+        jwt       middleware.JwtGen
+}
+
+func NewUserUseCase(psqlStore database.PSQLDBStore, jwt middleware.JwtGen) *userUseCase <span class="cov0" title="0">{
+        return &amp;userUseCase{psqlStore: psqlStore, jwt: jwt}
+}</span>
+
+func (u userUseCase) Register(ctx context.Context, user domain.User) (string, error) <span class="cov0" title="0">{
+        hashed, err := utilities.HashPassword(user.Password)
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Println("HASH ERROR:", err) // debug
+                return "", err
+        }</span>
+
+        <span class="cov0" title="0">user.Password = hashed
+
+        id, err := u.psqlStore.UserRepo().Create(ctx, user)
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Println("DB ERROR:", err) // debug
+                return "", err
+        }</span>
+
+        <span class="cov0" title="0">token, err := u.jwt.GenerateJWT(id.String())
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Println("JWT ERROR:", err) // debug
+        }</span>
+        <span class="cov0" title="0">return token, err</span>
+}
+
+func (u *userUseCase) Login(ctx context.Context, user domain.User) (string, error) <span class="cov0" title="0">{
+        existing, err := u.psqlStore.UserRepo().GetByUsername(ctx, user.Username)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", err
+        }</span>
+
+        <span class="cov0" title="0">if !utilities.VerifyPassword(existing.Password, user.Password) </span><span class="cov0" title="0">{
+                return "", errors.New("invalid password")
+        }</span>
+
+        <span class="cov0" title="0">return u.jwt.GenerateJWT(uuid.UUID(existing.UserID).String())</span>
+}
+
+func (u *userUseCase) Update(ctx context.Context, userID domain.UserID, user domain.User) error <span class="cov0" title="0">{
+        // Eger täze password berlen bolsa, köne password barla we hashle
+        if user.NewPassword != "" </span><span class="cov0" title="0">{
+                existing, err := u.psqlStore.UserRepo().GetByID(ctx, userID)
+                if err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+
+                <span class="cov0" title="0">if !utilities.VerifyPassword(existing.Password, user.OldPassword) </span><span class="cov0" title="0">{
+                        return fiber.NewError(fiber.StatusBadRequest, "invalid old password")
+                }</span>
+
+                <span class="cov0" title="0">hashed, err := utilities.HashPassword(user.NewPassword)
+                if err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                <span class="cov0" title="0">user.Password = hashed</span>
+        }
+
+        // Eger NewPassword ýok bolsa, password üýtgemez
+        // User.Password boş galarsa, repository-de CASE bilen işlenmeli
+
+        <span class="cov0" title="0">return u.psqlStore.UserRepo().Update(ctx, userID, user)</span>
+}
+
+func (u *userUseCase) Delete(ctx context.Context, userID domain.UserID) error <span class="cov0" title="0">{
+        return u.psqlStore.WithTransaction(ctx, func(tx database.PSQLDBStore) error </span><span class="cov0" title="0">{
+                // 1. Ulanyjynyň videolaryny al we faýllary poz
+                videos, err := tx.VideoRepo().ListByUserID(ctx, userID)
+                if err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                <span class="cov0" title="0">for _, v := range videos </span><span class="cov0" title="0">{
+                        if v.VideoURL != "" </span><span class="cov0" title="0">{
+                                cleanPath := strings.TrimPrefix(v.VideoURL, "/")
+                                os.Remove(cleanPath) // error-ny barlama, faýl ýok bolsa gowy
+                        }</span>
+                        <span class="cov0" title="0">if v.ThumbnailURL != "" </span><span class="cov0" title="0">{
+                                cleanPath := strings.TrimPrefix(v.ThumbnailURL, "/")
+                                os.Remove(cleanPath)
+                        }</span>
+                }
+                <span class="cov0" title="0">if err := tx.VideoRepo().DeleteByUserID(ctx, userID); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+
+                // 2. Ulanyjynyň suratlaryny al we faýllary poz
+                <span class="cov0" title="0">photos, err := tx.PhotoRepo().ListByUserID(ctx, userID)
+                if err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                <span class="cov0" title="0">for _, p := range photos </span><span class="cov0" title="0">{
+                        if p.PhotoURL != "" </span><span class="cov0" title="0">{
+                                cleanPath := strings.TrimPrefix(p.PhotoURL, "/")
+                                os.Remove(cleanPath)
+                        }</span>
+                }
+                <span class="cov0" title="0">if err := tx.PhotoRepo().DeleteByUserID(ctx, userID); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+
+                // 3. Ulanyjynyň profil suratyny poz
+                <span class="cov0" title="0">user, err := tx.UserRepo().GetByID(ctx, userID)
+                if err == nil &amp;&amp; user.UserPhoto != "" </span><span class="cov0" title="0">{
+                        cleanPath := strings.TrimPrefix(user.UserPhoto, "/")
+                        os.Remove(cleanPath)
+                }</span>
+
+                // 4. Comments we likes poz
+                <span class="cov0" title="0">if err := tx.CommentRepo().DeleteByUserID(ctx, userID); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                <span class="cov0" title="0">if err := tx.LikeRepo().DeleteByUserID(ctx, userID); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+
+                // 5. User-i poz
+                <span class="cov0" title="0">return tx.UserRepo().Delete(ctx, userID)</span>
+        })
+}
+
+func (u *userUseCase) Get(ctx context.Context, userID domain.UserID) (domain.User, error) <span class="cov0" title="0">{
+        return u.psqlStore.UserRepo().GetByID(ctx, userID)
+}</span>
+</pre>
+		
+		<pre class="file" id="file45" style="display: none">package service
+
+import (
+        "blok/internal/database"
+        "blok/internal/domain"
+        "context"
+        "fmt"
+        "os"
+        "strings"
+)
+
+type videoUseCase struct {
+        psqlStore database.PSQLDBStore
+}
+
+func NewVideoUseCase(psqlStore database.PSQLDBStore) *videoUseCase <span class="cov0" title="0">{
+        return &amp;videoUseCase{psqlStore: psqlStore}
+}</span>
+
+func (v *videoUseCase) Create(ctx context.Context, video domain.Video) (string, error) <span class="cov0" title="0">{
+        fmt.Println("create video err", video)
+        id, err := v.psqlStore.VideoRepo().Create(ctx, video)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", err
+        }</span>
+
+        <span class="cov0" title="0">return id.String(), nil</span>
+}
+
+func (v *videoUseCase) Get(ctx context.Context, videoID domain.VideoID) (domain.Video, error) <span class="cov0" title="0">{
+        return v.psqlStore.VideoRepo().GetByID(ctx, videoID)
+}</span>
+
+func (v *videoUseCase) ListByUserID(ctx context.Context, userID domain.UserID) ([]domain.Video, error) <span class="cov0" title="0">{
+        return v.psqlStore.VideoRepo().ListByUserID(ctx, userID)
+}</span>
+
+func (v *videoUseCase) Delete(ctx context.Context, videoID domain.VideoID) error <span class="cov0" title="0">{
+        video, err := v.psqlStore.VideoRepo().GetByID(ctx, videoID)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        // Video faýlyny poz
+        <span class="cov0" title="0">if video.VideoURL != "" </span><span class="cov0" title="0">{
+                cleanPath := strings.TrimPrefix(video.VideoURL, "/")
+                if err := os.Remove(cleanPath); err != nil &amp;&amp; !os.IsNotExist(err) </span><span class="cov0" title="0">{
+                        fmt.Printf("warning: could not delete video file %s: %v\n", video.VideoURL, err)
+                }</span>
+        }
+
+        // Thumbnail faýlyny poz
+        <span class="cov0" title="0">if video.ThumbnailURL != "" </span><span class="cov0" title="0">{
+                cleanPath := strings.TrimPrefix(video.ThumbnailURL, "/")
+                if err := os.Remove(cleanPath); err != nil &amp;&amp; !os.IsNotExist(err) </span><span class="cov0" title="0">{
+                        fmt.Printf("warning: could not delete thumbnail file %s: %v\n", video.ThumbnailURL, err)
+                }</span>
+        }
+
+        <span class="cov0" title="0">return v.psqlStore.VideoRepo().Delete(ctx, videoID)</span>
+}
+
+// ListAll - ähli videolary getir (public)
+func (v *videoUseCase) ListAll(ctx context.Context) ([]domain.Video, error) <span class="cov0" title="0">{
+        return v.psqlStore.VideoRepo().ListAll(ctx)
+}</span>
+</pre>
+		
+		<pre class="file" id="file46" style="display: none">package connection
+
+import (
+        "blok/internal/config"
+        "context"
+        "fmt"
+        "time"
+
+        "github.com/georgysavva/scany/v2/pgxscan"
+        "github.com/jackc/pgx/v5"
+        "github.com/jackc/pgx/v5/pgconn"
+        "github.com/jackc/pgx/v5/pgxpool"
+)
+
+// Ensure Database implements DB and DBOps.
+var _ DB = (*Database)(nil)
+
+// Querier defines basic query operations.
+type Querier interface {
+        QueryRow(ctx context.Context, query string, args ...interface{}) pgx.Row
+        Query(ctx context.Context, query string, args ...interface{}) (pgx.Rows, error)
+        Exec(ctx context.Context, query string, args ...interface{}) (pgconn.CommandTag, error)
+}
+
+// DB extends Querier with additional convenience methods.
+type DB interface {
+        Querier
+        Get(ctx context.Context, dest interface{}, query string, args ...interface{}) error
+        Select(ctx context.Context, dest interface{}, query string, args ...interface{}) error
+}
+
+type DBOps interface {
+        DB
+        Begin(ctx context.Context, txOpts pgx.TxOptions) (TxOps, error)
+        Close()
+}
+
+type Database struct {
+        Pool *pgxpool.Pool
+}
+
+func NewDBConnection(ctx context.Context, cfg config.PostgresConfig) (*Database, error) <span class="cov0" title="0">{
+        const (
+                retryAttempts = 3
+                retryDelay    = 2 * time.Second
+        )
+
+        var (
+                db  *pgxpool.Pool
+                err error
+        )
+
+        for i := 0; i &lt; retryAttempts; i++ </span><span class="cov0" title="0">{
+                db, err = connectToDB(ctx, cfg)
+                if err == nil </span><span class="cov0" title="0">{
+                        return &amp;Database{Pool: db}, nil
+                }</span>
+
+                <span class="cov0" title="0">time.Sleep(retryDelay)</span>
+        }
+
+        // After three times, if db connection failed, return error
+        <span class="cov0" title="0">return nil, fmt.Errorf("failed to connect to db after %d attempts: %w", retryAttempts, err)</span>
+}
+
+func connectToDB(ctx context.Context, cfg config.PostgresConfig) (*pgxpool.Pool, error) <span class="cov0" title="0">{
+        const (
+                maxConnections = 200
+                minConnections = 10
+        )
+
+        config, err := pgxpool.ParseConfig(cfg.GenerateDSN())
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("parsing connection config: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">config.MaxConns = maxConnections
+        config.MinConns = minConnections
+
+        // create a new connection pool.
+        db, err := pgxpool.NewWithConfig(ctx, config)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("creating connection pool: %w", err)
+        }</span>
+
+        // ping the database to verify the connection.
+        <span class="cov0" title="0">if err := db.Ping(ctx); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("pinging database error: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return db, nil</span>
+}
+
+// QueryRow func is used for querying single row.
+func (d *Database) QueryRow(ctx context.Context, query string, args ...interface{}) pgx.Row <span class="cov0" title="0">{
+        return d.Pool.QueryRow(ctx, query, args...)
+}</span>
+
+// Query func is used for querying multiple rows.
+func (d *Database) Query(ctx context.Context, query string, args ...interface{}) (pgx.Rows, error) <span class="cov0" title="0">{
+        return d.Pool.Query(ctx, query, args...)
+}</span>
+
+// Exec func is used for executing query.
+func (d *Database) Exec(ctx context.Context, query string, args ...interface{}) (pgconn.CommandTag, error) <span class="cov0" title="0">{
+        result, err := d.Pool.Exec(ctx, query, args...)
+        if err != nil </span><span class="cov0" title="0">{
+                return pgconn.CommandTag{}, fmt.Errorf("executing query error: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">if result.RowsAffected() == 0 </span><span class="cov0" title="0">{
+                return pgconn.CommandTag{}, pgx.ErrNoRows
+        }</span>
+
+        <span class="cov0" title="0">return result, nil</span>
+}
+
+// Get func is used for getting single row.
+func (d *Database) Get(ctx context.Context, dest interface{}, query string, args ...interface{}) error <span class="cov0" title="0">{
+        return pgxscan.Get(ctx, d.Pool, dest, query, args...)
+}</span>
+
+// Select func is used for getting multiple rows.
+func (d *Database) Select(ctx context.Context, dest interface{}, query string, args ...interface{}) error <span class="cov0" title="0">{
+        return pgxscan.Select(ctx, d.Pool, dest, query, args...)
+}</span>
+
+// Begin func is used for starting transaction.
+func (d *Database) Begin(ctx context.Context, txOpts pgx.TxOptions) (TxOps, error) <span class="cov0" title="0">{
+        if d == nil || d.Pool == nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("database connection is not initialized")
+        }</span>
+
+        <span class="cov0" title="0">tx, err := d.Pool.BeginTx(ctx, txOpts)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("beginning transaction: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return &amp;Transaction{Tx: tx}, nil</span>
+}
+
+// Close func is used for closing db connection.
+func (d *Database) Close() <span class="cov0" title="0">{
+        d.Pool.Close()
+}</span>
+</pre>
+		
+		<pre class="file" id="file47" style="display: none">package connection
+
+import (
+        "context"
+        "fmt"
+
+        "github.com/georgysavva/scany/v2/pgxscan"
+        "github.com/jackc/pgx/v5"
+        "github.com/jackc/pgx/v5/pgconn"
+)
+
+// TxOps interface with Commit and Rollback methods.
+type TxOps interface {
+        DB
+        Commit(ctx context.Context) error
+        Rollback(ctx context.Context) error
+}
+
+// Transaction struct keeps pgx.Tx.
+type Transaction struct {
+        Tx pgx.Tx
+}
+
+// Get returns a row from database.
+func (tx *Transaction) Get(ctx context.Context, dest interface{}, query string, args ...interface{}) error <span class="cov0" title="0">{
+        return pgxscan.Get(ctx, tx.Tx, dest, query, args...)
+}</span>
+
+// Select returns rows from database.
+func (tx *Transaction) Select(ctx context.Context, dest interface{}, query string, args ...interface{}) error <span class="cov0" title="0">{
+        return pgxscan.Select(ctx, tx.Tx, dest, query, args...)
+}</span>
+
+// QueryRow returns a row from database.
+func (tx *Transaction) QueryRow(ctx context.Context, query string, args ...interface{}) pgx.Row <span class="cov0" title="0">{
+        return tx.Tx.QueryRow(ctx, query, args...)
+}</span>
+
+// Query returns rows from database.
+func (tx *Transaction) Query(ctx context.Context, query string, args ...interface{}) (pgx.Rows, error) <span class="cov0" title="0">{
+        return tx.Tx.Query(ctx, query, args...)
+}</span>
+
+// Exec exucutes a query in the database.
+func (tx *Transaction) Exec(ctx context.Context, query string, args ...interface{}) (pgconn.CommandTag, error) <span class="cov0" title="0">{
+        result, err := tx.Tx.Exec(ctx, query, args...)
+        if err != nil </span><span class="cov0" title="0">{
+                return pgconn.CommandTag{}, fmt.Errorf("executing query: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">if result.RowsAffected() == 0 </span><span class="cov0" title="0">{
+                return pgconn.CommandTag{}, pgx.ErrNoRows
+        }</span>
+
+        <span class="cov0" title="0">return result, nil</span>
+}
+
+// Commit commits the transaction.
+func (tx *Transaction) Commit(ctx context.Context) error <span class="cov0" title="0">{
+        return tx.Tx.Commit(ctx)
+}</span>
+
+// Rollback rolls back the transaction.
+func (tx *Transaction) Rollback(ctx context.Context) error <span class="cov0" title="0">{
+        return tx.Tx.Rollback(ctx)
+}</span>
+</pre>
+		
+		<pre class="file" id="file48" style="display: none">package httphelper
+
+import (
+        "blok/pkg/errlst"
+        "blok/pkg/logger"
+        "errors"
+        "fmt"
+        "net/http"
+        "strings"
+
+        "github.com/go-playground/validator/v10"
+        "github.com/gofiber/fiber/v2"
+
+        "github.com/jackc/pgx/v5"
+        "github.com/jackc/pgx/v5/pgconn"
+
+        "go.uber.org/zap"
+)
+
+type RestErr interface {
+        Status() int
+        Code() string
+        Error() string
+}
+
+// AppError represents a structured application error.
+type AppError struct {
+        ErrStatus  int    `json:"status"`
+        ErrCode    string `json:"code"`
+        ErrMessage string `json:"err_message"`
+}
+
+// Error implements the error interface.
+func (e *AppError) Error() string <span class="cov0" title="0">{ return e.ErrMessage }</span>
+func (e *AppError) Status() int   <span class="cov0" title="0">{ return e.ErrStatus }</span>
+func (e *AppError) Code() string  <span class="cov0" title="0">{ return e.ErrCode }</span>
+
+// NewRestError creates a new AppError.
+func NewRestError(status int, code, message string) *AppError <span class="cov0" title="0">{
+        return &amp;AppError{
+                ErrStatus:  status,
+                ErrCode:    code,
+                ErrMessage: message,
+        }
+}</span>
+
+// Common Error constructors.
+// BadRequest error.
+func BadRequest(message string) *AppError <span class="cov0" title="0">{
+        return NewRestError(http.StatusBadRequest, errlst.ErrBadRequest.Error(), message)
+}</span>
+
+// NotFound error.
+func NotFound(message string) *AppError <span class="cov0" title="0">{
+        return NewRestError(http.StatusNotFound, errlst.ErrNotFound.Error(), message)
+}</span>
+
+// InternalServerError error.
+func InternalServerError(message string) *AppError <span class="cov0" title="0">{
+        return NewRestError(http.StatusInternalServerError, errlst.ErrInternalServerError.Error(), message)
+}</span>
+
+// Unauthorized error.
+func Unauthorized(message string) *AppError <span class="cov0" title="0">{
+        return NewRestError(http.StatusUnauthorized, errlst.ErrUnauthorized.Error(), message)
+}</span>
+
+// Forbidden error.
+func Forbidden(message string) *AppError <span class="cov0" title="0">{
+        return NewRestError(http.StatusForbidden, errlst.ErrForbidden.Error(), message)
+}</span>
+
+// Conflict error.
+func Conflict(message string) *AppError <span class="cov0" title="0">{
+        return NewRestError(http.StatusConflict, errlst.ErrConflict.Error(), message)
+}</span>
+
+// ParseError - Automatically maps errors to structured responses.
+func ParseError(err error) RestErr <span class="cov0" title="0">{
+        switch </span>{
+        // Invalid Password.
+        case errors.Is(err, errlst.ErrInvalidPassword):<span class="cov0" title="0">
+                return Unauthorized(err.Error())</span>
+        // Database errors.
+        case errors.Is(err, pgx.ErrNoRows):<span class="cov0" title="0">
+                return NotFound(err.Error())</span>
+        // case errors.Is(err, pgx.ErrTooManyRows):
+        //         return Conflict(err.Error())
+        case strings.Contains(err.Error(), "not found"):<span class="cov0" title="0">
+                return NotFound(err.Error())</span>
+        // SQLSTATE errors.
+        case strings.Contains(err.Error(), "SQLSTATE"):<span class="cov0" title="0">
+                return ParseSQLError(err)</span>
+
+        // Validation errors.
+        case errors.As(err, &amp;validator.ValidationErrors{}):<span class="cov0" title="0">
+                return ParseValidationError(err)</span>
+
+        // Custom RestErr handling.
+        default:<span class="cov0" title="0">
+                var restErr RestErr
+                if errors.As(err, &amp;restErr) </span><span class="cov0" title="0">{
+                        return restErr
+                }</span>
+
+                <span class="cov0" title="0">return InternalServerError("")</span>
+        }
+}
+
+// ParseSQLError - Maps PostgreSQL errors to HTTP errors.
+func ParseSQLError(err error) RestErr <span class="cov0" title="0">{
+        var pgErr *pgconn.PgError
+        if errors.As(err, &amp;pgErr) </span><span class="cov0" title="0">{
+                switch pgErr.Code </span>{
+                case "23505":<span class="cov0" title="0"> // Unique constraint violation.
+                        return Conflict(pgErr.Error())</span>
+                case "23503":<span class="cov0" title="0"> // Foreign key violation.
+                        return BadRequest(pgErr.Error())</span>
+                case "23502":<span class="cov0" title="0"> // Not null violation.
+                        return BadRequest(pgErr.Error())</span>
+                case "42601":<span class="cov0" title="0"> // Syntax error.
+                        return BadRequest(pgErr.Error())</span>
+                }
+        }
+        <span class="cov0" title="0">return InternalServerError("")</span>
+}
+
+// ParseValidationError - Converts validation errors to structured message.
+func ParseValidationError(err error) RestErr <span class="cov0" title="0">{
+        var validationErrs validator.ValidationErrors
+        if errors.As(err, &amp;validationErrs) </span><span class="cov0" title="0">{
+                errorMsg := "Validation failed for: "
+                for _, fieldErr := range validationErrs </span><span class="cov0" title="0">{
+                        errorMsg += fmt.Sprintf("%s (%s), ", fieldErr.Field(), fieldErr.Tag())
+                }</span>
+                <span class="cov0" title="0">return BadRequest(strings.TrimSuffix(errorMsg, ", "))</span>
+        }
+        <span class="cov0" title="0">return BadRequest("Invalid input data")</span>
+}
+
+// WriteJSONError - Standardized error response handler for Fiber.
+func WriteJSONError(c *fiber.Ctx, err error) error <span class="cov0" title="0">{
+        parsedErr := ParseError(err)
+
+        reqID := c.Get("X-Request-ID")
+        if reqID == "" </span><span class="cov0" title="0">{
+                reqID = "unknown"
+        }</span>
+
+        // Get logger from context (stored by middleware)
+        <span class="cov0" title="0">var zapLogger logger.Logger
+        if log := c.Locals("logger"); log != nil </span><span class="cov0" title="0">{
+                zapLogger = log.(logger.Logger)
+        }</span> else<span class="cov0" title="0"> {
+                // Fallback: create new logger if not in context (shouldn't happen in production)
+                var logErr error
+                zapLogger, logErr = logger.NewZapLogger()
+                if logErr != nil </span><span class="cov0" title="0">{
+                        return logErr
+                }</span>
+        }
+
+        <span class="cov0" title="0">zapLogger.Error("HTTP_ERROR_RESPONSE",
+                zap.Int("status_code", parsedErr.Status()),
+                zap.String("error_code", parsedErr.Code()),
+                zap.String("error_message", parsedErr.Error()),
+                zap.String("request_id", reqID),
+                zap.String("method", c.Method()),
+                zap.String("path", c.Path()),
+                zap.String("remote_addr", c.IP()),
+                zap.Error(err),
+        )
+
+        return c.Status(parsedErr.Status()).JSON(fiber.Map{
+                "status":      parsedErr.Status(),
+                "code":        parsedErr.Code(),
+                "err_message": parsedErr.Error(),
+        })</span>
+}
+</pre>
+		
+		<pre class="file" id="file49" style="display: none">package httphelper
+
+import (
+        "fmt"
+        "strings"
+
+        "github.com/go-playground/validator/v10"
+        "github.com/gofiber/fiber/v2"
+)
+
+var validate = validator.New()
+
+func init() <span class="cov0" title="0">{
+        // Register custom validation for nonempty (ensures string is not only whitespace)
+        validate.RegisterValidation("nonempty", func(fl validator.FieldLevel) bool </span><span class="cov0" title="0">{
+                value, ok := fl.Field().Interface().(string)
+                if !ok </span><span class="cov0" title="0">{
+                        return false
+                }</span>
+                <span class="cov0" title="0">return len(strings.TrimSpace(value)) &gt; 0</span>
+        })
+}
+
+func ReadRequestBody(c *fiber.Ctx, request interface{}) error <span class="cov0" title="0">{
+        // Bind request body.
+        if err := c.BodyParser(request); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("error binding request body: %w", err)
+        }</span>
+
+        // Validate request body.
+        <span class="cov0" title="0">if err := validate.StructCtx(c.Context(), request); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("error in validating request: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file50" style="display: none">package logger
+
+import (
+        "fmt"
+
+        "go.uber.org/zap"
+        "go.uber.org/zap/zapcore"
+)
+
+// Logger defines a needed logging methods.
+type Logger interface {
+        Info(msg string, fields ...zap.Field)
+        Debug(msg string, fields ...zap.Field)
+        Warn(msg string, fields ...zap.Field)
+        Error(msg string, fields ...zap.Field)
+}
+
+type ZapLogger struct {
+        logger *zap.Logger
+}
+
+// NewZapLogger creates and returns a new instance of ZapLogger.
+func NewZapLogger() (*ZapLogger, error) <span class="cov0" title="0">{
+        config := zap.NewProductionConfig()
+        config.DisableStacktrace = true
+        config.Development = false
+        config.EncoderConfig.EncodeCaller = zapcore.FullCallerEncoder
+
+        zapLogger, err := config.Build(zap.AddCaller(), zap.AddCallerSkip(1))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("error in config.Build: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return &amp;ZapLogger{logger: zapLogger}, nil</span>
+}
+
+// Info logs an info message.
+func (z *ZapLogger) Info(msg string, fields ...zap.Field) <span class="cov0" title="0">{
+        z.logger.Info(msg, fields...)
+}</span>
+
+// Debug logs a debug message.
+func (z *ZapLogger) Debug(msg string, fields ...zap.Field) <span class="cov0" title="0">{
+        z.logger.Debug(msg, fields...)
+}</span>
+
+// Warn logs a warning message.
+func (z *ZapLogger) Warn(msg string, fields ...zap.Field) <span class="cov0" title="0">{
+        z.logger.Warn(msg, fields...)
+}</span>
+
+// Error logs an error message.
+func (z *ZapLogger) Error(msg string, fields ...zap.Field) <span class="cov0" title="0">{
+        z.logger.Error(msg, fields...)
+}</span>
+</pre>
+		
+		<pre class="file" id="file51" style="display: none">package utilities
+
+import (
+        "github.com/disintegration/imaging"
+)
+
+func ResizeImage(inputPath, outputPath string, width, height int) error <span class="cov0" title="0">{
+        src, err := imaging.Open(inputPath)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov0" title="0">dst := imaging.Resize(src, width, height, imaging.Lanczos)
+
+        return imaging.Save(dst, outputPath)</span>
+}
+
+func CreateThumbnail(inputPath, outputPath string) error <span class="cov0" title="0">{
+        return ResizeImage(inputPath, outputPath, 320, 180)
+}</span>
+</pre>
+		
+		<pre class="file" id="file52" style="display: none">package utilities
+
+import (
+        "blok/pkg/constants"
+        "blok/pkg/errlst"
+        "fmt"
+        "image"
+        "image/jpeg"
+        "image/png"
+        "os"
+        "path/filepath"
+        "strings"
+
+        "github.com/chai2010/webp"
+        "github.com/gofiber/fiber/v2"
+        "github.com/google/uuid"
+        "golang.org/x/image/bmp"
+)
+
+func SaveImages(c *fiber.Ctx, field string, folder string) ([]string, []string, error) <span class="cov0" title="0">{
+        form, err := c.MultipartForm()
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, nil, fmt.Errorf("error reading multipart form: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">files := form.File[field]
+        if len(files) == 0 </span><span class="cov0" title="0">{
+                return nil, nil, fmt.Errorf("no files provided for field %s", field)
+        }</span>
+
+        <span class="cov0" title="0">var webpPaths []string
+        var originalPaths []string
+
+        uploadDir := filepath.Join(".", "uploads", folder)
+        if err := os.MkdirAll(uploadDir, 0755); err != nil </span><span class="cov0" title="0">{
+                return nil, nil, fmt.Errorf("error creating directory in SaveImages: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">for _, file := range files </span><span class="cov0" title="0">{
+                // check file size
+                if file.Size &gt; constants.MaxFileSize </span><span class="cov0" title="0">{
+                        return nil, nil, errlst.ErrFileSizeExceedLimit
+                }</span>
+
+                // ✅ Save original file first
+                <span class="cov0" title="0">prefix := uuid.New().String()[:6]
+                originalFileName, err := saveUploadedFile(file, uploadDir, prefix)
+                if err != nil </span><span class="cov0" title="0">{
+                        return nil, nil, fmt.Errorf("error saving original file: %w", err)
+                }</span>
+
+                <span class="cov0" title="0">originalPath := filepath.Join("/", folder, originalFileName)
+                originalPaths = append(originalPaths, originalPath)
+
+                // ✅ Reopen file for decoding (need a fresh reader)
+                src, err := file.Open()
+                if err != nil </span><span class="cov0" title="0">{
+                        return nil, nil, fmt.Errorf("error opening file: %w", err)
+                }</span>
+
+                <span class="cov0" title="0">var img image.Image
+                switch strings.ToLower(filepath.Ext(file.Filename)) </span>{
+                case string(Jpg), string(Jpeg):<span class="cov0" title="0">
+                        img, err = jpeg.Decode(src)</span>
+                case string(Png):<span class="cov0" title="0">
+                        img, err = png.Decode(src)</span>
+                case string(Bmp):<span class="cov0" title="0">
+                        img, err = bmp.Decode(src)</span>
+                default:<span class="cov0" title="0">
+                        src.Close()
+                        return nil, nil, fmt.Errorf("unsupported image format: %s", filepath.Ext(file.Filename))</span>
+                }
+                <span class="cov0" title="0">src.Close()
+                if err != nil </span><span class="cov0" title="0">{
+                        return nil, nil, fmt.Errorf("error decoding image: %w", err)
+                }</span>
+
+                // ✅ Save WebP file
+                <span class="cov0" title="0">uuidImgStr := uuid.New().String()[:16]
+                webpFileName := fmt.Sprintf("%s.webp", uuidImgStr)
+                webpPath := filepath.Join(uploadDir, webpFileName)
+
+                webpFile, err := os.Create(webpPath)
+                if err != nil </span><span class="cov0" title="0">{
+                        return nil, nil, fmt.Errorf("error creating WebP file: %w", err)
+                }</span>
+                <span class="cov0" title="0">if err := webp.Encode(webpFile, img, &amp;webp.Options{Quality: constants.WebpQuality}); err != nil </span><span class="cov0" title="0">{
+                        webpFile.Close()
+                        return nil, nil, fmt.Errorf("error encoding image to WebP: %w", err)
+                }</span>
+                <span class="cov0" title="0">webpFile.Close()
+
+                webpPaths = append(webpPaths, filepath.Join("/", folder, webpFileName))</span>
+        }
+
+        <span class="cov0" title="0">return webpPaths, originalPaths, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file53" style="display: none">package utilities
+
+import "golang.org/x/crypto/bcrypt"
+
+const generatePasswordCost = 14
+
+func HashPassword(password string) (string, error) <span class="cov8" title="1">{
+        bytes, err := bcrypt.GenerateFromPassword([]byte(password), generatePasswordCost)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", err
+        }</span>
+
+        <span class="cov8" title="1">return string(bytes), nil</span>
+}
+
+func VerifyPassword(userPassword string, providedPassword string) bool <span class="cov8" title="1">{
+        err := bcrypt.CompareHashAndPassword([]byte(userPassword), []byte(providedPassword))
+        if err != nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">return true</span>
+}
+</pre>
+		
+		<pre class="file" id="file54" style="display: none">package utilities
+
+import (
+        "fmt"
+        "os"
+        "path/filepath"
+)
+
+// RemoveFiles safely removes image files from the given folder.
+// It skips empty or directory inputs and logs any issues cleanly.
+func RemoveFiles(files ...string) error <span class="cov0" title="0">{
+        rootPath := filepath.Join(".", "uploads")
+        var allErr error
+
+        for _, file := range files </span><span class="cov0" title="0">{
+                // Skip empty file names to prevent accidental directory removal.
+                if file == "" </span><span class="cov0" title="0">{
+                        fmt.Println("warning: empty filename passed to RemoveFiles, skipping")
+                        continue</span>
+                }
+
+                <span class="cov0" title="0">fullPath := filepath.Join(rootPath, file)
+
+                // Stat the file to make sure it exists and is a regular file.
+                info, err := os.Stat(fullPath)
+                if err != nil </span><span class="cov0" title="0">{
+                        if os.IsNotExist(err) </span><span class="cov0" title="0">{
+                                fmt.Printf("warning: file does not exist: %s\n", fullPath)
+                        }</span> else<span class="cov0" title="0"> {
+                                fmt.Printf("error accessing file: %s: %v\n", fullPath, err)
+                                allErr = fmt.Errorf("%w; %v", allErr, err)
+                        }</span>
+                        <span class="cov0" title="0">continue</span>
+                }
+
+                // Make sure it's not a directory.
+                <span class="cov0" title="0">if info.IsDir() </span><span class="cov0" title="0">{
+                        fmt.Printf("warning: skipping directory instead of file: %s\n", fullPath)
+                        continue</span>
+                }
+
+                // Try to delete the file.
+                <span class="cov0" title="0">if err := os.Remove(fullPath); err != nil </span><span class="cov0" title="0">{
+                        fmt.Printf("error removing file: %s: %v\n", fullPath, err)
+                        allErr = fmt.Errorf("%w; %v", allErr, err)
+                        continue</span>
+                }
+        }
+
+        <span class="cov0" title="0">return allErr</span>
+}
+</pre>
+		
+		<pre class="file" id="file55" style="display: none">package utilities
+
+import (
+        "blok/pkg/constants"
+        "blok/pkg/errlst"
+        "fmt"
+        "image"
+        "image/jpeg"
+        "image/png"
+        "io"
+        "mime/multipart"
+        "os"
+        "path/filepath"
+        "strings"
+
+        "github.com/chai2010/webp"
+        "github.com/gofiber/fiber/v2"
+        "github.com/google/uuid"
+
+        "golang.org/x/image/bmp"
+)
+
+type Format string
+
+const (
+        Png  Format = ".png"
+        Jpg  Format = ".jpg"
+        Jpeg Format = ".jpeg"
+        Bmp  Format = ".bmp"
+)
+
+// saveUploadedFile for without dry code.
+func saveUploadedFile(file *multipart.FileHeader, uploadDir, prefix string) (string, error) <span class="cov0" title="0">{
+        src, err := file.Open()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("opening file: %w", err)
+        }</span>
+        <span class="cov0" title="0">defer src.Close()
+
+        ext := filepath.Ext(file.Filename)
+        uniqueName := fmt.Sprintf("%s-%s%s", prefix, uuid.New().String()[:16], ext)
+        dstPath := filepath.Join(uploadDir, uniqueName)
+
+        dst, err := os.Create(dstPath)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("error creating file: %w", err)
+        }</span>
+        <span class="cov0" title="0">defer dst.Close()
+
+        if _, err := io.Copy(dst, src); err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("copying file: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return uniqueName, nil</span>
+}
+
+func ReadImage(c *fiber.Ctx, field string, folder string) (*multipart.FileHeader, string, error) <span class="cov0" title="0">{
+        // Source.
+        file, err := c.FormFile(field)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, "", fmt.Errorf("utilities.ReadImage[c.FormFile]: %w", err)
+        }</span>
+
+        // check file size.
+        <span class="cov0" title="0">if file.Size &gt; constants.MaxFileSize </span><span class="cov0" title="0">{
+                return nil, "", errlst.ErrFileSizeExceedLimit
+        }</span>
+
+        // uploadDir for uploads directory.
+        <span class="cov0" title="0">uploadDir := filepath.Join(".", "uploads", folder)
+        if err := os.MkdirAll(uploadDir, 0755); err != nil </span><span class="cov0" title="0">{
+                return nil, "", fmt.Errorf("utilities.ReadImage[os.MkdirAll]: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">prefix := uuid.New().String()[:6]
+        uniqueName, err := saveUploadedFile(file, uploadDir, prefix)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, "", err
+        }</span>
+
+        <span class="cov0" title="0">relativePath := filepath.Join("/", folder, uniqueName)
+
+        return file, relativePath, nil</span>
+}
+
+func SaveImage(c *fiber.Ctx, field string, folder string) (string, string, error) <span class="cov0" title="0">{
+        file, originalFileName, err := ReadImage(c, field, folder)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", "", err
+        }</span>
+
+        <span class="cov0" title="0">uploadDir := filepath.Join(".", "uploads", folder)
+        if err := os.MkdirAll(uploadDir, 0755); err != nil </span><span class="cov0" title="0">{
+                return "", "", fmt.Errorf("error: creating directory in SaveImage: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">src, err := file.Open()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", "", err
+        }</span>
+        <span class="cov0" title="0">defer src.Close()
+
+        var img image.Image
+        switch strings.ToLower(filepath.Ext(file.Filename)) </span>{
+        case string(Jpg), string(Jpeg):<span class="cov0" title="0">
+                img, err = jpeg.Decode(src)</span>
+        case string(Png):<span class="cov0" title="0">
+                img, err = png.Decode(src)</span>
+        case string(Bmp):<span class="cov0" title="0">
+                img, err = bmp.Decode(src)</span>
+        default:<span class="cov0" title="0">
+                err = fmt.Errorf("unsupported image format: %s", filepath.Ext(file.Filename))</span>
+        }
+        <span class="cov0" title="0">if err != nil </span><span class="cov0" title="0">{
+                return "", "", fmt.Errorf("error decoding image: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">uuidImgStr := uuid.New().String()[:16]
+        webpFileName := fmt.Sprintf("%s.webp", uuidImgStr)
+        webpPath := filepath.Join(uploadDir, webpFileName)
+
+        webpFile, err := os.Create(webpPath)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", "", fmt.Errorf("error creating WebP file: %w", err)
+        }</span>
+        <span class="cov0" title="0">defer webpFile.Close()
+
+        // Encode the image to WebP format.
+        if err := webp.Encode(webpFile, img, &amp;webp.Options{Quality: constants.WebpQuality}); err != nil </span><span class="cov0" title="0">{
+                return "", "", fmt.Errorf("error encoding image to WebP: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return filepath.Join("/", folder, "/", webpFileName), originalFileName, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file56" style="display: none">package utilities
+
+import (
+        "os/exec"
+        "strings"
+)
+
+func GenerateThumbnail(videoPath, thumbnailPath string) error <span class="cov0" title="0">{
+        cmd := exec.Command("ffmpeg",
+                "-i", videoPath,
+                "-ss", "00:00:01.000",
+                "-vframes", "1",
+                "-vf", "scale=320:-1",
+                thumbnailPath,
+        )
+        return cmd.Run()
+}</span>
+
+func GetVideoDuration(videoPath string) (string, error) <span class="cov0" title="0">{
+        cmd := exec.Command("ffprobe",
+                "-v", "error",
+                "-show_entries", "format=duration",
+                "-of", "default=noprint_wrappers=1:nokey=1",
+                videoPath,
+        )
+        out, err := cmd.Output()
+        if err != nil </span><span class="cov0" title="0">{
+                return "", err
+        }</span>
+        <span class="cov0" title="0">return strings.TrimSpace(string(out)), nil</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>

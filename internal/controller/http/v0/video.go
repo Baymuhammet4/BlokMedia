@@ -8,6 +8,8 @@ import (
 	service_interface "blok/internal/service/interface"
 	"blok/pkg/httphelper"
 	"os"
+	"os/exec"
+	"path/filepath"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/google/uuid"
@@ -23,19 +25,20 @@ func NewVideoController(videoUC service_interface.VideoUseCase) *videoController
 
 // CreateVideo godoc
 //
-// @Summary 	Create Video
+// @Summary     Create Video
 // @Description Create Video
-// @Tags 		video
-// @Security	BearerAuth
-// @Param title formData string true "Title"
-// @Param description formData string true "Description"
-// @Param video formData file false "Video file"// @Success 	200 {object} response.TokenResponse "success"
-// @Router 		/api/v0/videos [post]
+// @Tags        video
+// @Security    BearerAuth
+// @Param       title formData string true "Title"
+// @Param       description formData string true "Description"
+// @Param       video formData file false "Video file"
+// @Success     200 {object} map[string]string "success"
+// @Router      /api/v0/videos [post]
+// CreateVideo - täze video goşmak
 func (h *videoController) CreateVideo(c *fiber.Ctx) error {
 	var req request.CreateVideo
 
-	claims := middleware.GetFiberJwtClaims(c)
-	userID, err := uuid.Parse(claims.UserID)
+	userID, err := middleware.GetUserIDFromFiber(c)
 	if err != nil {
 		return httphelper.WriteJSONError(c, err)
 	}
@@ -47,10 +50,33 @@ func (h *videoController) CreateVideo(c *fiber.Ctx) error {
 	file, err := c.FormFile("video")
 	if err == nil {
 		os.MkdirAll("./uploads/videos", os.ModePerm)
-		if err = c.SaveFile(file, "./uploads/videos/"+file.Filename); err != nil {
+
+		// Original video
+		videoExt := filepath.Ext(file.Filename)
+		videoUnique := uuid.New().String() + videoExt
+		videoPath := "./uploads/videos/" + videoUnique
+
+		if err = c.SaveFile(file, videoPath); err != nil {
 			return httphelper.WriteJSONError(c, err)
 		}
-		req.VideoURL = "./uploads/videos/" + file.Filename
+		req.VideoURL = "/uploads/videos/" + videoUnique
+
+		// Thumbnail döret
+		thumbUnique := uuid.New().String() + ".jpg"
+		thumbPath := "./uploads/thumbnails/" + thumbUnique
+		os.MkdirAll("./uploads/thumbnails", os.ModePerm)
+
+		// FFmpeg bilen thumbnail döret
+		cmd := exec.Command("ffmpeg",
+			"-i", videoPath,
+			"-ss", "00:00:01.000",
+			"-vframes", "1",
+			"-vf", "scale=320:-1",
+			thumbPath,
+		)
+		cmd.Run() // error barlamaly
+
+		req.ThumbnailURL = "/uploads/thumbnails/" + thumbUnique
 	}
 
 	videoID, err := h.videoUC.Create(c.Context(), req.ToDomain())
@@ -63,12 +89,12 @@ func (h *videoController) CreateVideo(c *fiber.Ctx) error {
 
 // GetVideo godoc
 //
-// @Summary 	Get Video
-// @Description Get Video
-// @Tags 		video
-// @Param 		id path string true "Video ID"
-// @Success 	200 {object} response.Video "success"
-// @Router 		/api/v0/videos/{id} [get]
+// @Summary     Get Video
+// @Description Get Video by ID
+// @Tags        video
+// @Param       id path string true "Video ID"
+// @Success     200 {object} response.Video "success"
+// @Router      /api/v0/videos/{id} [get]
 func (h *videoController) GetVideo(c *fiber.Ctx) error {
 	id, err := uuid.Parse(c.Params("id"))
 	if err != nil {
@@ -82,15 +108,42 @@ func (h *videoController) GetVideo(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusOK).JSON(response.VideoFromDomain(video))
 }
 
-// ListVideo godoc
+// ListMyVideos godoc
 //
-// @Summary 	List Video
-// @Description Crealistte Video
-// @Tags 		video
-// @Success 	200 {array} response.Video "success"
-// @Router 		/api/v0/videos [get]
-func (h *videoController) ListVideo(c *fiber.Ctx) error {
-	videos, err := h.videoUC.List(c.Context())
+// @Summary     List My Videos
+// @Description Get current user's own videos
+// @Tags        video
+// @Security    BearerAuth
+// @Success     200 {array} response.Video "success"
+// @Router      /api/v0/videos/me [get]
+func (h *videoController) ListMyVideos(c *fiber.Ctx) error {
+	userID, err := middleware.GetUserIDFromFiber(c)
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	videos, err := h.videoUC.ListByUserID(c.Context(), domain.UserID(userID))
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	result := make([]response.Video, len(videos))
+	for i, v := range videos {
+		result[i] = response.VideoFromDomain(v)
+	}
+
+	return c.Status(fiber.StatusOK).JSON(result)
+}
+
+// ListAllVideos godoc
+//
+// @Summary     List All Videos
+// @Description Get all videos from all users (public)
+// @Tags        video
+// @Success     200 {array} response.Video "success"
+// @Router      /api/v0/videos/all [get]
+func (h *videoController) ListAllVideos(c *fiber.Ctx) error {
+	videos, err := h.videoUC.ListAll(c.Context())
 	if err != nil {
 		return httphelper.WriteJSONError(c, err)
 	}
@@ -105,13 +158,13 @@ func (h *videoController) ListVideo(c *fiber.Ctx) error {
 
 // DeleteVideo godoc
 //
-// @Summary 	Delete Video
+// @Summary     Delete Video
 // @Description Delete Video
-// @Tags		video
-// @Param id path string true "Video ID"
-// @Security	BearerAuth
-// @Success 	204
-// @Router 		/api/v0/videos/{id} [delete]
+// @Tags        video
+// @Security    BearerAuth
+// @Param       id path string true "Video ID"
+// @Success     204
+// @Router      /api/v0/videos/{id} [delete]
 func (h *videoController) DeleteVideo(c *fiber.Ctx) error {
 	id, err := uuid.Parse(c.Params("id"))
 	if err != nil {

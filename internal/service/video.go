@@ -6,6 +6,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"strings"
 )
 
 type videoUseCase struct {
@@ -30,8 +31,8 @@ func (v *videoUseCase) Get(ctx context.Context, videoID domain.VideoID) (domain.
 	return v.psqlStore.VideoRepo().GetByID(ctx, videoID)
 }
 
-func (v *videoUseCase) List(ctx context.Context) ([]domain.Video, error) {
-	return v.psqlStore.VideoRepo().List(ctx)
+func (v *videoUseCase) ListByUserID(ctx context.Context, userID domain.UserID) ([]domain.Video, error) {
+	return v.psqlStore.VideoRepo().ListByUserID(ctx, userID)
 }
 
 func (v *videoUseCase) Delete(ctx context.Context, videoID domain.VideoID) error {
@@ -40,8 +41,26 @@ func (v *videoUseCase) Delete(ctx context.Context, videoID domain.VideoID) error
 		return err
 	}
 
-	// faýly poz
-	os.Remove(video.VideoURL)
+	// Video faýlyny poz
+	if video.VideoURL != "" {
+		cleanPath := strings.TrimPrefix(video.VideoURL, "/")
+		if err := os.Remove(cleanPath); err != nil && !os.IsNotExist(err) {
+			fmt.Printf("warning: could not delete video file %s: %v\n", video.VideoURL, err)
+		}
+	}
+
+	// Thumbnail faýlyny poz
+	if video.ThumbnailURL != "" {
+		cleanPath := strings.TrimPrefix(video.ThumbnailURL, "/")
+		if err := os.Remove(cleanPath); err != nil && !os.IsNotExist(err) {
+			fmt.Printf("warning: could not delete thumbnail file %s: %v\n", video.ThumbnailURL, err)
+		}
+	}
 
 	return v.psqlStore.VideoRepo().Delete(ctx, videoID)
+}
+
+// ListAll - ähli videolary getir (public)
+func (v *videoUseCase) ListAll(ctx context.Context) ([]domain.Video, error) {
+	return v.psqlStore.VideoRepo().ListAll(ctx)
 }

@@ -249,18 +249,6 @@ paths:
       tags:
       - media
   /api/v0/photos:
-    get:
-      description: Crealistte Photo
-      responses:
-        "200":
-          description: success
-          schema:
-            items:
-              $ref: '#/definitions/response.Photo'
-            type: array
-      summary: List Photo
-      tags:
-      - photo
     post:
       description: Create Photo
       parameters:
@@ -278,7 +266,13 @@ paths:
         in: formData
         name: photo
         type: file
-      responses: {}
+      responses:
+        "200":
+          description: success
+          schema:
+            additionalProperties:
+              type: string
+            type: object
       security:
       - BearerAuth: []
       summary: Create Photo
@@ -315,6 +309,34 @@ paths:
           schema:
             $ref: '#/definitions/response.Photo'
       summary: Get Photo
+      tags:
+      - photo
+  /api/v0/photos/all:
+    get:
+      description: Get all photos from all users (public)
+      responses:
+        "200":
+          description: success
+          schema:
+            items:
+              $ref: '#/definitions/response.Photo'
+            type: array
+      summary: List All Photos
+      tags:
+      - photo
+  /api/v0/photos/me:
+    get:
+      description: Get current user's own photos
+      responses:
+        "200":
+          description: success
+          schema:
+            items:
+              $ref: '#/definitions/response.Photo'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: List My Photos
       tags:
       - photo
   /api/v0/users/login:
@@ -419,18 +441,6 @@ paths:
       tags:
       - users
   /api/v0/videos:
-    get:
-      description: Crealistte Video
-      responses:
-        "200":
-          description: success
-          schema:
-            items:
-              $ref: '#/definitions/response.Video'
-            type: array
-      summary: List Video
-      tags:
-      - video
     post:
       description: Create Video
       parameters:
@@ -448,7 +458,13 @@ paths:
         in: formData
         name: video
         type: file
-      responses: {}
+      responses:
+        "200":
+          description: success
+          schema:
+            additionalProperties:
+              type: string
+            type: object
       security:
       - BearerAuth: []
       summary: Create Video
@@ -472,7 +488,7 @@ paths:
       tags:
       - video
     get:
-      description: Get Video
+      description: Get Video by ID
       parameters:
       - description: Video ID
         in: path
@@ -485,6 +501,34 @@ paths:
           schema:
             $ref: '#/definitions/response.Video'
       summary: Get Video
+      tags:
+      - video
+  /api/v0/videos/all:
+    get:
+      description: Get all videos from all users (public)
+      responses:
+        "200":
+          description: success
+          schema:
+            items:
+              $ref: '#/definitions/response.Video'
+            type: array
+      summary: List All Videos
+      tags:
+      - video
+  /api/v0/videos/me:
+    get:
+      description: Get current user's own videos
+      responses:
+        "200":
+          description: success
+          schema:
+            items:
+              $ref: '#/definitions/response.Video'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: List My Videos
       tags:
       - video
 securityDefinitions:
