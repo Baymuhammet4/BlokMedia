@@ -36,7 +36,7 @@ func cleanupTestUser(t *testing.T, db connection.DB, userID domain.UserID) {
 
 func TestUserRepository_Create(t *testing.T) {
 	if testing.Short() {
-		t.Skip("Skipping integration test")
+		t.Skip("Sipping integration test")
 	}
 
 	db := setupTestDB(t)

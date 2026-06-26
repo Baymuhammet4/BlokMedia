@@ -22,12 +22,22 @@ definitions:
       username:
         type: string
     type: object
+  request.SendMessage:
+    properties:
+      content:
+        type: string
+      receiver_id:
+        type: string
+    type: object
   response.AllMedia:
     properties:
       created_at:
         type: string
       description:
         type: string
+      likes_count:
+        description: TÄZE
+        type: integer
       media_id:
         type: string
       media_type:
@@ -65,12 +75,30 @@ definitions:
       video_id:
         type: string
     type: object
+  response.Message:
+    properties:
+      content:
+        type: string
+      created_at:
+        type: string
+      is_read:
+        type: boolean
+      message_id:
+        type: integer
+      receiver_id:
+        type: string
+      sender_id:
+        type: string
+    type: object
   response.Photo:
     properties:
       created_at:
         type: string
       description:
         type: string
+      likes_count:
+        description: TÄZE
+        type: integer
       photo_id:
         type: string
       photo_url:
@@ -102,12 +130,23 @@ definitions:
       username:
         type: string
     type: object
+  response.UserList:
+    properties:
+      user_id:
+        type: string
+      user_photo:
+        type: string
+      username:
+        type: string
+    type: object
   response.Video:
     properties:
       created_at:
         type: string
       description:
         type: string
+      likes_count:
+        type: integer
       thumbnail_url:
         type: string
       title:
@@ -127,6 +166,67 @@ info:
   title: My Blok Project
   version: "1.0"
 paths:
+  /api/v0/chat:
+    post:
+      description: Send message to user
+      parameters:
+      - description: Message
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/request.SendMessage'
+      responses:
+        "201":
+          description: Created
+      security:
+      - BearerAuth: []
+      summary: Send Message
+      tags:
+      - chat
+  /api/v0/chat/{receiver_id}:
+    get:
+      description: Get conversation between two users
+      parameters:
+      - description: Receiver ID
+        in: path
+        name: receiver_id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: success
+          schema:
+            items:
+              $ref: '#/definitions/response.Message'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Get Conversation
+      tags:
+      - chat
+  /api/v0/chat/users:
+    get:
+      description: Get all users for chat
+      responses:
+        "200":
+          description: success
+          schema:
+            items:
+              $ref: '#/definitions/response.UserList'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Get Users
+      tags:
+      - chat
+  /api/v0/chat/ws:
+    get:
+      description: WebSocket connection for chat
+      responses: {}
+      summary: WebSocket
+      tags:
+      - chat
   /api/v0/comments:
     get:
       description: List Comments
@@ -168,38 +268,58 @@ paths:
       - comment
   /api/v0/likes:
     get:
-      description: List Likes
+      description: Get all likes for a specific video or photo
       parameters:
-      - description: Video ID
+      - description: Video ID (UUID) - filter likes by video
         in: query
         name: video_id
         type: string
-      - description: Photo ID
+      - description: Photo ID (UUID) - filter likes by photo
         in: query
         name: photo_id
         type: string
       responses:
         "200":
-          description: success
+          description: List of likes
           schema:
             items:
               $ref: '#/definitions/response.Like'
             type: array
+        "400":
+          description: Bad request - invalid UUID format
+          schema:
+            additionalProperties: true
+            type: object
       summary: List Likes
       tags:
       - like
     post:
-      description: Create Like
+      description: Add like to video or photo. You cannot like the same media twice.
       parameters:
-      - description: Like
+      - description: Like object (video_id or photo_id)
         in: body
-        name: user
+        name: like
         required: true
         schema:
           $ref: '#/definitions/request.CreateLike'
       responses:
         "201":
           description: Created
+        "400":
+          description: Bad request - invalid input
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized - invalid or missing token
+          schema:
+            additionalProperties: true
+            type: object
+        "409":
+          description: Conflict - already liked this media
+          schema:
+            additionalProperties: true
+            type: object
       security:
       - BearerAuth: []
       summary: Create Like
@@ -207,7 +327,7 @@ paths:
       - like
   /api/v0/likes/{id}:
     delete:
-      description: Delete Like
+      description: Remove like from video or photo
       parameters:
       - description: Like ID
         in: path
@@ -216,7 +336,22 @@ paths:
         type: integer
       responses:
         "204":
-          description: No Content
+          description: No content
+        "400":
+          description: Bad request - invalid like ID
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized - invalid or missing token
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not found - like does not exist
+          schema:
+            additionalProperties: true
+            type: object
       security:
       - BearerAuth: []
       summary: Delete Like
@@ -224,7 +359,7 @@ paths:
       - like
   /api/v0/media:
     get:
-      description: List all media except current user
+      description: List all media except current user with likes and comments count
       parameters:
       - default: 10
         description: Limit
@@ -442,28 +577,39 @@ paths:
       - users
   /api/v0/videos:
     post:
-      description: Create Video
+      description: Upload new video with thumbnail generation
       parameters:
-      - description: Title
+      - description: Video title
         in: formData
         name: title
         required: true
         type: string
-      - description: Description
+      - description: Video description
         in: formData
         name: description
         required: true
         type: string
-      - description: Video file
+      - description: Video file (MP4, MKV, etc)
         in: formData
         name: video
+        required: true
         type: file
       responses:
         "200":
-          description: success
+          description: video_id
           schema:
             additionalProperties:
               type: string
+            type: object
+        "400":
+          description: Bad request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
             type: object
       security:
       - BearerAuth: []
@@ -472,43 +618,63 @@ paths:
       - video
   /api/v0/videos/{id}:
     delete:
-      description: Delete Video
+      description: Delete video by ID (owner only)
       parameters:
-      - description: Video ID
+      - description: Video ID (UUID)
         in: path
         name: id
         required: true
         type: string
       responses:
         "204":
-          description: No Content
+          description: No content
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden - not your video
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Video not found
+          schema:
+            additionalProperties: true
+            type: object
       security:
       - BearerAuth: []
       summary: Delete Video
       tags:
       - video
     get:
-      description: Get Video by ID
+      description: Get single video with like count
       parameters:
-      - description: Video ID
+      - description: Video ID (UUID)
         in: path
         name: id
         required: true
         type: string
       responses:
         "200":
-          description: success
+          description: Video details with likes count
           schema:
             $ref: '#/definitions/response.Video'
-      summary: Get Video
+        "404":
+          description: Video not found
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get Video by ID
       tags:
       - video
   /api/v0/videos/all:
     get:
-      description: Get all videos from all users (public)
+      description: Get all videos from all users (public) with like counts
       responses:
         "200":
-          description: success
+          description: All videos with likes count
           schema:
             items:
               $ref: '#/definitions/response.Video'
@@ -518,14 +684,19 @@ paths:
       - video
   /api/v0/videos/me:
     get:
-      description: Get current user's own videos
+      description: Get current user's own videos with like counts
       responses:
         "200":
-          description: success
+          description: List of user's videos
           schema:
             items:
               $ref: '#/definitions/response.Video'
             type: array
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
       security:
       - BearerAuth: []
       summary: List My Videos

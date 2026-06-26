@@ -13,6 +13,7 @@ type Photo struct {
 	Title       string    `json:"title"`
 	Description string    `json:"description"`
 	PhotoURL    string    `json:"photo_url"`
+	LikesCount  int       `json:"likes_count"` // TÄZE
 	CreatedAt   time.Time `json:"created_at"`
 	UpdatedAt   time.Time `json:"updated_at"`
 }
@@ -24,6 +25,7 @@ func PhotoFromDomain(p domain.Photo) Photo {
 		Title:       p.Title,
 		Description: p.Description,
 		PhotoURL:    p.PhotoURL,
+		LikesCount:  p.LikesCount,
 		CreatedAt:   p.CreatedAt,
 		UpdatedAt:   p.UpdatedAt,
 	}

@@ -1,0 +1,7 @@
+-- +goose Up
+ALTER TABLE videos ADD COLUMN IF NOT EXISTS likes_count INT DEFAULT 0;
+ALTER TABLE photos ADD COLUMN IF NOT EXISTS likes_count INT DEFAULT 0;
+
+-- +goose Down
+ALTER TABLE videos DROP COLUMN IF EXISTS likes_count;
+ALTER TABLE photos DROP COLUMN IF EXISTS likes_count;

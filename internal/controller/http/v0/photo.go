@@ -6,7 +6,9 @@ import (
 	"blok/internal/domain"
 	"blok/internal/middleware"
 	service_interface "blok/internal/service/interface"
+	likeservice "blok/internal/service/like"
 	"blok/pkg/httphelper"
+	"fmt"
 	"os"
 
 	"github.com/chai2010/webp"
@@ -16,11 +18,15 @@ import (
 )
 
 type photoController struct {
-	photoUC service_interface.PhotoUseCase
+	photoUC          service_interface.PhotoUseCase
+	likeCountService *likeservice.CountService
 }
 
-func NewPhotoController(photoUC service_interface.PhotoUseCase) *photoController {
-	return &photoController{photoUC: photoUC}
+func NewPhotoController(photoUC service_interface.PhotoUseCase, likeCountService *likeservice.CountService) *photoController {
+	return &photoController{
+		photoUC:          photoUC,
+		likeCountService: likeCountService,
+	}
 }
 
 // CreatePhoto godoc
@@ -34,7 +40,6 @@ func NewPhotoController(photoUC service_interface.PhotoUseCase) *photoController
 // @Param       photo formData file false "Photo file"
 // @Success     200 {object} map[string]string "success"
 // @Router      /api/v0/photos [post]
-// CreatePhoto
 func (h *photoController) CreatePhoto(c *fiber.Ctx) error {
 	var req request.CreatePhoto
 
@@ -48,32 +53,56 @@ func (h *photoController) CreatePhoto(c *fiber.Ctx) error {
 	req.Description = c.FormValue("description")
 
 	file, err := c.FormFile("photo")
-	if err == nil {
-		os.MkdirAll("./uploads/originals", os.ModePerm)
-		os.MkdirAll("./uploads/photos", os.ModePerm)
-
-		// Original surat
-		originalUnique := uuid.New().String() + "_" + file.Filename
-		originalPath := "./uploads/originals/" + originalUnique
-		c.SaveFile(file, originalPath)
-
-		// Webp öwrüp, ölçegle (max width: 1200px)
-		webpUnique := uuid.New().String() + ".webp"
-		webpPath := "./uploads/photos/" + webpUnique
-
-		// Image aç we resize
-		img, err := imaging.Open(originalPath)
-		if err == nil {
-			resized := imaging.Resize(img, 1200, 0, imaging.Lanczos)
-			out, _ := os.Create(webpPath)
-			webp.Encode(out, resized, &webp.Options{Quality: 80})
-			out.Close()
+	if err != nil {
+		// Surat iberilmese-de dowam et, ýöne islege görä ýalňyş berip bilersiňiz.
+		// Häzirlikçe boş goýýas.
+	} else {
+		// Burawlaýyş (directory) döret
+		if err := os.MkdirAll("./uploads/originals", os.ModePerm); err != nil {
+			return httphelper.WriteJSONError(c, err)
+		}
+		if err := os.MkdirAll("./uploads/photos", os.ModePerm); err != nil {
+			return httphelper.WriteJSONError(c, err)
 		}
 
-		req.PhotoURL = "/uploads/photos/" + webpUnique
+		// Asyl suraty diske sakla
+		originalUnique := uuid.New().String() + "_" + file.Filename
+		originalPath := "./uploads/originals/" + originalUnique
+		if err := c.SaveFile(file, originalPath); err != nil {
+			return httphelper.WriteJSONError(c, err)
+		}
 
-		// Original faýly poz (indi gerek däl)
-		os.Remove(originalPath)
+		// WebP öwrülişige başla, ýalňyşlyk ýüze çyksa asyl faýly poz
+		var webpFilePath string
+		img, err := imaging.Open(originalPath)
+		if err != nil {
+			os.Remove(originalPath) // asyl faýly arassala
+			return httphelper.WriteJSONError(c, fmt.Errorf("surat acyp bolmady: %w", err))
+		}
+
+		// Ölçegini 1200px inlige görä kiçelt (ýa-da galdyr)
+		resized := imaging.Resize(img, 1200, 0, imaging.Lanczos)
+
+		webpUnique := uuid.New().String() + ".webp"
+		webpFilePath = "./uploads/photos/" + webpUnique
+		out, err := os.Create(webpFilePath)
+		if err != nil {
+			os.Remove(originalPath) // asyl faýly arassala
+			return httphelper.WriteJSONError(c, fmt.Errorf("WebP faýly döredip bolmady: %w", err))
+		}
+		defer out.Close()
+
+		if err := webp.Encode(out, resized, &webp.Options{Quality: 80}); err != nil {
+			out.Close()
+			os.Remove(originalPath) // asyl faýly arassala
+			os.Remove(webpFilePath) // ýerleşip bilmedik WebP faýlyny poz
+			return httphelper.WriteJSONError(c, fmt.Errorf("WebP-e öwürme şowsuz: %w", err))
+		}
+		out.Close()
+
+		// Hemme zat üstünlikli - URL-i belle we asyl faýly poz
+		req.PhotoURL = "/uploads/photos/" + webpUnique
+		os.Remove(originalPath) // Diňe webp galdy, asyl faýl gerek däl
 	}
 
 	photoID, err := h.photoUC.Create(c.Context(), req.ToDomain())
@@ -97,10 +126,15 @@ func (h *photoController) GetPhoto(c *fiber.Ctx) error {
 	if err != nil {
 		return httphelper.WriteJSONError(c, err)
 	}
+
 	photo, err := h.photoUC.Get(c.Context(), domain.PhotoID(id))
 	if err != nil {
 		return httphelper.WriteJSONError(c, err)
 	}
+
+	// Redis-den like count al
+	likesCount, _ := h.likeCountService.GetPhotoLikes(c.Context(), domain.PhotoID(id))
+	photo.LikesCount = likesCount
 
 	return c.Status(fiber.StatusOK).JSON(response.PhotoFromDomain(photo))
 }
@@ -163,9 +197,25 @@ func (h *photoController) ListAllPhotos(c *fiber.Ctx) error {
 // @Success     204
 // @Router      /api/v0/photos/{id} [delete]
 func (h *photoController) DeletePhoto(c *fiber.Ctx) error {
+	userID, err := middleware.GetUserIDFromFiber(c)
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
 	id, err := uuid.Parse(c.Params("id"))
 	if err != nil {
 		return httphelper.WriteJSONError(c, err)
+	}
+
+	// Suraty al
+	photo, err := h.photoUC.Get(c.Context(), domain.PhotoID(id))
+	if err != nil {
+		return httphelper.WriteJSONError(c, err)
+	}
+
+	// Eýe barlagy
+	if uuid.UUID(photo.UserID) != userID {
+		return httphelper.WriteJSONError(c, fiber.NewError(fiber.StatusForbidden, "Bu surat siziňki däl"))
 	}
 
 	err = h.photoUC.Delete(c.Context(), domain.PhotoID(id))

@@ -14,6 +14,7 @@ type Video struct {
 	Description  string    `json:"description"`
 	VideoURL     string    `json:"video_url"`
 	ThumbnailURL string    `json:"thumbnail_url"`
+	LikesCount   int       `json:"likes_count"`
 	CreatedAt    time.Time `json:"created_at"`
 	UpdatedAt    time.Time `json:"updated_at"`
 }
@@ -26,6 +27,7 @@ func VideoFromDomain(v domain.Video) Video {
 		Description:  v.Description,
 		VideoURL:     v.VideoURL,
 		ThumbnailURL: v.ThumbnailURL,
+		LikesCount:   v.LikesCount,
 		CreatedAt:    v.CreatedAt,
 		UpdatedAt:    v.UpdatedAt,
 	}

@@ -1,19 +1,9 @@
 package server
 
 import (
-	v0_interface "blok/internal/controller/http/v0/interface"
-
+	"github.com/gofiber/contrib/websocket"
 	"github.com/gofiber/fiber/v2"
 )
-
-type Handler struct {
-	User     v0_interface.UserController
-	Video    v0_interface.VideoController
-	Photo    v0_interface.PhotoController
-	Comment  v0_interface.CommentController
-	AllMedia v0_interface.AllMediaController
-	Like     v0_interface.LikeController
-}
 
 func (s *Server) MapRoutes(r fiber.Router, h Handler) {
 	// users
@@ -53,4 +43,12 @@ func (s *Server) MapRoutes(r fiber.Router, h Handler) {
 	likes.Get("/", h.Like.ListLikes)
 	likes.Post("/", s.middleware.AuthMiddleware(), h.Like.CreateLike)
 	likes.Delete("/:id", s.middleware.AuthMiddleware(), h.Like.DeleteLike)
+
+	// chat böleginde:
+	chat := r.Group("/chat")
+	chat.Get("/users", s.middleware.AuthMiddleware(), h.Message.GetUsers)
+	// WebSocket ugry param ugrundan ÖŇ gelmeli
+	chat.Get("/ws", s.middleware.AuthMiddleware(), h.Message.WebSocket, websocket.New(h.Message.HandleWebSocket))
+	chat.Get("/:receiver_id", s.middleware.AuthMiddleware(), h.Message.GetConversation)
+	chat.Post("/", s.middleware.AuthMiddleware(), h.Message.SendMessage)
 }

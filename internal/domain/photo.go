@@ -8,6 +8,7 @@ type Photo struct {
 	Title       string
 	Description string
 	PhotoURL    string
+	LikesCount  int // TÄZE
 	CreatedAt   time.Time
 	UpdatedAt   time.Time
 }

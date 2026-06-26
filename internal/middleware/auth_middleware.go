@@ -20,38 +20,49 @@ type JwtGen interface {
 
 func (mw *MDWManager) AuthMiddleware() fiber.Handler {
 	return func(c *fiber.Ctx) error {
-		authHeader := c.Get("Authorization")
-		if authHeader != "" {
-			encodedJwt := strings.TrimPrefix(authHeader, "Bearer ")
-			if encodedJwt == authHeader {
-				return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{"error": "Invalid authentication scheme"})
-			}
+		var encodedJwt string
 
-			claims, err := mw.ValidateJwt(encodedJwt)
-			if err != nil {
-				return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{"error": err.Error()})
-			}
-
-			c.Locals("claims", claims)
-
-			return c.Next()
+		// 1. Query parametrden al
+		if token := c.Query("token"); token != "" {
+			// "Bearer " prefiksini aýyr, bar bolsa
+			encodedJwt = strings.TrimPrefix(token, "Bearer ")
+			// Kömek üçin log
+			// log.Println("Gelen token:", encodedJwt)
 		} else {
+			// 2. Header-de Authorization barla
+			authHeader := c.Get("Authorization")
+			if authHeader != "" {
+				encodedJwt = strings.TrimPrefix(authHeader, "Bearer ")
+				if encodedJwt == authHeader {
+					return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{"error": "Invalid authentication scheme"})
+				}
+			}
+		}
+
+		// Eger hiç hili token ýok bolsa, API Key barla
+		if encodedJwt == "" {
 			apiKeyHeader := c.Get("X-API-KEY")
 			if apiKeyHeader == "" {
 				return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
 					"error": "Authorization failed: No valid token or API Key provided",
 				})
 			}
-
 			if apiKeyHeader != mw.cfg.ApiKey.Key {
 				return c.Status(fiber.StatusForbidden).JSON(fiber.Map{"error": "Invalid API Key"})
 			}
+			return c.Next()
 		}
 
+		// Tokeni barla
+		claims, err := mw.ValidateJwt(encodedJwt)
+		if err != nil {
+			return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{"error": err.Error()})
+		}
+		c.Locals("claims", claims)
+		c.Locals("userID", claims.UserID)
 		return c.Next()
 	}
 }
-
 func (mw *MDWManager) GenerateJWT(userID string) (string, error) {
 	claims := SignedDetails{
 		UserID: userID,

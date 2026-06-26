@@ -15,6 +15,105 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
+        "/api/v0/chat": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Send message to user",
+                "tags": [
+                    "chat"
+                ],
+                "summary": "Send Message",
+                "parameters": [
+                    {
+                        "description": "Message",
+                        "name": "user",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/request.SendMessage"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    }
+                }
+            }
+        },
+        "/api/v0/chat/users": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Get all users for chat",
+                "tags": [
+                    "chat"
+                ],
+                "summary": "Get Users",
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/response.UserList"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v0/chat/ws": {
+            "get": {
+                "description": "WebSocket connection for chat",
+                "tags": [
+                    "chat"
+                ],
+                "summary": "WebSocket",
+                "responses": {}
+            }
+        },
+        "/api/v0/chat/{receiver_id}": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Get conversation between two users",
+                "tags": [
+                    "chat"
+                ],
+                "summary": "Get Conversation",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Receiver ID",
+                        "name": "receiver_id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/response.Message"
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/v0/comments": {
             "get": {
                 "description": "List Comments",
@@ -79,7 +178,7 @@ const docTemplate = `{
         },
         "/api/v0/likes": {
             "get": {
-                "description": "List Likes",
+                "description": "Get all likes for a specific video or photo",
                 "tags": [
                     "like"
                 ],
@@ -87,25 +186,32 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "Video ID",
+                        "description": "Video ID (UUID) - filter likes by video",
                         "name": "video_id",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "Photo ID",
+                        "description": "Photo ID (UUID) - filter likes by photo",
                         "name": "photo_id",
                         "in": "query"
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "success",
+                        "description": "List of likes",
                         "schema": {
                             "type": "array",
                             "items": {
                                 "$ref": "#/definitions/response.Like"
                             }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request - invalid UUID format",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
                         }
                     }
                 }
@@ -116,15 +222,15 @@ const docTemplate = `{
                         "BearerAuth": []
                     }
                 ],
-                "description": "Create Like",
+                "description": "Add like to video or photo. You cannot like the same media twice.",
                 "tags": [
                     "like"
                 ],
                 "summary": "Create Like",
                 "parameters": [
                     {
-                        "description": "Like",
-                        "name": "user",
+                        "description": "Like object (video_id or photo_id)",
+                        "name": "like",
                         "in": "body",
                         "required": true,
                         "schema": {
@@ -135,6 +241,27 @@ const docTemplate = `{
                 "responses": {
                     "201": {
                         "description": "Created"
+                    },
+                    "400": {
+                        "description": "Bad request - invalid input",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized - invalid or missing token",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict - already liked this media",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
                     }
                 }
             }
@@ -146,7 +273,7 @@ const docTemplate = `{
                         "BearerAuth": []
                     }
                 ],
-                "description": "Delete Like",
+                "description": "Remove like from video or photo",
                 "tags": [
                     "like"
                 ],
@@ -162,7 +289,28 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "204": {
-                        "description": "No Content"
+                        "description": "No content"
+                    },
+                    "400": {
+                        "description": "Bad request - invalid like ID",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized - invalid or missing token",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "404": {
+                        "description": "Not found - like does not exist",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
                     }
                 }
             }
@@ -174,7 +322,7 @@ const docTemplate = `{
                         "BearerAuth": []
                     }
                 ],
-                "description": "List all media except current user",
+                "description": "List all media except current user with likes and comments count",
                 "tags": [
                     "media"
                 ],
@@ -516,7 +664,7 @@ const docTemplate = `{
                         "BearerAuth": []
                     }
                 ],
-                "description": "Create Video",
+                "description": "Upload new video with thumbnail generation",
                 "tags": [
                     "video"
                 ],
@@ -524,33 +672,48 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "Title",
+                        "description": "Video title",
                         "name": "title",
                         "in": "formData",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "Description",
+                        "description": "Video description",
                         "name": "description",
                         "in": "formData",
                         "required": true
                     },
                     {
                         "type": "file",
-                        "description": "Video file",
+                        "description": "Video file (MP4, MKV, etc)",
                         "name": "video",
-                        "in": "formData"
+                        "in": "formData",
+                        "required": true
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "success",
+                        "description": "video_id",
                         "schema": {
                             "type": "object",
                             "additionalProperties": {
                                 "type": "string"
                             }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
                         }
                     }
                 }
@@ -558,14 +721,14 @@ const docTemplate = `{
         },
         "/api/v0/videos/all": {
             "get": {
-                "description": "Get all videos from all users (public)",
+                "description": "Get all videos from all users (public) with like counts",
                 "tags": [
                     "video"
                 ],
                 "summary": "List All Videos",
                 "responses": {
                     "200": {
-                        "description": "success",
+                        "description": "All videos with likes count",
                         "schema": {
                             "type": "array",
                             "items": {
@@ -583,19 +746,26 @@ const docTemplate = `{
                         "BearerAuth": []
                     }
                 ],
-                "description": "Get current user's own videos",
+                "description": "Get current user's own videos with like counts",
                 "tags": [
                     "video"
                 ],
                 "summary": "List My Videos",
                 "responses": {
                     "200": {
-                        "description": "success",
+                        "description": "List of user's videos",
                         "schema": {
                             "type": "array",
                             "items": {
                                 "$ref": "#/definitions/response.Video"
                             }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
                         }
                     }
                 }
@@ -603,15 +773,15 @@ const docTemplate = `{
         },
         "/api/v0/videos/{id}": {
             "get": {
-                "description": "Get Video by ID",
+                "description": "Get single video with like count",
                 "tags": [
                     "video"
                 ],
-                "summary": "Get Video",
+                "summary": "Get Video by ID",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "Video ID",
+                        "description": "Video ID (UUID)",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -619,9 +789,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "success",
+                        "description": "Video details with likes count",
                         "schema": {
                             "$ref": "#/definitions/response.Video"
+                        }
+                    },
+                    "404": {
+                        "description": "Video not found",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
                         }
                     }
                 }
@@ -632,7 +809,7 @@ const docTemplate = `{
                         "BearerAuth": []
                     }
                 ],
-                "description": "Delete Video",
+                "description": "Delete video by ID (owner only)",
                 "tags": [
                     "video"
                 ],
@@ -640,7 +817,7 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "Video ID",
+                        "description": "Video ID (UUID)",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -648,7 +825,28 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "204": {
-                        "description": "No Content"
+                        "description": "No content"
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden - not your video",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "404": {
+                        "description": "Video not found",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
                     }
                 }
             }
@@ -691,6 +889,17 @@ const docTemplate = `{
                 }
             }
         },
+        "request.SendMessage": {
+            "type": "object",
+            "properties": {
+                "content": {
+                    "type": "string"
+                },
+                "receiver_id": {
+                    "type": "string"
+                }
+            }
+        },
         "response.AllMedia": {
             "type": "object",
             "properties": {
@@ -699,6 +908,10 @@ const docTemplate = `{
                 },
                 "description": {
                     "type": "string"
+                },
+                "likes_count": {
+                    "description": "TÄZE",
+                    "type": "integer"
                 },
                 "media_id": {
                     "type": "string"
@@ -757,6 +970,29 @@ const docTemplate = `{
                 }
             }
         },
+        "response.Message": {
+            "type": "object",
+            "properties": {
+                "content": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "is_read": {
+                    "type": "boolean"
+                },
+                "message_id": {
+                    "type": "integer"
+                },
+                "receiver_id": {
+                    "type": "string"
+                },
+                "sender_id": {
+                    "type": "string"
+                }
+            }
+        },
         "response.Photo": {
             "type": "object",
             "properties": {
@@ -765,6 +1001,10 @@ const docTemplate = `{
                 },
                 "description": {
                     "type": "string"
+                },
+                "likes_count": {
+                    "description": "TÄZE",
+                    "type": "integer"
                 },
                 "photo_id": {
                     "type": "string"
@@ -814,6 +1054,20 @@ const docTemplate = `{
                 }
             }
         },
+        "response.UserList": {
+            "type": "object",
+            "properties": {
+                "user_id": {
+                    "type": "string"
+                },
+                "user_photo": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
         "response.Video": {
             "type": "object",
             "properties": {
@@ -822,6 +1076,9 @@ const docTemplate = `{
                 },
                 "description": {
                     "type": "string"
+                },
+                "likes_count": {
+                    "type": "integer"
                 },
                 "thumbnail_url": {
                     "type": "string"

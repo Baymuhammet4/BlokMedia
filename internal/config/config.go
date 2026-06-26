@@ -5,6 +5,7 @@ import (
 	"log"
 	"net"
 	"os"
+	"strconv"
 	"sync"
 )
 
@@ -26,8 +27,16 @@ type Config interface {
 type BlokConfig struct {
 	Server   ServerConfig
 	Postgres PostgresConfig
+	Redis    RedisConfig
 	Jwt      Jwt
 	ApiKey   ApiKey
+}
+
+type RedisConfig struct {
+	Host     string
+	Port     string
+	Password string
+	DB       int
 }
 
 type ServerConfig struct {
@@ -72,6 +81,12 @@ func LoadConfig() *BlokConfig {
 				Password: getEnv("POSTGRES_PASSWORD", ""),
 				SslMode:  getEnv("POSTGRES_SSLMODE", ""),
 			},
+			Redis: RedisConfig{
+				Host:     getEnv("REDIS_HOST", "localhost"),
+				Port:     getEnv("REDIS_PORT", "6379"),
+				Password: getEnv("REDIS_PASSWORD", ""),
+				DB:       getEnvInt("REDIS_DB", 0),
+			},
 			Jwt: Jwt{
 				SecretKey: getEnv("JWT_SECRET_KEY", ""),
 			},
@@ -89,6 +104,15 @@ func LoadConfig() *BlokConfig {
 func getEnv(key, defaultValue string) string {
 	if value, exists := os.LookupEnv(key); exists {
 		return value
+	}
+	return defaultValue
+}
+
+func getEnvInt(key string, defaultValue int) int {
+	if value := os.Getenv(key); value != "" {
+		if intVal, err := strconv.Atoi(value); err == nil {
+			return intVal
+		}
 	}
 	return defaultValue
 }

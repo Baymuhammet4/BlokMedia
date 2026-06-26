@@ -9,6 +9,7 @@ type Video struct {
 	Description  string
 	VideoURL     string
 	ThumbnailURL string
+	LikesCount   int
 	CreatedAt    time.Time
 	UpdatedAt    time.Time
 }

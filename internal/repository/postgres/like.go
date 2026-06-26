@@ -5,8 +5,10 @@ import (
 	"blok/internal/models"
 	"blok/pkg/connection"
 	"context"
+	"errors"
 
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5"
 )
 
 type likeRepository struct {
@@ -69,4 +71,35 @@ func (c *likeRepository) Delete(ctx context.Context, likeID int) error {
 func (c *likeRepository) DeleteByUserID(ctx context.Context, userID domain.UserID) error {
 	_, err := c.psqlDB.Exec(ctx, `DELETE FROM likes WHERE user_id=$1`, uuid.UUID(userID))
 	return err
+}
+
+func (c *likeRepository) GetByID(ctx context.Context, likeID int) (domain.Like, error) {
+	var m models.Like
+	err := c.psqlDB.Get(ctx, &m, `SELECT like_id, user_id, video_id, photo_id, created_at FROM likes WHERE like_id=$1`, likeID)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return domain.Like{}, err
+		}
+		return domain.Like{}, err
+	}
+	return m.ToDomain(), nil
+}
+
+// ExistsByUserAndMedia barlayar: ulanyjy şol media-ny eýýäm halapdymy?
+func (c *likeRepository) ExistsByUserAndMedia(ctx context.Context, userID domain.UserID, videoID *domain.VideoID, photoID *domain.PhotoID) (bool, error) {
+	var count int
+	var err error
+	if videoID != nil {
+		err = c.psqlDB.QueryRow(ctx,
+			`SELECT COUNT(*) FROM likes WHERE user_id = $1 AND video_id = $2`,
+			uuid.UUID(userID), uuid.UUID(*videoID)).Scan(&count)
+	} else if photoID != nil {
+		err = c.psqlDB.QueryRow(ctx,
+			`SELECT COUNT(*) FROM likes WHERE user_id = $1 AND photo_id = $2`,
+			uuid.UUID(userID), uuid.UUID(*photoID)).Scan(&count)
+	}
+	if err != nil {
+		return false, err
+	}
+	return count > 0, nil
 }
